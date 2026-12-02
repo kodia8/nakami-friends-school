@@ -1,117 +1,153 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login - Nakami Friends School</title>
+<title>ADMIN Login | Nakami Friends School</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#0f3d2e;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:15px}
-  .box{background:white;width:100%;max-width:400px;padding:25px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
-  .box h1{text-align:center;color:#0f3d2e;font-size:24px;margin-bottom:5px}
-  .box p{text-align:center;color:#666;font-size:14px;margin-bottom:20px}
-  label{font-size:14px;font-weight:bold;color:#333;display:block;margin:12px 0 5px}
-  input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:15px}
-  button{width:100%;padding:13px;background:#0f3d2e;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin-top:18px;cursor:pointer}
-  button:hover{background:#14573f}
-  .link{text-align:center;margin-top:15px;font-size:14px;color:#0f3d2e;cursor:pointer;text-decoration:underline}
-  #msg{text-align:center;margin-top:12px;font-size:14px;color:red;min-height:18px}
-  .back{text-align:center;display:block;margin-top:15px;color:#666;font-size:13px;text-decoration:none}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#092b52,#1268b3);
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:20px
+}
+.login{
+  background:white;width:100%;max-width:420px;
+  padding:32px;border-radius:15px;
+  box-shadow:0 15px 40px #0003
+}
+h1{text-align:center;color:#092b52;font-size:25px}
+.subtitle{text-align:center;color:#777;margin:10px 0 25px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input{
+  width:100%;padding:13px;border:1px solid #ddd;
+  border-radius:7px;font-size:15px
+}
+button{
+  width:100%;padding:14px;margin-top:22px;
+  background:#092b52;color:white;border:0;
+  border-radius:7px;font-size:16px;font-weight:bold;
+  cursor:pointer
+}
+button:disabled{opacity:.6;cursor:not-allowed}
+#message{margin-top:15px;text-align:center;font-size:14px;line-height:1.5}
+.back{display:block;text-align:center;margin-top:20px;color:#1268b3;text-decoration:none}
 </style>
 </head>
 <body>
 
-<div class="box">
-  <h1>Nakami Friends School</h1>
-  <p id="formTitle">Login to your account</p>
+<div class="login">
+  <h1>NAKAMI FRIENDS</h1>
+  <p class="subtitle">Administrator Secure Login</p>
 
-  <label>Email</label>
-  <input type="email" id="loginEmail" placeholder="Enter your email">
+  <form id="loginForm">
+    <label>Email Address</label>
+    <input type="email" id="email" required
+      placeholder="Enter administrator email">
 
-  <label>Password</label>
-  <input type="password" id="loginPassword" placeholder="Enter password">
+    <label>Password</label>
+    <input type="password" id="password" required
+      placeholder="Enter password">
 
-  <!-- Signup fields - hidden for login -->
-  <div id="signupArea" style="display:none">
-    <label>Full Name</label>
-    <input type="text" id="signupName" placeholder="Enter full name">
-  </div>
+    <button type="submit" id="loginBtn">ADMIN LOGIN</button>
+  </form>
 
-  <button id="loginBtn">LOGIN</button>
-  <button id="signupBtn" style="display:none;background:#e67e22">CREATE ACCOUNT</button>
-
-  <div id="msg"></div>
-
-  <div class="link" id="toggleLink">Don't have account? Create one</div>
-  <a class="back" href="/index.html">← Back to Home</a>
+  <div id="message"></div>
+  <a href="index.html" class="back">← Back to School Website</a>
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
-    authDomain: "nakami-friends-school.firebaseapp.com",
-    projectId: "nakami-friends-school",
-    storageBucket: "nakami-friends-school.firebasestorage.app",
-    messagingSenderId: "643103836630",
-    appId: "1:643103836630:web:3db8c49d3912b1600e3c77",
-    measurementId: "G-TZNVT0EFQ0"
-  };
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  const msg = document.getElementById('msg');
-  let isSignup = false;
+const firebaseConfig = {
+  apiKey: "AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
+  authDomain: "nakami-friends-school.firebaseapp.com",
+  projectId: "nakami-friends-school",
+  storageBucket: "nakami-friends-school.firebasestorage.app",
+  messagingSenderId: "643103836630",
+  appId: "1:643103836630:web:3db8c49d3912b1600e3c77",
+  measurementId: "G-TZNVT0EFQ0"
+};
 
-  // Toggle Login / Signup
-  document.getElementById('toggleLink').addEventListener('click', () => {
-    isSignup = !isSignup;
-    if(isSignup){
-      document.getElementById('formTitle').textContent = 'Create new account';
-      document.getElementById('signupArea').style.display = 'block';
-      document.getElementById('loginBtn').style.display = 'none';
-      document.getElementById('signupBtn').style.display = 'block';
-      document.getElementById('toggleLink').textContent = 'Already have account? Login';
-    } else {
-      document.getElementById('formTitle').textContent = 'Login to your account';
-      document.getElementById('signupArea').style.display = 'none';
-      document.getElementById('loginBtn').style.display = 'block';
-      document.getElementById('signupBtn').style.display = 'none';
-      document.getElementById('toggleLink').textContent = "Don't have account? Create one";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const button = document.getElementById("loginBtn");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  button.disabled = true;
+  button.textContent = "VERIFYING...";
+  message.style.color = "#1268b3";
+  message.textContent = "Checking administrator credentials...";
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    const user = result.user;
+
+    const profileRef = doc(db, "users", user.uid);
+    const profile = await getDoc(profileRef);
+
+    if (!profile.exists()) {
+      await signOut(auth);
+      throw new Error(
+        "No school profile found for this account. Check the Firestore document ID."
+      );
     }
-    msg.textContent = '';
-  });
 
-  // LOGIN
-  document.getElementById('loginBtn').addEventListener('click', async () => {
-    const email = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPassword').value;
-    if(!email || !password){ msg.textContent = 'Please enter email and password'; return; }
-    msg.style.color = 'green'; msg.textContent = 'Logging in...';
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      msg.textContent = 'Login success! Redirecting...';
-      window.location.href = '/dashboard.html';
-    } catch (e) { msg.style.color='red'; msg.textContent = e.message; }
-  });
+    const data = profile.data();
 
-  // SIGNUP
-  document.getElementById('signupBtn').addEventListener('click', async () => {
-    const email = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPassword').value;
-    if(!email || !password){ msg.textContent = 'Please enter email and password'; return; }
-    if(password.length < 6){ msg.textContent = 'Password must be 6+ characters'; return; }
-    msg.style.color = 'green'; msg.textContent = 'Creating account...';
-    try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      msg.textContent = 'Account created! Now login.';
-      isSignup = false;
-      document.getElementById('toggleLink').click();
-    } catch (e) { msg.style.color='red'; msg.textContent = e.message; }
-  });
+    if (
+      data.role !== "ADMIN" ||
+      data.active !== true ||
+      data.email !== user.email
+    ) {
+      await signOut(auth);
+      throw new Error(
+        "Access denied. This account is not an active ADMIN account."
+      );
+    }
+
+    message.textContent = "ADMIN verified. Opening dashboard...";
+    message.style.color = "green";
+
+    window.location.replace("admin.html");
+
+  } catch (error) {
+    console.error(error);
+    message.style.color = "red";
+    message.textContent = error.message;
+    button.disabled = false;
+    button.textContent = "ADMIN LOGIN";
+  }
+});
 </script>
 
 </body>
