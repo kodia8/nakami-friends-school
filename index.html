@@ -1,215 +1,390 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Official website of Nakami Friends Senior School">
-    <title>NAKAMI FRIENDS SENIOR SCHOOL</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADMIN Dashboard | Nakami Friends School</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f5f9;color:#17243b}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;flex-shrink:0;background:#092b52;color:white;padding:25px 16px}
+.brand{font-size:19px;font-weight:bold;color:#edc65b;margin-bottom:35px;line-height:1.4}
+.menu{display:grid;gap:8px}
+.menu a{padding:13px;color:#dce6f2;text-decoration:none;border-radius:7px;cursor:pointer}
+.menu a.active,.menu a:hover{background:#174a78;color:white}
+.main{flex:1;min-width:0}
+.topbar{background:white;padding:20px 25px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e5e9ef}
+.topbar h2{font-size:20px}
+button{border:0;border-radius:7px;padding:11px 16px;background:#092b52;color:white;cursor:pointer;font-weight:600}
+button:disabled{opacity:.6;cursor:not-allowed}
+.content{padding:25px}
+.welcome{background:#092b52;color:white;padding:28px;border-radius:12px;margin-bottom:22px}
+.welcome h1{margin-bottom:9px}
+.welcome p{color:#d8e4f0;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.card,.panel{background:white;padding:22px;border-radius:10px;border:1px solid #e5e9ef}
+.card h3{font-size:15px;color:#64748b;margin-bottom:12px}
+.card p{font-size:21px;font-weight:bold;color:#092b52}
+.notice{margin-top:22px;background:white;padding:22px;border-radius:10px}
+.notice p{margin-top:10px;color:#64748b;line-height:1.6}
+#status{padding:30px;text-align:center;color:#092b52}
+.page{display:none}.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}
+.page-heading p{color:#64748b;margin-top:6px;font-size:14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input{flex:1;min-width:210px}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field label{display:block;font-weight:600;font-size:13px;margin-bottom:7px;color:#334155}
+.field.full{grid-column:1/-1}
+.form-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.secondary{background:#e2e8f0;color:#17243b}
+.danger{background:#b42318;color:white}
+.table-wrap{overflow-x:auto;background:white;border:1px solid #e5e9ef;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #e8edf3;font-size:13px}
+th{background:#f8fafc;color:#475569}
+td{color:#334155}
+.actions{display:flex;gap:7px}
+.small-btn{padding:7px 10px;font-size:12px}
+.empty{text-align:center;padding:30px;color:#64748b}
+.message{margin:12px 0;padding:11px;border-radius:7px;display:none;line-height:1.5;font-size:14px}
+.message.error{display:block;background:#fee4e2;color:#912018}
+.message.success{display:block;background:#dcfae6;color:#05603a}
+#studentFormPanel{margin-bottom:18px;display:none}
+#studentFormPanel.show{display:block}
+.panel h3{margin-bottom:18px}
+.note{font-size:12px;color:#64748b;margin-top:12px;line-height:1.5}
+@media(max-width:700px){
+.layout{display:block}
+.sidebar{width:100%;padding:15px}
+.brand{margin-bottom:12px}
+.menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+.content{padding:15px}
+.topbar{padding:15px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+}
+</style>
 </head>
-
 <body>
+<div id="status">Verifying administrator access...</div>
 
-<header class="site-header">
-    <div class="header-container">
-        <a href="#home" class="brand">
-            <div class="logo">NF</div>
-            <div>
-                <strong>NAKAMI FRIENDS</strong>
-                <span>SENIOR SCHOOL</span>
-            </div>
-        </a>
+<div class="layout" id="dashboard" style="display:none">
+<aside class="sidebar">
+  <div class="brand">NAKAMI FRIENDS SCHOOL</div>
+  <nav class="menu" id="mainMenu">
+    <a href="#" data-page="overview" class="active">Overview</a>
+    <a href="#" data-page="students">Students</a>
+    <a href="#" data-page="teachers">Teachers</a>
+    <a href="#" data-page="admissions">Admissions</a>
+    <a href="#" data-page="academic">Academic</a>
+    <a href="#" data-page="departments">Departments</a>
+    <a href="#" data-page="announcements">Announcements</a>
+    <a href="#" data-page="reports">Reports</a>
+    <a href="#" data-page="settings">Settings</a>
+  </nav>
+</aside>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-            ☰
-        </button>
-
-        <nav id="navigation">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#academics">Academics</a>
-            <a href="#admissions">Admissions</a>
-            <a href="#facilities">Facilities</a>
-            <a href="#contact">Contact</a>
-            <a href="login.html" class="login-link">Staff Portal</a>
-        </nav>
-    </div>
+<main class="main">
+<header class="topbar">
+  <h2 id="topTitle">ADMIN Dashboard</h2>
+  <button id="logoutBtn">Logout</button>
 </header>
 
-<main>
+<section class="content">
+  <div class="page active" id="page-overview">
+    <div class="welcome">
+      <h1>Welcome, Administrator</h1>
+      <p>NAKAMI FRIENDS SCHOOL Management System</p>
+      <p id="adminEmail" style="margin-top:12px"></p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Total Students</h3><p id="studentCount">0</p></div>
+      <div class="card"><h3>Teachers</h3><p>Not configured</p></div>
+      <div class="card"><h3>Pending Admissions</h3><p>Not configured</p></div>
+      <div class="card"><h3>School Staff</h3><p>Not configured</p></div>
+    </div>
+    <div class="notice">
+      <h3>Administrator Control Centre</h3>
+      <p>Student registration and records are now connected to your school database. Other management sections will be connected in later steps.</p>
+    </div>
+  </div>
 
-<section class="hero" id="home">
-    <div class="hero-overlay">
-        <div class="hero-content">
-            <span class="hero-label">WELCOME TO NAKAMI FRIENDS</span>
-            <h1>Building Knowledge.<br>Inspiring Excellence.</h1>
-            <p>
-                A community of learners, leaders and future innovators.
-                Discover quality education and a supportive learning environment.
-            </p>
-            <div class="hero-buttons">
-                <a href="#admissions" class="btn btn-gold">Apply for Admission</a>
-                <a href="#about" class="btn btn-outline">Discover Our School</a>
-            </div>
+  <div class="page" id="page-students">
+    <div class="page-heading">
+      <div><h2>Student Management</h2><p>Register, view, search and update student records.</p></div>
+      <button id="showAddStudent">+ Register Student</button>
+    </div>
+
+    <div class="panel" id="studentFormPanel">
+      <h3 id="formTitle">Register New Student</h3>
+      <div id="formMessage" class="message"></div>
+      <form id="studentForm">
+        <div class="form-grid">
+          <div class="field"><label for="admissionNumber">Admission Number *</label><input id="admissionNumber" required maxlength="30" placeholder="e.g. NFS/2026/001"></div>
+          <div class="field"><label for="fullName">Student Full Name *</label><input id="fullName" required maxlength="100" placeholder="Enter full name"></div>
+          <div class="field"><label for="gender">Gender *</label><select id="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option></select></div>
+          <div class="field"><label for="className">Class / Grade *</label><select id="className" required><option value="">Select class</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></select></div>
+          <div class="field"><label for="stream">Stream</label><input id="stream" maxlength="40" placeholder="e.g. East, West, Yellow"></div>
+          <div class="field"><label for="dateOfBirth">Date of Birth</label><input id="dateOfBirth" type="date"></div>
+          <div class="field"><label for="guardianName">Parent / Guardian Name *</label><input id="guardianName" required maxlength="100" placeholder="Enter guardian name"></div>
+          <div class="field"><label for="guardianPhone">Parent / Guardian Phone *</label><input id="guardianPhone" type="tel" required maxlength="25" placeholder="e.g. 07XXXXXXXX"></div>
         </div>
-    </div>
-</section>
-
-<section class="quick-info">
-    <div>
-        <strong>Academic Excellence</strong>
-        <span>Learning with purpose</span>
-    </div>
-    <div>
-        <strong>Student Development</strong>
-        <span>Growing future leaders</span>
-    </div>
-    <div>
-        <strong>Modern Learning</strong>
-        <span>Preparing for tomorrow</span>
-    </div>
-</section>
-
-<section class="section about-section" id="about">
-    <div class="section-heading">
-        <span>ABOUT OUR SCHOOL</span>
-        <h2>Welcome to Nakami Friends Senior School</h2>
-        <p>Providing an environment where every learner can discover their potential.</p>
-    </div>
-
-    <div class="about-content">
-        <div>
-            <h3>Our Commitment to Excellence</h3>
-            <p>
-                Nakami Friends Senior School is committed to quality education,
-                discipline, creativity and the development of responsible citizens.
-            </p>
-            <p>
-                We aim to nurture learners academically, socially and morally
-                while preparing them for opportunities in a changing world.
-            </p>
-            <a href="#contact" class="text-link">Get in touch →</a>
+        <div class="form-actions">
+          <button type="submit" id="saveStudentBtn">Save Student</button>
+          <button type="button" class="secondary" id="cancelStudentForm">Cancel</button>
         </div>
-
-        <div class="image-placeholder">
-            <span>School Photograph</span>
-            <small>Add an authentic school photograph here</small>
-        </div>
+        <p class="note">Fields marked * are required. Student information is stored in your school's Firebase database.</p>
+      </form>
     </div>
+
+    <div class="toolbar">
+      <input id="studentSearch" type="search" placeholder="Search by name, admission number, class or guardian...">
+      <button class="secondary" id="refreshStudents">Refresh List</button>
+    </div>
+    <div id="studentMessage" class="message"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Admission No.</th><th>Student Name</th><th>Gender</th><th>Class</th><th>Stream</th><th>Guardian</th><th>Guardian Phone</th><th>Actions</th></tr></thead>
+        <tbody id="studentsTable"><tr><td colspan="8" class="empty">Loading student records...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page" id="page-coming">
+    <div class="panel"><h2 id="comingTitle">Section</h2><p class="note">This section has not been connected yet. We will build it after completing student management.</p></div>
+  </div>
 </section>
-
-<section class="section academics-section" id="academics">
-    <div class="section-heading">
-        <span>OUR ACADEMICS</span>
-        <h2>Learning for a Better Future</h2>
-        <p>Our senior school learning structure.</p>
-    </div>
-
-    <div class="card-grid">
-        <article class="info-card">
-            <div class="card-number">10</div>
-            <h3>Grade 10</h3>
-            <p>Supporting learners as they begin senior school.</p>
-        </article>
-
-        <article class="info-card">
-            <div class="card-number">11</div>
-            <h3>Grade 11</h3>
-            <p>Building knowledge, skills and competencies.</p>
-        </article>
-
-        <article class="info-card">
-            <div class="card-number">12</div>
-            <h3>Grade 12</h3>
-            <p>Preparing learners for future opportunities.</p>
-        </article>
-    </div>
-</section>
-
-<section class="section admissions-section" id="admissions">
-    <div class="section-heading">
-        <span>JOIN OUR SCHOOL</span>
-        <h2>Admissions Are Welcome</h2>
-        <p>Begin your application to Nakami Friends Senior School.</p>
-    </div>
-
-    <div class="admission-box">
-        <div>
-            <h3>Become Part of Our Community</h3>
-            <p>
-                Interested applicants can submit an online application
-                and track their admission progress.
-            </p>
-        </div>
-        <a href="admissions.html" class="btn btn-gold">Apply Online</a>
-    </div>
-</section>
-
-<section class="section facilities-section" id="facilities">
-    <div class="section-heading">
-        <span>SCHOOL ENVIRONMENT</span>
-        <h2>Our Learning Environment</h2>
-        <p>A supportive environment for learning and personal growth.</p>
-    </div>
-
-    <div class="card-grid">
-        <article class="info-card">
-            <h3>Learning Facilities</h3>
-            <p>Facilities that support effective teaching and learning.</p>
-        </article>
-        <article class="info-card">
-            <h3>Technology</h3>
-            <p>Encouraging digital literacy and innovation.</p>
-        </article>
-        <article class="info-card">
-            <h3>Student Life</h3>
-            <p>Promoting teamwork, creativity and responsibility.</p>
-        </article>
-    </div>
-</section>
-
-<section class="section news-section" id="news">
-    <div class="section-heading">
-        <span>STAY INFORMED</span>
-        <h2>Latest School Announcements</h2>
-    </div>
-    <div id="publicNews" class="card-grid">
-        <p>School announcements will appear here.</p>
-    </div>
-</section>
-
-<section class="section contact-section" id="contact">
-    <div class="section-heading">
-        <span>CONTACT US</span>
-        <h2>We Would Love to Hear From You</h2>
-    </div>
-    <div class="contact-content">
-        <div>
-            <h3>Nakami Friends Senior School</h3>
-            <p>Email: Add official school email</p>
-            <p>Telephone: Add school telephone</p>
-            <p>Location: Add school location</p>
-        </div>
-        <div>
-            <h3>School Information</h3>
-            <p>For admissions and other enquiries, contact the school administration.</p>
-        </div>
-    </div>
-</section>
-
 </main>
+</div>
 
-<footer class="site-footer">
-    <div>
-        <strong>NAKAMI FRIENDS SENIOR SCHOOL</strong>
-        <p>Building Knowledge. Inspiring Excellence.</p>
-    </div>
-    <p>© <span id="year"></span> Nakami Friends Senior School. All rights reserved.</p>
-</footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore,doc,getDoc,collection,addDoc,getDocs,updateDoc,deleteDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-<script src="script.js"></script>
+const firebaseConfig = {
+  apiKey: "AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
+  authDomain: "nakami-friends-school.firebaseapp.com",
+  projectId: "nakami-friends-school",
+  storageBucket: "nakami-friends-school.firebasestorage.app",
+  messagingSenderId: "643103836630",
+  appId: "1:643103836630:web:3db8c49d3912b1600e3c77",
+  measurementId: "G-TZNVT0EFQ0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const statusBox = document.getElementById("status");
+const dashboard = document.getElementById("dashboard");
+const studentsRef = collection(db,"students");
+let currentAdmin = null;
+let studentRows = [];
+let editingStudentId = null;
+
+function showMessage(elementId,text,type){
+  const el=document.getElementById(elementId);
+  el.textContent=text;
+  el.className="message "+type;
+}
+function clearMessage(elementId){
+  const el=document.getElementById(elementId);
+  el.textContent="";
+  el.className="message";
+}
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function openPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll("#mainMenu a").forEach(a=>a.classList.remove("active"));
+  const link=document.querySelector(`#mainMenu a[data-page="${page}"]`);
+  if(link) link.classList.add("active");
+  if(page==="overview"){
+    document.getElementById("page-overview").classList.add("active");
+    document.getElementById("topTitle").textContent="ADMIN Dashboard";
+  }else if(page==="students"){
+    document.getElementById("page-students").classList.add("active");
+    document.getElementById("topTitle").textContent="Student Management";
+    loadStudents();
+  }else{
+    document.getElementById("page-coming").classList.add("active");
+    document.getElementById("comingTitle").textContent=link ? link.textContent : "Section";
+    document.getElementById("topTitle").textContent=link ? link.textContent : "ADMIN Dashboard";
+  }
+}
+document.getElementById("mainMenu").addEventListener("click",e=>{
+  const link=e.target.closest("a[data-page]");
+  if(!link)return;
+  e.preventDefault();
+  openPage(link.dataset.page);
+});
+
+onAuthStateChanged(auth,async user=>{
+  if(!user){window.location.replace("/login.html");return;}
+  try{
+    const profile=await getDoc(doc(db,"users",user.uid));
+    if(!profile.exists()) throw new Error("No school account profile found.");
+    const data=profile.data();
+    if(data.role!=="ADMIN" || data.active!==true){
+      await signOut(auth);
+      statusBox.textContent="Access denied. This account is not an active administrator.";
+      return;
+    }
+    currentAdmin=user;
+    document.getElementById("adminEmail").textContent=user.email || "";
+    statusBox.style.display="none";
+    dashboard.style.display="flex";
+    await loadStudents();
+  }catch(error){
+    console.error(error);
+    statusBox.textContent="Unable to verify administrator access. Please check your connection and Firestore rules.";
+  }
+});
+
+async function loadStudents(){
+  const tbody=document.getElementById("studentsTable");
+  tbody.innerHTML='<tr><td colspan="8" class="empty">Loading student records...</td></tr>';
+  clearMessage("studentMessage");
+  try{
+    const snapshot=await getDocs(studentsRef);
+    studentRows=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+    studentRows.sort((a,b)=>String(a.fullName||"").localeCompare(String(b.fullName||"")));
+    document.getElementById("studentCount").textContent=studentRows.length;
+    renderStudents();
+  }catch(error){
+    console.error(error);
+    tbody.innerHTML='<tr><td colspan="8" class="empty">Could not load records. Check the Firestore rules in the next setup step.</td></tr>';
+    showMessage("studentMessage","Could not load students: "+error.message,"error");
+  }
+}
+function renderStudents(){
+  const term=document.getElementById("studentSearch").value.trim().toLowerCase();
+  const filtered=studentRows.filter(s=>
+    [s.admissionNumber,s.fullName,s.gender,s.className,s.stream,s.guardianName,s.guardianPhone]
+      .some(v=>String(v||"").toLowerCase().includes(term))
+  );
+  const tbody=document.getElementById("studentsTable");
+  if(!filtered.length){
+    tbody.innerHTML=`<tr><td colspan="8" class="empty">${studentRows.length ? "No matching students found." : "No students registered yet. Select Register Student to add the first record."}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML=filtered.map(s=>`
+    <tr>
+      <td>${safe(s.admissionNumber)}</td><td>${safe(s.fullName)}</td>
+      <td>${safe(s.gender)}</td><td>${safe(s.className)}</td>
+      <td>${safe(s.stream||"—")}</td><td>${safe(s.guardianName)}</td>
+      <td>${safe(s.guardianPhone)}</td>
+      <td><div class="actions">
+        <button class="small-btn" data-edit="${safe(s.id)}">Edit</button>
+        <button class="small-btn danger" data-delete="${safe(s.id)}">Delete</button>
+      </div></td>
+    </tr>`).join("");
+}
+document.getElementById("studentSearch").addEventListener("input",renderStudents);
+document.getElementById("refreshStudents").addEventListener("click",loadStudents);
+document.getElementById("showAddStudent").addEventListener("click",()=>{
+  resetStudentForm();
+  document.getElementById("studentFormPanel").classList.add("show");
+  document.getElementById("studentFormPanel").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("cancelStudentForm").addEventListener("click",()=>{
+  document.getElementById("studentFormPanel").classList.remove("show");
+  resetStudentForm();
+});
+function resetStudentForm(){
+  editingStudentId=null;
+  document.getElementById("studentForm").reset();
+  document.getElementById("formTitle").textContent="Register New Student";
+  document.getElementById("saveStudentBtn").textContent="Save Student";
+  clearMessage("formMessage");
+}
+function getFormData(){
+  return {
+    admissionNumber:document.getElementById("admissionNumber").value.trim(),
+    fullName:document.getElementById("fullName").value.trim(),
+    gender:document.getElementById("gender").value,
+    className:document.getElementById("className").value,
+    stream:document.getElementById("stream").value.trim(),
+    dateOfBirth:document.getElementById("dateOfBirth").value,
+    guardianName:document.getElementById("guardianName").value.trim(),
+    guardianPhone:document.getElementById("guardianPhone").value.trim()
+  };
+}
+document.getElementById("studentForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!currentAdmin)return;
+  const btn=document.getElementById("saveStudentBtn");
+  const data=getFormData();
+  btn.disabled=true;btn.textContent="SAVING...";
+  clearMessage("formMessage");
+  try{
+    const duplicate=studentRows.find(s=>
+      String(s.admissionNumber||"").toLowerCase()===data.admissionNumber.toLowerCase()
+      && s.id!==editingStudentId
+    );
+    if(duplicate) throw new Error("That admission number is already registered. Please use a different number.");
+    if(editingStudentId){
+      await updateDoc(doc(db,"students",editingStudentId),{...data,updatedAt:serverTimestamp(),updatedBy:currentAdmin.uid});
+      showMessage("studentMessage","Student record updated successfully.","success");
+    }else{
+      await addDoc(studentsRef,{...data,createdAt:serverTimestamp(),createdBy:currentAdmin.uid});
+      showMessage("studentMessage","Student registered successfully.","success");
+    }
+    document.getElementById("studentFormPanel").classList.remove("show");
+    resetStudentForm();
+    await loadStudents();
+  }catch(error){
+    console.error(error);
+    showMessage("formMessage",error.message || "Unable to save student record.","error");
+  }finally{
+    btn.disabled=false;
+    btn.textContent=editingStudentId?"Update Student":"Save Student";
+  }
+});
+document.getElementById("studentsTable").addEventListener("click",async e=>{
+  const edit=e.target.closest("[data-edit]");
+  const del=e.target.closest("[data-delete]");
+  if(edit){
+    const s=studentRows.find(x=>x.id===edit.dataset.edit);
+    if(!s)return;
+    editingStudentId=s.id;
+    for(const key of ["admissionNumber","fullName","gender","className","stream","dateOfBirth","guardianName","guardianPhone"]){
+      document.getElementById(key).value=s[key]||"";
+    }
+    document.getElementById("formTitle").textContent="Edit Student Record";
+    document.getElementById("saveStudentBtn").textContent="Update Student";
+    clearMessage("formMessage");
+    document.getElementById("studentFormPanel").classList.add("show");
+    document.getElementById("studentFormPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  if(del){
+    const s=studentRows.find(x=>x.id===del.dataset.delete);
+    if(!s)return;
+    if(!confirm(`Delete the student record for ${s.fullName} (${s.admissionNumber})? This cannot be undone.`))return;
+    del.disabled=true;
+    try{
+      await deleteDoc(doc(db,"students",s.id));
+      showMessage("studentMessage","Student record deleted.","success");
+      await loadStudents();
+    }catch(error){
+      console.error(error);
+      showMessage("studentMessage","Could not delete record: "+error.message,"error");
+      del.disabled=false;
+    }
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+  await signOut(auth);
+  window.location.replace("/login.html");
+});
+</script>
 </body>
 </html>
