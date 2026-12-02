@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADMIN Dashboard | Nakami Friends School</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f5f9;color:#17243b}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#092b52;color:white;padding:25px 16px}
+.brand{font-size:19px;font-weight:bold;color:#edc65b;margin-bottom:35px}
+.menu{display:grid;gap:8px}
+.menu a{padding:13px;color:#dce6f2;text-decoration:none;border-radius:7px}
+.menu a.active,.menu a:hover{background:#174a78;color:white}
+.main{flex:1;min-width:0}
+.topbar{background:white;padding:20px 25px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e5e9ef}
+.topbar h2{font-size:20px}
+button{border:0;border-radius:7px;padding:11px 16px;background:#092b52;color:white;cursor:pointer}
+.content{padding:25px}
+.welcome{background:#092b52;color:white;padding:28px;border-radius:12px;margin-bottom:22px}
+.welcome h1{margin-bottom:9px}
+.welcome p{color:#d8e4f0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.card{background:white;padding:22px;border-radius:10px;border:1px solid #e5e9ef}
+.card h3{font-size:15px;color:#64748b;margin-bottom:12px}
+.card p{font-size:21px;font-weight:bold;color:#092b52}
+.notice{margin-top:22px;background:white;padding:22px;border-radius:10px}
+.notice p{margin-top:10px;color:#64748b;line-height:1.6}
+#status{padding:30px;text-align:center;color:#092b52}
+@media(max-width:700px){
+.layout{display:block}
+.sidebar{width:100%;padding:15px}
+.brand{margin-bottom:12px}
+.menu{grid-template-columns:repeat(2,1fr)}
+.content{padding:15px}
+.topbar{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<div id="status">Verifying administrator access...</div>
+
+<div class="layout" id="dashboard" style="display:none">
+
+<aside class="sidebar">
+  <div class="brand">NAKAMI FRIENDS SCHOOL</div>
+  <nav class="menu">
+    <a href="#" class="active">Overview</a>
+    <a href="#">Students</a>
+    <a href="#">Teachers</a>
+    <a href="#">Admissions</a>
+    <a href="#">Academic</a>
+    <a href="#">Departments</a>
+    <a href="#">Announcements</a>
+    <a href="#">Reports</a>
+    <a href="#">Settings</a>
+  </nav>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <h2>ADMIN Dashboard</h2>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <section class="content">
+    <div class="welcome">
+      <h1>Welcome, Administrator</h1>
+      <p>NAKAMI FRIENDS SCHOOL Management System</p>
+      <p id="adminEmail" style="margin-top:12px"></p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Total Students</h3>
+        <p>Not configured</p>
+      </div>
+      <div class="card">
+        <h3>Teachers</h3>
+        <p>Not configured</p>
+      </div>
+      <div class="card">
+        <h3>Pending Admissions</h3>
+        <p>Not configured</p>
+      </div>
+      <div class="card">
+        <h3>School Staff</h3>
+        <p>Not configured</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      <h3>Administrator Control Centre</h3>
+      <p>
+        Your administrator account has been verified.
+        We will connect student management, teacher registration,
+        admissions, academic management, reports and school settings
+        in the upcoming development steps.
+      </p>
+    </div>
+  </section>
+</main>
+</div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {getAuth,onAuthStateChanged,signOut}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {getFirestore,doc,getDoc}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
+  authDomain: "nakami-friends-school.firebaseapp.com",
+  projectId: "nakami-friends-school",
+  storageBucket: "nakami-friends-school.firebasestorage.app",
+  messagingSenderId: "643103836630",
+  appId: "1:643103836630:web:3db8c49d3912b1600e3c77",
+  measurementId: "G-TZNVT0EFQ0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const status = document.getElementById("status");
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.replace("/login.html");
+    return;
+  }
+
+  try {
+    const profile = await getDoc(doc(db, "users", user.uid));
+
+    if (!profile.exists()) {
+      throw new Error("No school account profile found.");
+    }
+
+    const data = profile.data();
+
+    if (data.role !== "ADMIN" || data.active !== true) {
+      await signOut(auth);
+      status.textContent = "Access denied. This account is not an active administrator.";
+      return;
+    }
+
+    document.getElementById("adminEmail").textContent = user.email;
+    status.style.display = "none";
+    document.getElementById("dashboard").style.display = "flex";
+
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Unable to verify administrator access. Please try again.";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  window.location.replace("/login.html");
+});
+</script>
+
+</body>
+</html>
