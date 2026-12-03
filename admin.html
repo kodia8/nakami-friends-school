@@ -13,15 +13,14 @@ body{font-family:Arial,sans-serif;background:#f3f5f9;color:#17243b}
 .sidebar{width:250px;background:#092b52;color:white;padding:22px 15px;flex-shrink:0}
 .brand{font-size:18px;font-weight:bold;color:#edc65b;margin-bottom:25px}
 .menu{display:grid;gap:7px}
-.menu button{width:100%;text-align:left;background:transparent;color:#dce6f2;padding:13px;border-radius:7px}
+.menu button{width:100%;text-align:left;background:transparent;color:#dce6f2;padding:13px}
 .menu button.active,.menu button:hover{background:#174a78;color:white}
 .main{flex:1;min-width:0}
-.topbar{background:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e5e9ef}
+.topbar{background:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e9ef}
 .topbar h2{font-size:19px}
 .content{padding:22px}
 button{border:0;border-radius:7px;padding:11px 15px;background:#092b52;color:white;cursor:pointer;font-size:14px}
-button:disabled{opacity:.5;cursor:not-allowed}
-button:hover:not(:disabled){opacity:.88}
+button:disabled{opacity:.5}
 .welcome{background:#092b52;color:white;padding:26px;border-radius:12px;margin-bottom:20px}
 .welcome h1{margin-bottom:9px}
 .welcome p{color:#d8e4f0;margin-top:6px}
@@ -69,7 +68,6 @@ hr{border:0;border-top:1px solid #dce2e9;margin:15px 0}
 .filters{grid-template-columns:1fr}
 }
 @media print{
-body{background:white}
 .sidebar,.topbar,.no-print{display:none!important}
 .content{padding:0}
 .application{break-inside:avoid}
@@ -87,7 +85,6 @@ Verifying administrator access...
 
 <aside class="sidebar">
 <div class="brand">NAKAMI FRIENDS SCHOOL</div>
-
 <nav class="menu" id="mainMenu">
 <button class="active" data-page="overview">Overview</button>
 <button data-page="admissions">Admissions</button>
@@ -102,7 +99,6 @@ Verifying administrator access...
 </aside>
 
 <main class="main">
-
 <header class="topbar">
 <h2>ADMIN Dashboard</h2>
 <button id="logoutBtn">Logout</button>
@@ -111,7 +107,6 @@ Verifying administrator access...
 <div class="content">
 
 <section class="page active" id="overview">
-
 <div class="welcome">
 <h1>Welcome, Administrator</h1>
 <p>NAKAMI FRIENDS SENIOUR SCHOOL Management System</p>
@@ -129,14 +124,12 @@ Verifying administrator access...
 
 <div class="section">
 <h2>Administrator Control Centre</h2>
-<p>Use the menu to manage school operations. Admissions is connected to your Firestore database.</p>
+<p>Use the menu to manage school operations.</p>
 <p class="small" style="margin-top:10px">Motto: HADI KILELE</p>
 </div>
-
 </section>
 
 <section class="page" id="admissions">
-
 <div class="section">
 <h2>Student Admissions Management</h2>
 <p class="small">Review applications submitted through the public school website.</p>
@@ -172,32 +165,30 @@ Verifying administrator access...
 </div>
 
 <p class="small" id="applicationCount" style="margin-top:15px"></p>
-
 <div id="applicationList">
-<div class="empty">Loading applications...</div>
+<div class="empty">Applications will appear here.</div>
 </div>
-
 </div>
 </section>
 
 <section class="page" id="students">
 <div class="section">
 <h2>Student Management</h2>
-<p>Student registration, profiles, grade assignments and student records will be connected in the next stage.</p>
+<p>Student registration and profiles will be connected in the next stage.</p>
 </div>
 </section>
 
 <section class="page" id="teachers">
 <div class="section">
 <h2>Teacher Management</h2>
-<p>Teacher registration, subjects, departments and teacher profiles will be connected in the next stage.</p>
+<p>Teacher registration and profiles will be connected in the next stage.</p>
 </div>
 </section>
 
 <section class="page" id="academic">
 <div class="section">
 <h2>Academic Management</h2>
-<p>Examinations, marks, grading and report cards will be connected in the academic development stage.</p>
+<p>Examinations, marks and report cards will be connected in the academic stage.</p>
 </div>
 </section>
 
@@ -211,21 +202,21 @@ Verifying administrator access...
 <section class="page" id="announcements">
 <div class="section">
 <h2>Announcements</h2>
-<p>School announcements and public website publishing will be connected in a later stage.</p>
+<p>School announcements will be connected in a later stage.</p>
 </div>
 </section>
 
 <section class="page" id="reports">
 <div class="section">
 <h2>Reports</h2>
-<p>School reports and management summaries will be connected in a later stage.</p>
+<p>School reports will be connected in a later stage.</p>
 </div>
 </section>
 
 <section class="page" id="settings">
 <div class="section">
 <h2>School Settings</h2>
-<p>School contact details and website settings will be connected in a later stage.</p>
+<p>School settings will be connected in a later stage.</p>
 </div>
 </section>
 
@@ -234,21 +225,17 @@ Verifying administrator access...
 </div>
 
 <script type="module">
-
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
 getAuth,onAuthStateChanged,signOut
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
 getFirestore,doc,getDoc,collection,getDocs,
 updateDoc,serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
 apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
@@ -273,12 +260,8 @@ let currentFilter="ALL";
 let currentUser=null;
 
 function safe(value){
-return String(value ?? "").replace(/[&<>"']/g,char=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
 }[char]));
 }
 
@@ -293,7 +276,6 @@ document.getElementById("admissionMessage").classList.add("hidden");
 }
 
 function showPage(page){
-
 document.querySelectorAll(".page").forEach(section=>{
 section.classList.toggle("active",section.id===page);
 });
@@ -302,102 +284,79 @@ document.querySelectorAll("#mainMenu button").forEach(button=>{
 button.classList.toggle("active",button.dataset.page===page);
 });
 
-if(page==="admissions"){
-loadApplications();
-}
+if(page==="admissions") loadApplications();
 }
 
-document.getElementById("mainMenu").addEventListener("click",event=>{
-const button=event.target.closest("button[data-page]");
-if(!button)return;
+/* Navigation: each menu button receives its own click listener */
+document.querySelectorAll("#mainMenu button[data-page]").forEach(button=>{
+button.addEventListener("click",()=>{
 showPage(button.dataset.page);
 });
-
+});
 
 document.getElementById("statusTabs").addEventListener("click",event=>{
 const button=event.target.closest("button[data-filter]");
 if(!button)return;
-
 currentFilter=button.dataset.filter;
-
-document.querySelectorAll("[data-filter]").forEach(tab=>{
+document.querySelectorAll("#statusTabs button").forEach(tab=>{
 tab.classList.toggle("active",tab===button);
 });
-
 renderApplications();
 });
-
 
 document.getElementById("searchApplicant").addEventListener("input",renderApplications);
 document.getElementById("gradeFilter").addEventListener("change",renderApplications);
 
-
 async function loadApplications(){
-
 applicationList.innerHTML='<div class="empty">Loading applications...</div>';
 hideMessage();
 
 try{
-
 const snapshot=await getDocs(collection(db,"admissions"));
-
-applications=snapshot.docs.map(documentSnapshot=>({
-id:documentSnapshot.id,
-...documentSnapshot.data()
+applications=snapshot.docs.map(item=>({
+id:item.id,...item.data()
 }));
 
-applications.sort((a,b)=>{
-const dateA=a.submittedAt?.toMillis?.()||0;
-const dateB=b.submittedAt?.toMillis?.()||0;
-return dateB-dateA;
-});
+applications.sort((a,b)=>
+(a.submittedAt?.toMillis?.()||0)-(b.submittedAt?.toMillis?.()||0)
+).reverse();
 
 updateStatistics();
 renderApplications();
 
 }catch(error){
-
 console.error("Admissions loading error:",error);
-
-applicationList.innerHTML=
-'<div class="empty">Could not load applications. Please check your internet connection and Firebase permissions.</div>';
-
+applicationList.innerHTML='<div class="empty">Could not load applications.</div>';
 showMessage("Firebase error: "+error.message);
 }
 }
 
-
 function updateStatistics(){
-
-const pending=applications.filter(a=>(a.status||"PENDING")==="PENDING").length;
-const accepted=applications.filter(a=>a.status==="ACCEPTED").length;
-const denied=applications.filter(a=>a.status==="DENIED").length;
-
-document.getElementById("overviewPending").textContent=pending;
-document.getElementById("overviewAccepted").textContent=accepted;
-document.getElementById("overviewDenied").textContent=denied;
+document.getElementById("overviewPending").textContent=
+applications.filter(a=>(a.status||"PENDING").toUpperCase()==="PENDING").length;
+document.getElementById("overviewAccepted").textContent=
+applications.filter(a=>(a.status||"").toUpperCase()==="ACCEPTED").length;
+document.getElementById("overviewDenied").textContent=
+applications.filter(a=>(a.status||"").toUpperCase()==="DENIED").length;
 }
 
+function formatDate(value){
+if(!value)return "Not recorded";
+try{
+const date=value.toDate?value.toDate():new Date(value);
+return isNaN(date.getTime())?"Not recorded":date.toLocaleString();
+}catch{return "Not recorded";}
+}
 
 function renderApplications(){
-
 const search=document.getElementById("searchApplicant").value.trim().toLowerCase();
 const grade=document.getElementById("gradeFilter").value;
 
 const filtered=applications.filter(a=>{
-
 const status=(a.status||"PENDING").toUpperCase();
-
-const matchesStatus=currentFilter==="ALL"||status===currentFilter;
-
-const matchesSearch=
-String(a.studentName||"").toLowerCase().includes(search)||
-String(a.id||"").toLowerCase().includes(search);
-
-const matchesGrade=grade==="ALL"||a.applyingGrade===grade;
-
-return matchesStatus&&matchesSearch&&matchesGrade;
-
+return (currentFilter==="ALL"||status===currentFilter)
+&& (String(a.studentName||"").toLowerCase().includes(search)||String(a.id).toLowerCase().includes(search))
+&& (grade==="ALL"||a.applyingGrade===grade);
 });
 
 document.getElementById("applicationCount").textContent=
@@ -409,23 +368,17 @@ return;
 }
 
 applicationList.innerHTML=filtered.map(a=>{
-
 const id=safe(a.id);
 const decision=(a.status||"PENDING").toUpperCase();
 
 return `
 <div class="application" data-application="${id}">
-
 <h3>${safe(a.studentName||"Unnamed applicant")}</h3>
-
 <p><b>Reference:</b> ${id}</p>
 <p><b>Applying for:</b> ${safe(a.applyingGrade)}</p>
 <p><b>Parent:</b> ${safe(a.parentName)}</p>
 <p><b>Phone:</b> ${safe(a.phone)}</p>
-
-<p><b>Status:</b>
-<span class="status ${safe(decision)}">${safe(decision)}</span>
-</p>
+<p><b>Status:</b> <span class="status ${safe(decision)}">${safe(decision)}</span></p>
 
 <div class="application-actions no-print">
 <button data-action="details" data-id="${id}">View Details</button>
@@ -433,7 +386,6 @@ return `
 </div>
 
 <div class="details" id="details-${id}">
-
 <p><b>Date of birth:</b> ${safe(a.dob)}</p>
 <p><b>Gender:</b> ${safe(a.gender)}</p>
 <p><b>Previous school:</b> ${safe(a.previousSchool)}</p>
@@ -442,78 +394,40 @@ return `
 <p><b>Location:</b> ${safe(a.location)}</p>
 <p><b>Parent message:</b> ${safe(a.message)}</p>
 <p><b>Submission date:</b> ${safe(formatDate(a.submittedAt))}</p>
-
 <hr>
-
 <div class="no-print">
-
 <label>Admission decision</label>
 <select data-field="decision">
 <option value="PENDING" ${decision==="PENDING"?"selected":""}>Pending</option>
 <option value="ACCEPTED" ${decision==="ACCEPTED"?"selected":""}>Accepted</option>
 <option value="DENIED" ${decision==="DENIED"?"selected":""}>Denied</option>
 </select>
-
 <label>Message to applicant</label>
 <textarea data-field="message" placeholder="Enter your admission message">${safe(a.adminMessage)}</textarea>
-
 <label>Reporting date (accepted applicants only)</label>
 <input type="date" data-field="date" value="${safe(a.reportingDate)}">
-
 <label>Private administrator notes</label>
-<textarea data-field="notes" placeholder="Only school administrators can see these notes">${safe(a.adminNotes)}</textarea>
-
+<textarea data-field="notes" placeholder="Only administrators can see these notes">${safe(a.adminNotes)}</textarea>
 <button class="accept" data-action="save" data-id="${id}">Save Decision and Notes</button>
-
 </div>
 </div>
-</div>
-`;
+</div>`;
 }).join("");
-
 }
-
-
-function formatDate(value){
-
-if(!value)return "Not recorded";
-
-try{
-const date=value.toDate?value.toDate():new Date(value);
-if(isNaN(date.getTime()))return "Not recorded";
-return date.toLocaleString();
-}catch{
-return "Not recorded";
-}
-
-}
-
 
 applicationList.addEventListener("click",async event=>{
-
 const button=event.target.closest("button[data-action]");
 if(!button)return;
 
 const id=button.dataset.id;
-const action=button.dataset.action;
-
-if(action==="details"){
+if(button.dataset.action==="details"){
 document.getElementById("details-"+id)?.classList.toggle("open");
 }
-
-if(action==="save"){
-await saveDecision(id,button);
-}
-
-if(action==="print"){
-printApplication(id);
-}
-
+if(button.dataset.action==="save") await saveDecision(id,button);
+if(button.dataset.action==="print") printApplication(id);
 });
 
-
 async function saveDecision(id,button){
-
 const card=applicationList.querySelector(`[data-application="${CSS.escape(id)}"]`);
 if(!card)return;
 
@@ -526,19 +440,14 @@ if(decision==="ACCEPTED"&&!reportingDate){
 alert("Please enter a reporting date for an accepted applicant.");
 return;
 }
-
 if(decision!=="ACCEPTED"&&reportingDate){
 alert("Only accepted applicants should have a reporting date.");
 return;
 }
-
-if(!confirm("Are you sure you want to save this admission decision?"))return;
+if(!confirm("Save this admission decision?"))return;
 
 button.disabled=true;
-button.textContent="Saving...";
-
 try{
-
 await updateDoc(doc(db,"admissions",id),{
 status:decision,
 adminMessage:message,
@@ -547,146 +456,82 @@ adminNotes:notes,
 updatedAt:serverTimestamp(),
 updatedBy:currentUser.uid
 });
-
-showMessage("Admission decision and private notes saved successfully.");
-
+showMessage("Admission decision and notes saved successfully.");
 await loadApplications();
-
 }catch(error){
-
-console.error("Saving decision error:",error);
-alert("Unable to save. "+error.message);
-
+alert("Unable to save: "+error.message);
+console.error(error);
 }finally{
-
 button.disabled=false;
-button.textContent="Save Decision and Notes";
-
 }
-
 }
-
 
 function printApplication(id){
-
 const a=applications.find(item=>item.id===id);
 if(!a)return;
 
 const printWindow=window.open("","_blank");
-
 if(!printWindow){
-alert("Please allow pop-ups to print the application.");
+alert("Please allow pop-ups to print.");
 return;
 }
 
 const fields=[
-["Reference",a.id],
-["Student name",a.studentName],
-["Date of birth",a.dob],
-["Gender",a.gender],
-["Applying grade",a.applyingGrade],
-["Previous school",a.previousSchool],
-["Last class",a.lastClass],
-["Parent/guardian",a.parentName],
-["Parent phone",a.phone],
-["Parent email",a.email],
-["Location",a.location],
-["Parent message",a.message],
+["Reference",a.id],["Student name",a.studentName],
+["Date of birth",a.dob],["Gender",a.gender],
+["Applying grade",a.applyingGrade],["Previous school",a.previousSchool],
+["Last class",a.lastClass],["Parent/guardian",a.parentName],
+["Parent phone",a.phone],["Parent email",a.email],
+["Location",a.location],["Parent message",a.message],
 ["Application status",a.status||"PENDING"],
 ["Administrator message",a.adminMessage],
-["Reporting date",a.reportingDate],
-["Submission date",formatDate(a.submittedAt)]
+["Reporting date",a.reportingDate],["Submission date",formatDate(a.submittedAt)]
 ];
 
 printWindow.document.write(`
-<!DOCTYPE html>
-<html>
-<head>
-<title>Admission Application</title>
-<style>
-body{font-family:Arial;padding:30px;color:#17243b}
-h1{color:#092b52;margin-bottom:5px}
-h2{margin:25px 0 12px}
-p{margin:8px 0;line-height:1.5}
-.line{border-bottom:1px solid #ddd;padding:9px 0}
-small{color:#64748b}
-</style>
-</head>
-<body>
+<html><head><title>Admission Application</title>
+<style>body{font-family:Arial;padding:30px;color:#17243b}h1{color:#092b52}.line{border-bottom:1px solid #ddd;padding:9px 0}</style>
+</head><body>
 <h1>NAKAMI FRIENDS SENIOUR SCHOOL</h1>
-<small>HADI KILELE</small>
-<h2>STUDENT ADMISSION APPLICATION</h2>
-${fields.map(([label,value])=>`
-<div class="line"><b>${safe(label)}:</b> ${safe(value||"Not provided")}</div>
-`).join("")}
-<p style="margin-top:35px">Administrator signature: ______________________</p>
+<p>HADI KILELE</p><h2>STUDENT ADMISSION APPLICATION</h2>
+${fields.map(([label,value])=>`<div class="line"><b>${safe(label)}:</b> ${safe(value||"Not provided")}</div>`).join("")}
 <script>window.onload=function(){window.print()}<\/script>
-</body>
-</html>
-`);
-
+</body></html>`);
 printWindow.document.close();
-
 }
-
 
 document.getElementById("downloadBtn").addEventListener("click",()=>{
-
-const headers=[
-"Reference","Student Name","Applying Grade","Date of Birth",
-"Gender","Previous School","Last Class","Parent Name",
-"Phone","Email","Location","Status","Admin Message",
-"Reporting Date","Submission Date"
-];
-
+const headers=["Reference","Student Name","Applying Grade","Date of Birth","Gender","Previous School","Last Class","Parent Name","Phone","Email","Location","Status","Admin Message","Reporting Date","Submission Date"];
 const rows=applications.map(a=>[
-a.id,a.studentName,a.applyingGrade,a.dob,a.gender,
-a.previousSchool,a.lastClass,a.parentName,a.phone,
-a.email,a.location,a.status,a.adminMessage,
-a.reportingDate,formatDate(a.submittedAt)
+a.id,a.studentName,a.applyingGrade,a.dob,a.gender,a.previousSchool,
+a.lastClass,a.parentName,a.phone,a.email,a.location,a.status,
+a.adminMessage,a.reportingDate,formatDate(a.submittedAt)
 ]);
-
-function csvCell(value){
-return '"'+String(value??"").replace(/"/g,'""')+'"';
-}
-
+const csvCell=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
 const csv=[headers,...rows].map(row=>row.map(csvCell).join(",")).join("\r\n");
-
 const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
 const url=URL.createObjectURL(blob);
 const link=document.createElement("a");
-
 link.href=url;
 link.download="Nakami_School_Admissions.csv";
 link.click();
-
 URL.revokeObjectURL(url);
-
 });
-
 
 document.getElementById("refreshBtn").addEventListener("click",loadApplications);
 
-
 onAuthStateChanged(auth,async user=>{
-
 if(!user){
 window.location.replace("/login.html");
 return;
 }
-
 currentUser=user;
 
 try{
-
 const profile=await getDoc(doc(db,"users",user.uid));
-
-if(!profile.exists()){
-throw new Error("Administrator account profile was not found.");
-}
+if(!profile.exists())throw new Error("Administrator profile was not found.");
 
 const data=profile.data();
-
 if(data.role!=="ADMIN"||data.active!==true){
 await signOut(auth);
 statusBox.textContent="Access denied. This account is not an active administrator.";
@@ -694,31 +539,23 @@ return;
 }
 
 document.getElementById("adminEmail").textContent=user.email||"Administrator";
-
 statusBox.style.display="none";
 dashboard.style.display="flex";
 
 }catch(error){
-
 console.error(error);
 statusBox.textContent="Unable to verify administrator access: "+error.message;
-
 }
-
 });
 
-
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
-
 try{
 await signOut(auth);
 window.location.replace("/login.html");
 }catch(error){
 alert("Logout failed: "+error.message);
 }
-
 });
-
 </script>
 </body>
 </html>
