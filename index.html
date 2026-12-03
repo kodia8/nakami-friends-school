@@ -8,9 +8,10 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--navy:#092b52;--blue:#1268b3;--gold:#e8b94f;--light:#f4f7fb}
+html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;color:#26364a;background:white;line-height:1.6}
 header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:19px;font-weight:bold;color:white}
+.logo{font-size:19px;font-weight:bold}
 .logo span{color:var(--gold)}
 nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:14px}
@@ -35,16 +36,21 @@ section{padding:65px 7%}
 .admission{background:var(--navy);color:white}
 .admission .section-title{color:white}
 .admission .section-intro{color:#dce8f5}
-.form-box{max-width:650px;margin:auto;background:white;color:#26364a;padding:25px;border-radius:10px}
-input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccd5df;border-radius:5px;font-size:15px}
-label{font-weight:bold;font-size:14px}
-.form-box button{width:100%;font-size:15px}
-.notice{background:#fff8e5;border-left:4px solid var(--gold);padding:15px;margin:12px 0;border-radius:4px}
+.form-box{max-width:750px;margin:auto;background:white;color:#26364a;padding:25px;border-radius:10px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccd5df;border-radius:5px;font-size:15px;background:white}
+label{font-weight:bold;font-size:14px;display:block}
+.form-box button{font-size:15px}
+.notice{background:#fff8e5;border-left:4px solid var(--gold);padding:15px;margin:12px 0;border-radius:4px;color:#493a16}
 .result{margin-top:15px;padding:15px;background:#edf4fb;border-radius:5px;display:none}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.full{grid-column:1/-1}
+.form-heading{color:var(--navy);margin:22px 0 10px;border-bottom:1px solid #e5eaf0;padding-bottom:8px}
+.success-box{display:none;max-width:750px;margin:20px auto;background:#eaf8ef;color:#155b32;padding:25px;border-radius:10px;text-align:center}
+.reference-code{font-size:30px;font-weight:bold;letter-spacing:4px;color:var(--navy);background:white;padding:15px;margin:15px 0;border:2px dashed var(--gold);border-radius:8px;overflow-wrap:anywhere}
+.copy-btn{background:var(--navy);color:white;padding:12px 20px;border:0;border-radius:5px;cursor:pointer;margin:5px}
 footer{background:#061d38;color:white;padding:35px 7%;text-align:center}
 footer a{color:var(--gold);text-decoration:none}
 footer p{margin:8px}
-.mobile-menu{display:none}
 @media(max-width:650px){
 header{align-items:flex-start}
 nav{width:100%;gap:12px}
@@ -52,6 +58,9 @@ nav a{font-size:13px}
 .hero{min-height:430px;padding:45px 6%}
 .btn.secondary{margin:10px 0 0}
 section{padding:48px 6%}
+.field-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.reference-code{font-size:24px}
 }
 </style>
 </head>
@@ -101,22 +110,103 @@ section{padding:48px 6%}
 </section>
 
 <section class="admission" id="admissions">
-<h2 class="section-title">Online Admissions</h2>
-<p class="section-intro">Interested in joining Nakami Friends School? Contact the school to begin your admission application.</p>
-<div class="form-box">
-<h3>Admission Enquiries</h3>
-<div class="notice">Please contact the school administration for the official application process and available admission requirements.</div>
-<a class="btn" href="login.html">Staff Admission Portal</a>
+<h2 class="section-title">Online Student Admissions</h2>
+<p class="section-intro">Complete the form below to apply for admission to Nakami Friends School.</p>
+
+<div class="form-box" id="applicationBox">
+<form id="admissionForm">
+<h3 class="form-heading">Student Information</h3>
+<div class="field-grid">
+<div class="full">
+<label>Student Full Name *</label>
+<input name="studentName" required placeholder="Enter student's full name">
+</div>
+<div>
+<label>Date of Birth *</label>
+<input type="date" name="dob" required>
+</div>
+<div>
+<label>Gender *</label>
+<select name="gender" required>
+<option value="">Select gender</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+</div>
+<div>
+<label>Previous School *</label>
+<input name="previousSchool" required placeholder="Previous school">
+</div>
+<div>
+<label>Last Class Attended *</label>
+<input name="lastClass" required placeholder="e.g. Grade 9">
+</div>
+<div class="full">
+<label>Class Applying For *</label>
+<select name="applyingGrade" required>
+<option value="">Select class</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+</div>
+</div>
+
+<h3 class="form-heading">Parent / Guardian Information</h3>
+<div class="field-grid">
+<div class="full">
+<label>Parent / Guardian Full Name *</label>
+<input name="parentName" required placeholder="Enter parent or guardian name">
+</div>
+<div>
+<label>Phone Number *</label>
+<input type="tel" name="phone" required placeholder="07XXXXXXXX">
+</div>
+<div>
+<label>Email Address</label>
+<input type="email" name="email" placeholder="example@email.com">
+</div>
+<div class="full">
+<label>Home Location *</label>
+<input name="location" required placeholder="County, town or village">
+</div>
+<div class="full">
+<label>Additional Information</label>
+<textarea name="message" rows="3" placeholder="Any additional information for the school"></textarea>
+</div>
+</div>
+
+<div class="notice">
+Please check your information carefully before submitting. Your application reference number will be generated after submission.
+</div>
+<button type="submit" class="btn" style="width:100%">SUBMIT ADMISSION APPLICATION</button>
+</form>
+</div>
+
+<div class="success-box" id="successBox">
+<h2>Application Submitted!</h2>
+<p>Your application has been received by this demonstration form.</p>
+<p><strong>Your application reference number is:</strong></p>
+<div class="reference-code" id="generatedReference"></div>
+<button class="copy-btn" onclick="copyReference()">COPY REFERENCE NUMBER</button>
+<div class="notice">
+<strong>IMPORTANT: SAVE YOUR REFERENCE NUMBER!</strong><br>
+Keep this 8-character code safe. You will need it whenever you want to track your admission application.
+</div>
+<button class="btn" onclick="goToTracking()">TRACK MY APPLICATION</button>
+<p style="margin-top:15px">
+<button class="copy-btn" onclick="window.print()">PRINT CONFIRMATION</button>
+</p>
 </div>
 </section>
 
 <section id="tracking">
-<h2 class="section-title">Track Your Application</h2>
-<p class="section-intro">Applicants can check the progress of an admission application using their reference number.</p>
+<h2 class="section-title">Track Your Admission Application</h2>
+<p class="section-intro">Enter the 8-character reference number you received after submitting your application.</p>
 <div class="form-box">
 <label for="reference">Application Reference Number</label>
-<input id="reference" maxlength="8" placeholder="Enter your 8-character reference number">
-<button class="btn" onclick="trackApplication()">Check Application</button>
+<input id="reference" maxlength="8" placeholder="Enter your reference number">
+<button class="btn" style="width:100%" onclick="trackApplication()">CHECK APPLICATION STATUS</button>
 <div id="trackingResult" class="result"></div>
 </div>
 </section>
@@ -142,6 +232,82 @@ section{padding:48px 6%}
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
 
+let currentReference="";
+
+function generateReference(){
+const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+let code="";
+for(let i=0;i<8;i++){
+code+=chars.charAt(Math.floor(Math.random()*chars.length));
+}
+return code;
+}
+
+document.getElementById("admissionForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const formData=new FormData(this);
+const application={
+studentName:formData.get("studentName"),
+dob:formData.get("dob"),
+gender:formData.get("gender"),
+previousSchool:formData.get("previousSchool"),
+lastClass:formData.get("lastClass"),
+applyingGrade:formData.get("applyingGrade"),
+parentName:formData.get("parentName"),
+phone:formData.get("phone"),
+email:formData.get("email"),
+location:formData.get("location"),
+message:formData.get("message"),
+status:"PENDING",
+adminMessage:"",
+reportingDate:"",
+submittedAt:new Date().toISOString()
+};
+
+let applications={};
+try{
+applications=JSON.parse(localStorage.getItem("nakamiApplications")||"{}");
+}catch(error){
+applications={};
+}
+
+do{
+currentReference=generateReference();
+}while(applications[currentReference]);
+
+applications[currentReference]=application;
+
+try{
+localStorage.setItem("nakamiApplications",JSON.stringify(applications));
+}catch(error){
+alert("This browser cannot save the application. Please try another browser.");
+return;
+}
+
+document.getElementById("applicationBox").style.display="none";
+document.getElementById("generatedReference").textContent=currentReference;
+document.getElementById("successBox").style.display="block";
+document.getElementById("successBox").scrollIntoView({behavior:"smooth"});
+});
+
+function copyReference(){
+if(!currentReference)return;
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(currentReference)
+.then(()=>alert("Reference number copied. Save it safely!"))
+.catch(()=>alert("Your reference number is: "+currentReference));
+}else{
+alert("Your reference number is: "+currentReference);
+}
+}
+
+function goToTracking(){
+document.getElementById("reference").value=currentReference;
+document.getElementById("tracking").scrollIntoView({behavior:"smooth"});
+trackApplication();
+}
+
 function trackApplication(){
 const ref=document.getElementById("reference").value.trim().toUpperCase();
 const result=document.getElementById("trackingResult");
@@ -152,7 +318,39 @@ result.textContent="Please enter a valid 8-character reference number.";
 return;
 }
 
-result.textContent="Application tracking will be available when the admissions database is connected. Please contact the school administration for assistance.";
+let applications={};
+try{
+applications=JSON.parse(localStorage.getItem("nakamiApplications")||"{}");
+}catch(error){}
+
+const application=applications[ref];
+
+if(!application){
+result.innerHTML="<strong>Application not found.</strong><br>Check your reference number. Remember that this demonstration only recognises applications saved in this same browser.";
+return;
+}
+
+let html="<h3>Application Found</h3>";
+html+="<p><strong>Student:</strong> "+escapeHTML(application.studentName)+"</p>";
+html+="<p><strong>Class:</strong> "+escapeHTML(application.applyingGrade)+"</p>";
+html+="<p><strong>Status:</strong> "+escapeHTML(application.status)+"</p>";
+
+if(application.adminMessage){
+html+="<p><strong>School Message:</strong> "+escapeHTML(application.adminMessage)+"</p>";
+}
+
+if(application.reportingDate){
+html+="<p><strong>Reporting Date:</strong> "+escapeHTML(application.reportingDate)+"</p>";
+}
+
+html+="<p><strong>Reference:</strong> "+escapeHTML(ref)+"</p>";
+result.innerHTML=html;
+}
+
+function escapeHTML(value){
+return String(value||"").replace(/[&<>"']/g,function(char){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
+});
 }
 </script>
 
