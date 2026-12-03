@@ -5,30 +5,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ADMIN Dashboard | Nakami Friends School</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f5f9;color:#17243b}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:250px;background:#092b52;color:white;padding:25px 16px}
-.brand{font-size:19px;font-weight:bold;color:#edc65b;margin-bottom:35px}
+.sidebar{width:250px;background:#092b52;color:white;padding:25px 16px;flex-shrink:0}
+.brand{font-size:19px;font-weight:bold;color:#edc65b;margin-bottom:30px}
 .menu{display:grid;gap:8px}
-.menu a{padding:13px;color:#dce6f2;text-decoration:none;border-radius:7px}
+.menu a{padding:13px;color:#dce6f2;text-decoration:none;border-radius:7px;cursor:pointer}
 .menu a.active,.menu a:hover{background:#174a78;color:white}
 .main{flex:1;min-width:0}
 .topbar{background:white;padding:20px 25px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e5e9ef}
 .topbar h2{font-size:20px}
 button{border:0;border-radius:7px;padding:11px 16px;background:#092b52;color:white;cursor:pointer}
+button:hover{opacity:.9}
 .content{padding:25px}
 .welcome{background:#092b52;color:white;padding:28px;border-radius:12px;margin-bottom:22px}
 .welcome h1{margin-bottom:9px}
 .welcome p{color:#d8e4f0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
 .card{background:white;padding:22px;border-radius:10px;border:1px solid #e5e9ef}
-.card h3{font-size:15px;color:#64748b;margin-bottom:12px}
-.card p{font-size:21px;font-weight:bold;color:#092b52}
+.card h3{font-size:14px;color:#64748b;margin-bottom:12px}
+.card p{font-size:24px;font-weight:bold;color:#092b52}
 .notice{margin-top:22px;background:white;padding:22px;border-radius:10px}
 .notice p{margin-top:10px;color:#64748b;line-height:1.6}
+.page{display:none}
+.page.active{display:block}
+.section{background:white;padding:20px;border-radius:10px;margin-top:20px}
+.section h2{margin-bottom:15px;color:#092b52}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:#e8edf4;color:#092b52}
+.tabs button.active{background:#092b52;color:white}
+.application{border:1px solid #e1e7ef;padding:16px;border-radius:9px;margin-bottom:12px}
+.application h3{color:#092b52;margin-bottom:8px}
+.application p{font-size:14px;color:#536176;margin:6px 0;overflow-wrap:anywhere}
+.application-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.accept{background:#18794e}
+.deny{background:#b42318}
+.details{display:none;background:#f5f7fa;padding:15px;border-radius:8px;margin-top:12px}
+.details.open{display:block}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ccd5e1;border-radius:7px;margin:8px 0 14px;font:inherit}
+textarea{min-height:85px;resize:vertical}
+label{font-size:14px;font-weight:bold}
+.small{font-size:12px;color:#64748b}
+.empty{text-align:center;padding:30px;color:#64748b}
 #status{padding:30px;text-align:center;color:#092b52}
+.message{padding:12px;margin:12px 0;border-radius:7px;background:#e8f1fb;color:#092b52}
+.hidden{display:none}
 @media(max-width:700px){
 .layout{display:block}
 .sidebar{width:100%;padding:15px}
@@ -39,6 +63,7 @@ button{border:0;border-radius:7px;padding:11px 16px;background:#092b52;color:whi
 }
 </style>
 </head>
+
 <body>
 
 <div id="status">Verifying administrator access...</div>
@@ -46,126 +71,387 @@ button{border:0;border-radius:7px;padding:11px 16px;background:#092b52;color:whi
 <div class="layout" id="dashboard" style="display:none">
 
 <aside class="sidebar">
-  <div class="brand">NAKAMI FRIENDS SCHOOL</div>
-  <nav class="menu">
-    <a href="#" class="active">Overview</a>
-    <a href="#">Students</a>
-    <a href="#">Teachers</a>
-    <a href="#">Admissions</a>
-    <a href="#">Academic</a>
-    <a href="#">Departments</a>
-    <a href="#">Announcements</a>
-    <a href="#">Reports</a>
-    <a href="#">Settings</a>
-  </nav>
+<div class="brand">NAKAMI FRIENDS SCHOOL</div>
+
+<nav class="menu">
+<a class="active" data-page="overview">Overview</a>
+<a data-page="admissions">Admissions</a>
+<a data-page="students">Students</a>
+<a data-page="teachers">Teachers</a>
+<a data-page="academic">Academic</a>
+<a data-page="departments">Departments</a>
+<a data-page="announcements">Announcements</a>
+<a data-page="reports">Reports</a>
+<a data-page="settings">Settings</a>
+</nav>
 </aside>
 
 <main class="main">
-  <header class="topbar">
-    <h2>ADMIN Dashboard</h2>
-    <button id="logoutBtn">Logout</button>
-  </header>
 
-  <section class="content">
-    <div class="welcome">
-      <h1>Welcome, Administrator</h1>
-      <p>NAKAMI FRIENDS SCHOOL Management System</p>
-      <p id="adminEmail" style="margin-top:12px"></p>
-    </div>
+<header class="topbar">
+<h2>ADMIN Dashboard</h2>
+<button id="logoutBtn">Logout</button>
+</header>
 
-    <div class="cards">
-      <div class="card">
-        <h3>Total Students</h3>
-        <p>Not configured</p>
-      </div>
-      <div class="card">
-        <h3>Teachers</h3>
-        <p>Not configured</p>
-      </div>
-      <div class="card">
-        <h3>Pending Admissions</h3>
-        <p>Not configured</p>
-      </div>
-      <div class="card">
-        <h3>School Staff</h3>
-        <p>Not configured</p>
-      </div>
-    </div>
+<div class="content">
 
-    <div class="notice">
-      <h3>Administrator Control Centre</h3>
-      <p>
-        Your administrator account has been verified.
-        We will connect student management, teacher registration,
-        admissions, academic management, reports and school settings
-        in the upcoming development steps.
-      </p>
-    </div>
-  </section>
+<section class="page active" id="overview">
+
+<div class="welcome">
+<h1>Welcome, Administrator</h1>
+<p>NAKAMI FRIENDS SCHOOL Management System</p>
+<p id="adminEmail" style="margin-top:12px"></p>
+</div>
+
+<div class="cards">
+<div class="card">
+<h3>Total Students</h3>
+<p>—</p>
+</div>
+<div class="card">
+<h3>Teachers</h3>
+<p>—</p>
+</div>
+<div class="card">
+<h3>Pending Admissions</h3>
+<p id="overviewPending">0</p>
+</div>
+<div class="card">
+<h3>School Staff</h3>
+<p>—</p>
+</div>
+</div>
+
+<div class="notice">
+<h3>Administrator Control Centre</h3>
+<p>Use the Admissions section to review applications submitted through the school website.</p>
+</div>
+
+</section>
+
+<section class="page" id="admissions">
+
+<div class="section">
+<h2>Student Admissions Management</h2>
+<p class="small">Review applications and communicate admission decisions.</p>
+
+<div id="admissionMessage" class="message hidden"></div>
+
+<div class="tabs">
+<button class="active" data-filter="ALL">All</button>
+<button data-filter="PENDING">Pending</button>
+<button data-filter="ACCEPTED">Accepted</button>
+<button data-filter="DENIED">Denied</button>
+</div>
+
+<button id="refreshBtn">Refresh Applications</button>
+
+<div id="applicationList" style="margin-top:18px">
+<div class="empty">Loading applications...</div>
+</div>
+
+</div>
+</section>
+
+<section class="page" id="students">
+<div class="section">
+<h2>Student Management</h2>
+<p>Student management will be connected in the next development step.</p>
+</div>
+</section>
+
+<section class="page" id="teachers">
+<div class="section">
+<h2>Teacher Management</h2>
+<p>Teacher registration will be connected in the next development step.</p>
+</div>
+</section>
+
+<section class="page" id="academic">
+<div class="section">
+<h2>Academic Management</h2>
+<p>Academic management will be connected in the next development step.</p>
+</div>
+</section>
+
+<section class="page" id="departments">
+<div class="section">
+<h2>Departments</h2>
+<p>Department management will be connected in the next development step.</p>
+</div>
+</section>
+
+<section class="page" id="announcements">
+<div class="section">
+<h2>Announcements</h2>
+<p>School announcements will be connected in the next development step.</p>
+</div>
+</section>
+
+<section class="page" id="reports">
+<div class="section">
+<h2>Reports</h2>
+<p>School reports will be connected in the next development step.</p>
+</div>
+</section>
+
+<section class="page" id="settings">
+<div class="section">
+<h2>School Settings</h2>
+<p>Settings will be connected in the next development step.</p>
+</div>
+</section>
+
+</div>
 </main>
 </div>
 
 <script type="module">
+
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-import {getAuth,onAuthStateChanged,signOut}
+import {
+getAuth,onAuthStateChanged,signOut
+}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-import {getFirestore,doc,getDoc}
+import {
+getFirestore,doc,getDoc,collection,getDocs,
+query,orderBy,updateDoc,serverTimestamp
+}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
-  authDomain: "nakami-friends-school.firebaseapp.com",
-  projectId: "nakami-friends-school",
-  storageBucket: "nakami-friends-school.firebasestorage.app",
-  messagingSenderId: "643103836630",
-  appId: "1:643103836630:web:3db8c49d3912b1600e3c77",
-  measurementId: "G-TZNVT0EFQ0"
+apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
+authDomain:"nakami-friends-school.firebaseapp.com",
+projectId:"nakami-friends-school",
+storageBucket:"nakami-friends-school.firebasestorage.app",
+messagingSenderId:"643103836630",
+appId:"1:643103836630:web:3db8c49d3912b1600e3c77",
+measurementId:"G-TZNVT0EFQ0"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const status = document.getElementById("status");
+const status=document.getElementById("status");
+const dashboard=document.getElementById("dashboard");
+const applicationList=document.getElementById("applicationList");
 
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    window.location.replace("/login.html");
-    return;
-  }
+let currentUser=null;
+let applications=[];
+let currentFilter="ALL";
 
-  try {
-    const profile = await getDoc(doc(db, "users", user.uid));
+function showMessage(message){
+const box=document.getElementById("admissionMessage");
+box.textContent=message;
+box.classList.remove("hidden");
+}
 
-    if (!profile.exists()) {
-      throw new Error("No school account profile found.");
-    }
+function safe(value){
+return String(value ?? "").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[char]));
+}
 
-    const data = profile.data();
+function showPage(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(page)?.classList.add("active");
 
-    if (data.role !== "ADMIN" || data.active !== true) {
-      await signOut(auth);
-      status.textContent = "Access denied. This account is not an active administrator.";
-      return;
-    }
-
-    document.getElementById("adminEmail").textContent = user.email;
-    status.style.display = "none";
-    document.getElementById("dashboard").style.display = "flex";
-
-  } catch (error) {
-    console.error(error);
-    status.textContent = "Unable to verify administrator access. Please try again.";
-  }
+document.querySelectorAll(".menu a").forEach(a=>{
+a.classList.toggle("active",a.dataset.page===page);
 });
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  await signOut(auth);
-  window.location.replace("/login.html");
+if(page==="admissions") loadApplications();
+}
+
+document.querySelectorAll(".menu a").forEach(link=>{
+link.addEventListener("click",()=>{
+showPage(link.dataset.page);
 });
+});
+
+document.querySelectorAll("[data-filter]").forEach(button=>{
+button.addEventListener("click",()=>{
+currentFilter=button.dataset.filter;
+
+document.querySelectorAll("[data-filter]").forEach(b=>{
+b.classList.toggle("active",b===button);
+});
+
+renderApplications();
+});
+});
+
+async function loadApplications(){
+applicationList.innerHTML='<div class="empty">Loading applications...</div>';
+
+try{
+const snapshot=await getDocs(
+query(collection(db,"admissions"),orderBy("submittedAt","desc"))
+);
+
+applications=snapshot.docs.map(d=>({
+id:d.id,
+...d.data()
+}));
+
+document.getElementById("overviewPending").textContent=
+applications.filter(a=>a.status==="PENDING").length;
+
+renderApplications();
+
+}catch(error){
+console.error(error);
+applicationList.innerHTML=
+'<div class="empty">Unable to load applications. Check your Firebase permissions and try again.</div>';
+}
+}
+
+function renderApplications(){
+
+const filtered=applications.filter(a=>
+currentFilter==="ALL" || a.status===currentFilter
+);
+
+if(!filtered.length){
+applicationList.innerHTML='<div class="empty">No applications found in this category.</div>';
+return;
+}
+
+applicationList.innerHTML=filtered.map(a=>`
+<div class="application">
+<h3>${safe(a.studentName)}</h3>
+<p><b>Reference:</b> ${safe(a.id)}</p>
+<p><b>Applying for:</b> ${safe(a.applyingGrade)}</p>
+<p><b>Parent:</b> ${safe(a.parentName)}</p>
+<p><b>Phone:</b> ${safe(a.phone)}</p>
+<p><b>Status:</b> ${safe(a.status)}</p>
+
+<div class="application-actions">
+<button onclick="toggleDetails('${safe(a.id)}')">View Details</button>
+</div>
+
+<div class="details" id="details-${safe(a.id)}">
+
+<p><b>Date of birth:</b> ${safe(a.dob)}</p>
+<p><b>Gender:</b> ${safe(a.gender)}</p>
+<p><b>Previous school:</b> ${safe(a.previousSchool)}</p>
+<p><b>Last class:</b> ${safe(a.lastClass)}</p>
+<p><b>Email:</b> ${safe(a.email)}</p>
+<p><b>Location:</b> ${safe(a.location)}</p>
+<p><b>Parent message:</b> ${safe(a.message)}</p>
+
+<hr style="margin:15px 0">
+
+<label>Admission decision</label>
+<select id="decision-${safe(a.id)}">
+<option value="PENDING" ${a.status==="PENDING"?"selected":""}>Pending</option>
+<option value="ACCEPTED" ${a.status==="ACCEPTED"?"selected":""}>Accepted</option>
+<option value="DENIED" ${a.status==="DENIED"?"selected":""}>Denied</option>
+</select>
+
+<label>Message to applicant</label>
+<textarea id="message-${safe(a.id)}" placeholder="Enter your admission message">${safe(a.adminMessage)}</textarea>
+
+<label>Reporting date (for accepted applicants)</label>
+<input type="date" id="date-${safe(a.id)}" value="${safe(a.reportingDate)}">
+
+<button onclick="saveDecision('${safe(a.id)}')">Save Decision</button>
+
+</div>
+</div>
+`).join("");
+}
+
+window.toggleDetails=function(id){
+document.getElementById("details-"+id)?.classList.toggle("open");
+};
+
+window.saveDecision=async function(id){
+
+const decision=document.getElementById("decision-"+id).value;
+const message=document.getElementById("message-"+id).value.trim();
+const reportingDate=document.getElementById("date-"+id).value;
+
+if(decision==="ACCEPTED" && !reportingDate){
+alert("Please enter a reporting date for an accepted applicant.");
+return;
+}
+
+if(decision!=="ACCEPTED" && reportingDate){
+alert("A reporting date should only be entered for an accepted applicant.");
+return;
+}
+
+if(!confirm("Save this admission decision?"))return;
+
+try{
+
+await updateDoc(doc(db,"admissions",id),{
+status:decision,
+adminMessage:message,
+reportingDate:reportingDate,
+updatedAt:serverTimestamp()
+});
+
+showMessage("Admission decision saved successfully.");
+await loadApplications();
+
+}catch(error){
+console.error(error);
+alert("Could not save the decision. Please check your Firebase rules and try again.");
+}
+};
+
+document.getElementById("refreshBtn").addEventListener("click",loadApplications);
+
+onAuthStateChanged(auth,async user=>{
+
+if(!user){
+window.location.replace("/login.html");
+return;
+}
+
+currentUser=user;
+
+try{
+
+const profile=await getDoc(doc(db,"users",user.uid));
+
+if(!profile.exists())throw new Error("No school account profile found.");
+
+const data=profile.data();
+
+if(data.role!=="ADMIN" || data.active!==true){
+await signOut(auth);
+status.textContent="Access denied. This account is not an active administrator.";
+return;
+}
+
+document.getElementById("adminEmail").textContent=user.email||"Administrator";
+
+status.style.display="none";
+dashboard.style.display="flex";
+
+}catch(error){
+console.error(error);
+status.textContent="Unable to verify administrator access. Please try again.";
+}
+
+});
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+await signOut(auth);
+window.location.replace("/login.html");
+});
+
 </script>
 
 </body>
