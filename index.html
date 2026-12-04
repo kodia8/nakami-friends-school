@@ -30,7 +30,7 @@ body {
     font-family: Arial, sans-serif;
     color: var(--dark);
     line-height: 1.6;
-    background: var(--white);
+    background: white;
 }
 
 header {
@@ -76,7 +76,7 @@ nav a:hover {
 .hero {
     min-height: 520px;
     background:
-        linear-gradient(rgba(4, 26, 52, .78), rgba(4, 26, 52, .82)),
+        linear-gradient(rgba(4,26,52,.78), rgba(4,26,52,.82)),
         url("school-background.jpg") center/cover no-repeat;
     display: flex;
     align-items: center;
@@ -158,7 +158,7 @@ section {
 }
 
 .principal-card {
-    max-width: 900px;
+    max-width: 850px;
     margin: 35px auto 0;
     display: flex;
     align-items: center;
@@ -182,7 +182,7 @@ section {
 
 .principal-info h3 {
     color: var(--navy);
-    font-size: 25px;
+    font-size: 27px;
     margin-bottom: 8px;
 }
 
@@ -340,9 +340,7 @@ footer .motto {
 
 <section class="about" id="about">
     <h2 class="section-title">About Our School</h2>
-    <p class="section-description">
-        HADI KILELE
-    </p>
+    <p class="section-description">HADI KILELE</p>
 
     <div class="about-content">
         <p>
@@ -355,11 +353,14 @@ footer .motto {
 </section>
 
 <section class="principal-section" id="principal">
-    <h2 class="section-title">Message from the Principal</h2>
+    <h2 class="section-title">Our Principal</h2>
     <div class="gold-line"></div>
 
     <div class="principal-card">
-        <img src="principal.jpg" alt="Mr. Samuel Oriyo, School Principal">
+        <img
+            src="principal.jpg.jpeg"
+            alt="Mr. Samuel Oriyo, School Principal"
+        >
 
         <div class="principal-info">
             <h3>Mr. Samuel Oriyo</h3>
@@ -371,6 +372,7 @@ footer .motto {
 
 <section class="why">
     <h2 class="section-title">Why Choose Our School?</h2>
+
     <p class="section-description" style="color:#dce7f3;">
         We focus on developing learners through quality education and guidance.
     </p>
@@ -400,6 +402,7 @@ footer .motto {
 
 <section class="admissions" id="admissions">
     <h2 class="section-title">Online Admissions</h2>
+
     <p class="section-description">
         Join Nakami Friends Seniour School. Submit your admission application
         through our online application portal.
@@ -410,6 +413,7 @@ footer .motto {
 
 <section class="tracking" id="tracking">
     <h2 class="section-title">Track Your Application</h2>
+
     <p class="tracking-note">
         Applicants can use their application reference number to check
         their admission progress when the tracking portal is available.
@@ -418,14 +422,17 @@ footer .motto {
 
 <section class="contact" id="contact">
     <h2 class="section-title">Contact Our School</h2>
+
     <p>For enquiries and further information, contact us through our email.</p>
 
     <div class="contact-details">
-        <p>Email:
+        <p>
+            Email:
             <a href="mailto:nakamifriends@gmail.com">
                 nakamifriends@gmail.com
             </a>
         </p>
+
         <p>School: NAKAMI FRIENDS SENIOUR SCHOOL</p>
         <p>Motto: HADI KILELE</p>
     </div>
@@ -434,7 +441,10 @@ footer .motto {
 <footer>
     <h3>NAKAMI FRIENDS SENIOUR SCHOOL</h3>
     <p class="motto">HADI KILELE</p>
-    <p>&copy; <span id="year"></span> Nakami Friends Seniour School. All Rights Reserved.</p>
+    <p>
+        &copy; <span id="year"></span>
+        Nakami Friends Seniour School. All Rights Reserved.
+    </p>
 </footer>
 
 <script>
