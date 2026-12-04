@@ -10,81 +10,81 @@
 *{box-sizing:border-box;margin:0;padding:0}
 
 body{
-  font-family:Arial,sans-serif;
-  background:linear-gradient(135deg,#092b52,#1268b3);
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#092b52,#1268b3);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px
 }
 
 .login{
-  background:white;
-  width:100%;
-  max-width:420px;
-  padding:32px;
-  border-radius:15px;
-  box-shadow:0 15px 40px #0003
+background:white;
+width:100%;
+max-width:420px;
+padding:32px;
+border-radius:15px;
+box-shadow:0 15px 40px #0003
 }
 
 h1{
-  text-align:center;
-  color:#092b52;
-  font-size:25px
+text-align:center;
+color:#092b52;
+font-size:25px
 }
 
 .subtitle{
-  text-align:center;
-  color:#777;
-  margin:10px 0 25px
+text-align:center;
+color:#777;
+margin:10px 0 25px
 }
 
 label{
-  display:block;
-  font-weight:bold;
-  margin:15px 0 7px
+display:block;
+font-weight:bold;
+margin:15px 0 7px
 }
 
 input{
-  width:100%;
-  padding:13px;
-  border:1px solid #ddd;
-  border-radius:7px;
-  font-size:15px
+width:100%;
+padding:13px;
+border:1px solid #ddd;
+border-radius:7px;
+font-size:15px
 }
 
 button{
-  width:100%;
-  padding:14px;
-  margin-top:22px;
-  background:#092b52;
-  color:white;
-  border:0;
-  border-radius:7px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer
+width:100%;
+padding:14px;
+margin-top:22px;
+background:#092b52;
+color:white;
+border:0;
+border-radius:7px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer
 }
 
 button:disabled{
-  opacity:.6;
-  cursor:not-allowed
+opacity:.6;
+cursor:not-allowed
 }
 
 #message{
-  margin-top:15px;
-  text-align:center;
-  font-size:14px;
-  line-height:1.5
+margin-top:15px;
+text-align:center;
+font-size:14px;
+line-height:1.5
 }
 
 .back{
-  display:block;
-  text-align:center;
-  margin-top:20px;
-  color:#1268b3;
-  text-decoration:none
+display:block;
+text-align:center;
+margin-top:20px;
+color:#1268b3;
+text-decoration:none
 }
 </style>
 </head>
@@ -93,178 +93,199 @@ button:disabled{
 
 <div class="login">
 
-  <h1>NAKAMI FRIENDS</h1>
-  <p class="subtitle">Administrator Secure Login</p>
+<h1>NAKAMI FRIENDS</h1>
+<p class="subtitle">Administrator Secure Login</p>
 
-  <form id="loginForm">
+<form id="loginForm">
 
-    <label>Email Address</label>
-    <input
-      type="email"
-      id="email"
-      required
-      placeholder="Enter administrator email"
-    >
+<label for="email">Email Address</label>
+<input
+type="email"
+id="email"
+required
+autocomplete="username"
+placeholder="Enter administrator email"
+>
 
-    <label>Password</label>
-    <input
-      type="password"
-      id="password"
-      required
-      placeholder="Enter password"
-    >
+<label for="password">Password</label>
+<input
+type="password"
+id="password"
+required
+autocomplete="current-password"
+placeholder="Enter password"
+>
 
-    <button type="submit" id="loginBtn">
-      ADMIN LOGIN
-    </button>
+<button type="submit" id="loginBtn">
+ADMIN LOGIN
+</button>
 
-  </form>
+</form>
 
-  <div id="message"></div>
+<div id="message" role="status" aria-live="polite"></div>
 
-  <a href="index.html" class="back">
-    Back to School Website
-  </a>
+<a href="index.html" class="back">
+Back to School Website
+</a>
 
 </div>
 
 <script type="module">
 
-import { initializeApp } from
+import {initializeApp} from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut
+getAuth,
+signInWithEmailAndPassword,
+signOut,
+setPersistence,
+browserLocalPersistence
 } from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-  getFirestore,
-  doc,
-  getDoc
+getFirestore,
+doc,
+getDoc
 } from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-const firebaseConfig = {
+const firebaseConfig={
 
-  apiKey: "AIzaSyC3q2TmBZlbwMMdHdDPgd_RZk0qkzIlqA",
+apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_RZk0qkzIlqA",
 
-  authDomain: "nakami-friends-school.firebaseapp.com",
+authDomain:"nakami-friends-school.firebaseapp.com",
 
-  projectId: "nakami-friends-school",
+projectId:"nakami-friends-school",
 
-  storageBucket: "nakami-friends-school.firebasestorage.app",
+storageBucket:"nakami-friends-school.firebasestorage.app",
 
-  messagingSenderId: "643103836630",
+messagingSenderId:"643103836630",
 
-  appId: "1:643103836630:web:3db8c49d3912b1600e3c77",
+appId:"1:643103836630:web:3db8c49d3912b1600e3c77",
 
-  measurementId: "G-TZNVT0EFQ0"
+measurementId:"G-TZNVT0EFQ0"
 
 };
 
 
-const app = initializeApp(firebaseConfig);
+const app=initializeApp(firebaseConfig);
 
-const auth = getAuth(app);
+const auth=getAuth(app);
 
-const db = getFirestore(app);
-
-
-const form = document.getElementById("loginForm");
-
-const message = document.getElementById("message");
-
-const button = document.getElementById("loginBtn");
+const db=getFirestore(app);
 
 
-form.addEventListener("submit", async (event) => {
+const form=document.getElementById("loginForm");
 
-  event.preventDefault();
+const message=document.getElementById("message");
 
-  const email = document.getElementById("email").value.trim();
-
-  const password = document.getElementById("password").value;
+const button=document.getElementById("loginBtn");
 
 
-  button.disabled = true;
+form.addEventListener("submit",async event=>{
 
-  button.textContent = "VERIFYING...";
+event.preventDefault();
 
-  message.style.color = "#1268b3";
+const email=document.getElementById("email").value.trim();
 
-  message.textContent = "Checking administrator credentials...";
+const password=document.getElementById("password").value;
 
+button.disabled=true;
 
-  try {
+button.textContent="VERIFYING...";
 
-    const result = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+message.style.color="#1268b3";
 
-    const user = result.user;
+message.textContent="Checking administrator credentials...";
 
 
-    const profileRef = doc(db, "users", user.uid);
+try{
 
-    const profile = await getDoc(profileRef);
+// Save the Firebase login session in this browser.
 
-
-    if (!profile.exists()) {
-
-      await signOut(auth);
-
-      throw new Error(
-        "No school profile found for this account. Check the Firestore document ID."
-      );
-
-    }
+await setPersistence(auth,browserLocalPersistence);
 
 
-    const data = profile.data();
+// Sign in administrator.
+
+const result=await signInWithEmailAndPassword(
+auth,
+email,
+password
+);
+
+const user=result.user;
 
 
-    if (
-      data.role !== "ADMIN" ||
-      data.active !== true ||
-      data.email !== user.email
-    ) {
+// Find administrator profile.
 
-      await signOut(auth);
+const profileRef=doc(db,"users",user.uid);
 
-      throw new Error(
-        "Access denied. This account is not an active ADMIN account."
-      );
-
-    }
+const profile=await getDoc(profileRef);
 
 
-    message.style.color = "green";
+if(!profile.exists()){
 
-    message.textContent = "ADMIN verified. Opening dashboard...";
+await signOut(auth);
+
+throw new Error(
+"No school profile found. Check that the Firestore users document ID matches the Firebase Authentication UID."
+);
+
+}
 
 
-    window.location.replace("/admin.html");
+const data=profile.data();
 
 
-  } catch (error) {
+// Verify administrator role and account status.
 
-    console.error("ADMIN LOGIN ERROR:", error);
+if(
 
-    message.style.color = "red";
+String(data.role||"").toUpperCase()!=="ADMIN" ||
 
-    message.textContent = error.message;
+data.active!==true ||
 
-    button.disabled = false;
+String(data.email||"").trim().toLowerCase()!==
 
-    button.textContent = "ADMIN LOGIN";
+(user.email||"").trim().toLowerCase()
 
-  }
+){
+
+await signOut(auth);
+
+throw new Error(
+"Access denied. This account is not an active ADMIN account, or its profile email does not match."
+);
+
+}
+
+
+// Successful verification.
+
+message.style.color="green";
+
+message.textContent="ADMIN verified. Opening dashboard...";
+
+window.location.replace("/admin.html");
+
+
+}catch(error){
+
+console.error("ADMIN LOGIN ERROR:",error);
+
+message.style.color="red";
+
+message.textContent=error.message||"Login failed. Please try again.";
+
+button.disabled=false;
+
+button.textContent="ADMIN LOGIN";
+
+}
 
 });
 
