@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#092b52">
-<meta name="description" content="Welcome to Nakami Friends Seniour School. HADI KILELE.">
+<meta name="description" content="Official website of Nakami Friends Seniour School. HADI KILELE.">
 <title>NAKAMI FRIENDS SENIOUR SCHOOL</title>
 
 <style>
@@ -221,7 +221,7 @@ header {
     transform: translateY(-3px);
 }
 
-/* MOTTO STRIP */
+/* MOTTO */
 
 .motto-strip {
     background: var(--gold);
@@ -336,16 +336,17 @@ section {
     transform: translateY(-6px);
 }
 
-.academic-icon {
-    width: 53px;
-    height: 53px;
+.academic-number {
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    background: #eaf1f9;
-    color: var(--blue);
+    background: var(--navy);
+    color: var(--gold);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    font-size: 15px;
+    font-weight: bold;
     margin-bottom: 17px;
 }
 
@@ -469,11 +470,7 @@ section {
     text-align: center;
     padding: 28px 18px;
     border-radius: 7px;
-}
-
-.contact-card .contact-icon {
-    font-size: 28px;
-    margin-bottom: 10px;
+    border-bottom: 3px solid var(--gold);
 }
 
 .contact-card h3 {
@@ -536,7 +533,7 @@ footer {
     font-size: 13px;
 }
 
-/* RESPONSIVE DESIGN */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 950px) {
     .nav-links {
@@ -658,15 +655,19 @@ footer {
 
 <body>
 
-<!-- TOP CONTACT BAR -->
+<!-- TOP BAR -->
 <div class="top-bar">
     <div>Welcome to Nakami Friends Seniour School</div>
-    <div>Contact: <a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a></div>
+    <div>
+        Contact:
+        <a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a>
+    </div>
 </div>
 
 <!-- HEADER -->
 <header>
     <nav class="navbar">
+
         <a href="#home" class="logo-area">
             <div class="logo">NF</div>
             <div class="school-name">
@@ -675,7 +676,9 @@ footer {
             </div>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">MENU</button>
 
         <div class="nav-links" id="navLinks">
             <a href="#home">HOME</a>
@@ -687,15 +690,23 @@ footer {
             <a href="#contact">CONTACT</a>
             <a href="application.html" class="nav-button">APPLY NOW</a>
         </div>
+
     </nav>
 </header>
 
-<!-- HERO SECTION -->
+<!-- HERO -->
 <section class="hero" id="home">
     <div class="hero-content">
-        <div class="hero-label">Excellence • Discipline • Success</div>
 
-        <h1>Welcome to <span>Nakami Friends</span> Seniour School</h1>
+        <div class="hero-label">
+            Excellence | Discipline | Success
+        </div>
+
+        <h1>
+            Welcome to
+            <span>Nakami Friends</span>
+            Seniour School
+        </h1>
 
         <p>
             A place where knowledge, discipline, talent and character
@@ -704,9 +715,15 @@ footer {
         </p>
 
         <div class="hero-buttons">
-            <a href="application.html" class="btn btn-gold">Apply for Admission</a>
-            <a href="#about" class="btn btn-outline">Discover Our School</a>
+            <a href="application.html" class="btn btn-gold">
+                Apply for Admission
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+                Discover Our School
+            </a>
         </div>
+
     </div>
 </section>
 
@@ -715,22 +732,27 @@ footer {
     OUR MOTTO: HADI KILELE
 </div>
 
-<!-- ABOUT SECTION -->
+<!-- ABOUT -->
 <section class="about" id="about">
+
     <div class="section-heading">
         <span>Discover Our School</span>
         <h2>About Nakami Friends Seniour School</h2>
-        <p>Building a strong foundation for academic growth and personal development.</p>
+        <p>
+            Building a strong foundation for academic growth
+            and personal development.
+        </p>
     </div>
 
     <div class="about-grid">
+
         <div class="about-image">
             <img src="school-background.jpg"
-                 alt="Nakami Friends Seniour School"
-                 onerror="this.style.display='none'">
+                 alt="Nakami Friends Seniour School">
         </div>
 
         <div class="about-text">
+
             <h2>Welcome to Our School</h2>
 
             <p>
@@ -753,21 +775,27 @@ footer {
             <div class="about-highlight">
                 HADI KILELE — Striving for excellence in everything we do.
             </div>
+
         </div>
     </div>
 </section>
 
 <!-- ACADEMICS -->
 <section class="academics" id="academics">
+
     <div class="section-heading">
         <span>Learning and Development</span>
         <h2>Our Academic Environment</h2>
-        <p>Encouraging learners to develop knowledge, skills and confidence.</p>
+        <p>
+            Encouraging learners to develop knowledge,
+            skills and confidence.
+        </p>
     </div>
 
     <div class="academic-grid">
+
         <div class="academic-card">
-            <div class="academic-icon">📚</div>
+            <div class="academic-number">01</div>
             <h3>Quality Education</h3>
             <p>
                 We encourage serious learning, academic commitment
@@ -776,7 +804,7 @@ footer {
         </div>
 
         <div class="academic-card">
-            <div class="academic-icon">💻</div>
+            <div class="academic-number">02</div>
             <h3>Computer Studies</h3>
             <p>
                 We encourage digital literacy and the development
@@ -785,7 +813,7 @@ footer {
         </div>
 
         <div class="academic-card">
-            <div class="academic-icon">🏆</div>
+            <div class="academic-number">03</div>
             <h3>Talent Development</h3>
             <p>
                 Learners are encouraged to discover their abilities,
@@ -794,7 +822,7 @@ footer {
         </div>
 
         <div class="academic-card">
-            <div class="academic-icon">🤝</div>
+            <div class="academic-number">04</div>
             <h3>Discipline and Values</h3>
             <p>
                 We promote respect, responsibility, teamwork
@@ -803,7 +831,7 @@ footer {
         </div>
 
         <div class="academic-card">
-            <div class="academic-icon">🔬</div>
+            <div class="academic-number">05</div>
             <h3>Practical Learning</h3>
             <p>
                 We value learning experiences that help students
@@ -812,18 +840,20 @@ footer {
         </div>
 
         <div class="academic-card">
-            <div class="academic-icon">🌟</div>
+            <div class="academic-number">06</div>
             <h3>Future Preparation</h3>
             <p>
                 We encourage learners to develop the skills,
                 confidence and character needed for future success.
             </p>
         </div>
+
     </div>
 </section>
 
-<!-- ONE COMBINED PHOTO GALLERY -->
+<!-- SCHOOL GALLERY -->
 <section class="gallery" id="gallery">
+
     <div class="section-heading">
         <span>School Life</span>
         <h2>Our School in Pictures</h2>
@@ -835,39 +865,48 @@ footer {
 
     <div class="gallery-grid">
 
+        <!-- PRINCIPAL PHOTO -->
         <div class="gallery-card">
-            <img src="principal.jpg.jpeg"
-                 alt="School leadership"
-                 loading="lazy"
-                 onerror="this.alt='Principal photo could not be loaded'">
+            <img
+                src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/principal.jpg.jpeg"
+                alt="School leadership"
+                loading="lazy">
 
             <div class="gallery-caption">
                 <h3>Our School Leadership</h3>
-                <p>Leadership and guidance at Nakami Friends Seniour School.</p>
+                <p>
+                    Leadership and guidance at Nakami Friends Seniour School.
+                </p>
             </div>
         </div>
 
+        <!-- CLASS OF 2026 -->
         <div class="gallery-card">
-            <img src="class of 2026.jpg.jpeg"
-                 alt="Class of 2026"
-                 loading="lazy"
-                 onerror="this.alt='Class of 2026 photo could not be loaded'">
+            <img
+                src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/class%20of%202026.jpg.jpeg"
+                alt="Class of 2026"
+                loading="lazy">
 
             <div class="gallery-caption">
                 <h3>Class of 2026</h3>
-                <p>Celebrating our learners and their school journey.</p>
+                <p>
+                    Celebrating our learners and their school journey.
+                </p>
             </div>
         </div>
 
+        <!-- COMPUTER STUDENTS CLASS OF 2025 -->
         <div class="gallery-card">
-            <img src="2025 computer student.jpg"
-                 alt="Computer studies students in 2025"
-                 loading="lazy"
-                 onerror="this.alt='Computer studies photo could not be loaded'">
+            <img
+                src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/2025%20computer%20student.jpg"
+                alt="Computer Studies Students - Class of 2025"
+                loading="lazy">
 
             <div class="gallery-caption">
-                <h3>Computer Studies – 2025</h3>
-                <p>Our learners developing digital and technology skills.</p>
+                <h3>Computer Studies – Class of 2025</h3>
+                <p>
+                    Our learners developing digital and technology skills.
+                </p>
             </div>
         </div>
 
@@ -876,6 +915,7 @@ footer {
 
 <!-- ADMISSIONS -->
 <section class="admissions" id="admissions">
+
     <h2>Join the Nakami Friends Family</h2>
 
     <p>
@@ -884,66 +924,81 @@ footer {
         to learn, grow and work towards excellence.
     </p>
 
-    <a href="application.html" class="btn btn-gold">Start Your Application</a>
+    <a href="application.html" class="btn btn-gold">
+        Start Your Application
+    </a>
+
 </section>
 
 <!-- NEWS -->
 <section class="news" id="news">
+
     <div class="section-heading">
         <span>Stay Updated</span>
         <h2>School News and Updates</h2>
-        <p>Important information and updates from our school community.</p>
+        <p>
+            Important information and updates from our school community.
+        </p>
     </div>
 
     <div class="news-card">
         <h3>Welcome to Nakami Friends Seniour School</h3>
+
         <p>
             Thank you for visiting our official school website.
             Keep checking this section for school announcements,
             activities and important updates.
         </p>
     </div>
+
 </section>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
+
     <div class="section-heading">
         <span>Get in Touch</span>
         <h2>Contact Our School</h2>
-        <p>We welcome enquiries from parents, learners and visitors.</p>
+        <p>
+            We welcome enquiries from parents, learners and visitors.
+        </p>
     </div>
 
     <div class="contact-grid">
+
         <div class="contact-card">
-            <div class="contact-icon">📍</div>
             <h3>Visit Our School</h3>
             <p>Nakami Friends Seniour School, Kenya</p>
         </div>
 
         <div class="contact-card">
-            <div class="contact-icon">✉️</div>
             <h3>Email Us</h3>
-            <a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a>
+            <a href="mailto:nakamifriends@gmail.com">
+                nakamifriends@gmail.com
+            </a>
         </div>
 
         <div class="contact-card">
-            <div class="contact-icon">🌐</div>
             <h3>Official Website</h3>
             <p>Nakami Friends Seniour School</p>
         </div>
+
     </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
+
     <div class="footer-grid">
 
         <div class="footer-column">
             <h3>NAKAMI FRIENDS SENIOUR SCHOOL</h3>
+
             <p>
                 Committed to learning, discipline, character
                 development and excellence.
             </p>
+
             <p style="color:#e8b94f; margin-top:12px; font-weight:bold;">
                 HADI KILELE
             </p>
@@ -973,6 +1028,7 @@ footer {
         <br>
         HADI KILELE
     </div>
+
 </footer>
 
 <script>
@@ -980,22 +1036,31 @@ const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 menuToggle.addEventListener("click", function () {
+
     navLinks.classList.toggle("active");
 
     const isOpen = navLinks.classList.contains("active");
+
     menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.textContent = isOpen ? "CLOSE" : "MENU";
+
 });
 
 document.querySelectorAll(".nav-links a").forEach(function(link) {
+
     link.addEventListener("click", function() {
+
         navLinks.classList.remove("active");
+
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
+        menuToggle.textContent = "MENU";
+
     });
+
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 </script>
 
 </body>
