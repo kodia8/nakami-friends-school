@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ADMIN Dashboard | Nakami Friends School</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--navy:#092b52;--blue:#174a78;--gold:#edc65b;--bg:#f3f5f9}
@@ -78,7 +77,6 @@ th{background:#f1f5f9;color:var(--navy)}
 }
 </style>
 </head>
-
 <body>
 
 <div id="status" style="padding:30px;text-align:center">
@@ -86,7 +84,6 @@ Verifying administrator access...
 </div>
 
 <div class="layout" id="dashboard" style="display:none">
-
 <aside class="sidebar">
 <div class="brand">NAKAMI FRIENDS SCHOOL</div>
 <nav class="menu" id="mainMenu">
@@ -110,7 +107,6 @@ Verifying administrator access...
 
 <div class="content">
 
-<!-- OVERVIEW -->
 <section class="page active" id="overview">
 <div class="welcome">
 <h1>Welcome, Administrator</h1>
@@ -142,26 +138,18 @@ Verifying administrator access...
 </div>
 </section>
 
-<!-- ADMISSIONS -->
 <section class="page" id="admissions">
 <div class="section">
 <h2>Student Admissions Management</h2>
 <p class="small">Review applications and register accepted applicants when they report to school.</p>
 <div id="admissionMessage" class="message hidden"></div>
 <div class="filters">
-<div>
-<label>Search applicant</label>
-<input id="searchApplicant" placeholder="Name or reference number">
-</div>
-<div>
-<label>Filter grade</label>
+<div><label>Search applicant</label><input id="searchApplicant" placeholder="Name or reference number"></div>
+<div><label>Filter grade</label>
 <select id="gradeFilter">
 <option value="ALL">All grades</option>
-<option>Grade 10</option>
-<option>Grade 11</option>
-<option>Grade 12</option>
-</select>
-</div>
+<option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+</select></div>
 </div>
 <div class="actions" id="statusTabs">
 <button data-filter="ALL">All</button>
@@ -178,13 +166,11 @@ Verifying administrator access...
 </div>
 </section>
 
-<!-- STUDENTS -->
 <section class="page" id="students">
 <div class="section">
 <h2>Student Management</h2>
 <p class="small">Register students manually or register accepted applicants after they report.</p>
 <div id="studentMessage" class="message hidden"></div>
-
 <h3>Register New Student</h3>
 <form id="studentForm">
 <div class="grid">
@@ -195,7 +181,7 @@ Verifying administrator access...
 <div><label>Grade *</label><select name="grade" required><option value="">Select grade</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
 <div><label>Class</label><input name="className" placeholder="e.g. Grade 10"></div>
 <div><label>Stream</label><input name="stream" placeholder="e.g. Yellow"></div>
-<div><label>Gender or other details</label><input name="otherDetails"></div>
+<div><label>Other details</label><input name="otherDetails"></div>
 <div><label>Parent/Guardian name *</label><input name="parentName" required></div>
 <div><label>Parent phone *</label><input name="parentPhone" required></div>
 <div><label>Parent email</label><input name="parentEmail" type="email"></div>
@@ -210,7 +196,6 @@ Verifying administrator access...
 </div>
 </section>
 
-<!-- TEACHERS -->
 <section class="page" id="teachers">
 <div class="section">
 <h2>Teacher Management</h2>
@@ -234,7 +219,6 @@ Verifying administrator access...
 </div>
 </section>
 
-<!-- ACADEMIC -->
 <section class="page" id="academic">
 <div class="section">
 <h2>Academic Management</h2>
@@ -268,7 +252,6 @@ Verifying administrator access...
 </div>
 </section>
 
-<!-- DEPARTMENTS -->
 <section class="page" id="departments">
 <div class="section">
 <h2>Department Management</h2>
@@ -285,7 +268,6 @@ Verifying administrator access...
 </div>
 </section>
 
-<!-- ANNOUNCEMENTS -->
 <section class="page" id="announcements">
 <div class="section">
 <h2>School Announcements</h2>
@@ -308,7 +290,6 @@ Verifying administrator access...
 </div>
 </section>
 
-<!-- REPORTS -->
 <section class="page" id="reports">
 <div class="section">
 <h2>School Reports</h2>
@@ -324,7 +305,6 @@ Verifying administrator access...
 </div>
 </section>
 
-<!-- SETTINGS -->
 <section class="page" id="settings">
 <div class="section">
 <h2>Administrator Settings</h2>
@@ -365,23 +345,19 @@ Verifying administrator access...
 </div>
 
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
 getAuth,onAuthStateChanged,signOut,updateProfile,
 updateEmail,updatePassword
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
 import {
 getFirestore,doc,getDoc,collection,getDocs,addDoc,
 updateDoc,deleteDoc,query,where,serverTimestamp,orderBy,
-limit
+limit,writeBatch,setDoc,Timestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* EXISTING FIREBASE CONFIGURATION */
 const firebaseConfig={
-apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
+apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_RZk0qkzIlqA",
 authDomain:"nakami-friends-school.firebaseapp.com",
 projectId:"nakami-friends-school",
 storageBucket:"nakami-friends-school.firebasestorage.app",
@@ -404,10 +380,6 @@ let classes=[];
 let exams=[];
 let activities=[];
 let admissionFilter="ALL";
-let editingStudent=null;
-let editingTeacher=null;
-let editingDepartment=null;
-let editingAnnouncement=null;
 
 const $=id=>document.getElementById(id);
 
@@ -423,17 +395,27 @@ el.textContent=text;
 el.classList.remove("hidden","error");
 if(error)el.classList.add("error");
 }
+function clearMessage(id){$(id).classList.add("hidden");}
+function formData(form){return Object.fromEntries(new FormData(form).entries());}
 
-function clearMessage(id){
-$(id).classList.add("hidden");
+function dateToTimestamp(value){
+if(!value)return null;
+const date=new Date(value);
+if(Number.isNaN(date.getTime()))throw new Error("Enter a valid date and time.");
+return Timestamp.fromDate(date);
 }
-
-function formData(form){
-return Object.fromEntries(new FormData(form).entries());
+function dateForInput(value){
+if(!value)return "";
+const date=value?.toDate?value.toDate():new Date(value);
+if(Number.isNaN(date.getTime()))return "";
+const pad=n=>String(n).padStart(2,"0");
+return date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate())+
+"T"+pad(date.getHours())+":"+pad(date.getMinutes());
 }
-
-function resetForm(id){
-$(id).reset();
+function displayDate(value){
+if(!value)return "Not set";
+const date=value?.toDate?value.toDate():new Date(value);
+return Number.isNaN(date.getTime())?"Not set":date.toLocaleString();
 }
 
 function showPage(page){
@@ -452,15 +434,11 @@ if(page==="teachers")loadTeachers();
 if(page==="academic")loadAcademic();
 if(page==="departments")loadDepartments();
 if(page==="announcements")loadAnnouncements();
-if(page==="settings")loadActivities();
+if(page==="settings"){loadActivities();loadProfile();}
 }
 
-document.querySelectorAll("[data-page]").forEach(b=>{
-b.addEventListener("click",()=>showPage(b.dataset.page));
-});
-document.querySelectorAll("[data-goto]").forEach(b=>{
-b.addEventListener("click",()=>showPage(b.dataset.goto));
-});
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
 
 async function logActivity(action,details){
 try{
@@ -511,7 +489,7 @@ const grade=$("gradeFilter").value;
 const filtered=applications.filter(a=>{
 const status=(a.status||"PENDING").toUpperCase();
 return(admissionFilter==="ALL"||status===admissionFilter)
-&&((a.studentName||"").toLowerCase().includes(search)||a.id.toLowerCase().includes(search))
+&&((a.studentName||"").toLowerCase().includes(search)||(a.referenceNumber||a.id).toLowerCase().includes(search))
 &&(grade==="ALL"||a.applyingGrade===grade);
 });
 $("applicationCount").textContent=`Showing ${filtered.length} of ${applications.length} applications.`;
@@ -521,10 +499,11 @@ return;
 }
 $("applicationList").innerHTML=filtered.map(a=>{
 const id=safe(a.id);
+const reference=safe(a.referenceNumber||a.id);
 const status=(a.status||"PENDING").toUpperCase();
 return `<div class="record" data-app="${id}">
 <h3>${safe(a.studentName||"Unnamed applicant")}</h3>
-<p><b>Reference:</b> ${id}</p>
+<p><b>Reference:</b> ${reference}</p>
 <p><b>Grade:</b> ${safe(a.applyingGrade)}</p>
 <p><b>Parent:</b> ${safe(a.parentName)}</p>
 <p><b>Phone:</b> ${safe(a.phone)}</p>
@@ -557,8 +536,7 @@ ${status==="ACCEPTED"?`<button class="success" data-app-action="register" data-i
 <label>Private administrator notes</label>
 <textarea data-app-field="notes">${safe(a.adminNotes)}</textarea>
 <button class="success" data-app-action="save" data-id="${id}">Save Decision</button>
-</div>
-</div>`;
+</div></div>`;
 }).join("");
 }
 
@@ -578,9 +556,8 @@ if(!b)return;
 const id=b.dataset.id;
 const a=applications.find(x=>x.id===id);
 if(!a)return;
-if(b.dataset.appAction==="details"){
-$("app-details-"+id).classList.toggle("hidden");
-}
+if(b.dataset.appAction==="details")$("app-details-"+id).classList.toggle("hidden");
+
 if(b.dataset.appAction==="save"){
 const box=$("app-details-"+id);
 const decision=box.querySelector('[data-app-field="decision"]').value;
@@ -588,26 +565,33 @@ const reportingDate=box.querySelector('[data-app-field="date"]').value;
 if(decision==="ACCEPTED"&&!reportingDate){alert("Enter the reporting date.");return;}
 if(decision!=="ACCEPTED"&&reportingDate){alert("Reporting date is for accepted applicants only.");return;}
 try{
-await updateDoc(doc(db,"admissions",id),{
-status:decision,
-adminMessage:box.querySelector('[data-app-field="message"]').value,
-reportingDate,
+const publicMessage=box.querySelector('[data-app-field="message"]').value.trim();
+const reference=a.referenceNumber||a.id;
+const batch=writeBatch(db);
+batch.update(doc(db,"admissions",id),{
+status:decision,adminMessage:publicMessage,reportingDate,
 adminNotes:box.querySelector('[data-app-field="notes"]').value,
 updatedAt:serverTimestamp(),updatedBy:currentUser.uid
 });
-await logActivity("Admission updated",id);
+batch.set(doc(db,"admissionTracking",reference),{
+referenceNumber:reference,status:decision,adminMessage:publicMessage,
+reportingDate,submittedAt:a.submittedAt||serverTimestamp(),
+updatedAt:serverTimestamp()
+},{merge:true});
+await batch.commit();
+await logActivity("Admission updated",reference);
 message("admissionMessage","Admission decision saved.");
 await loadApplications();
 }catch(err){message("admissionMessage",err.message,true);}
 }
-if(b.dataset.appAction==="register"){
-await registerApplicant(a);
-}
+
+if(b.dataset.appAction==="register")await registerApplicant(a);
+
 if(b.dataset.appAction==="print"){
 printRecord("Admission Application",[
-["Reference",a.id],["Student",a.studentName],["Grade",a.applyingGrade],
-["Parent",a.parentName],["Phone",a.phone],["Email",a.email],
-["Previous school",a.previousSchool],["Status",a.status]
+["Reference",a.referenceNumber||a.id],["Student",a.studentName],
+["Grade",a.applyingGrade],["Parent",a.parentName],["Phone",a.phone],
+["Email",a.email],["Previous school",a.previousSchool],["Status",a.status]
 ]);
 }
 });
@@ -629,8 +613,7 @@ dob:a.dob||"",gender:a.gender||"",
 parentName:a.parentName||"",parentPhone:a.phone||"",
 parentEmail:a.email||"",previousSchool:a.previousSchool||"",
 admissionRef:a.id,source:"ACCEPTED_ADMISSION",
-status:"ACTIVE",createdAt:serverTimestamp(),
-createdBy:currentUser.uid
+status:"ACTIVE",createdAt:serverTimestamp(),createdBy:currentUser.uid
 });
 await updateDoc(doc(db,"admissions",a.id),{
 registeredAsStudent:true,studentRegisteredAt:serverTimestamp()
@@ -644,7 +627,7 @@ await loadApplications();
 $("downloadApplicants").addEventListener("click",()=>{
 downloadCSV("Nakami_Admissions.csv",
 ["Reference","Student","Grade","Parent","Phone","Email","Status"],
-applications.map(a=>[a.id,a.studentName,a.applyingGrade,a.parentName,a.phone,a.email,a.status]));
+applications.map(a=>[a.referenceNumber||a.id,a.studentName,a.applyingGrade,a.parentName,a.phone,a.email,a.status]));
 });
 
 /* STUDENTS */
@@ -671,10 +654,8 @@ $("studentList").innerHTML=list.length?list.map(s=>`
 <button data-student-edit="${safe(s.id)}">Edit</button>
 <button class="secondary" data-student-print="${safe(s.id)}">Print Profile</button>
 <button class="danger" data-student-delete="${safe(s.id)}">Deactivate</button>
-</div>
-</div>`).join(""):'<div class="empty">No student records found.</div>';
+</div></div>`).join(""):'<div class="empty">No student records found.</div>';
 }
-
 $("studentSearch").addEventListener("input",renderStudents);
 
 $("studentForm").addEventListener("submit",async e=>{
@@ -762,11 +743,10 @@ $("teacherList").innerHTML=list.length?list.map(t=>`
 <div class="record-actions">
 <button data-teacher-edit="${safe(t.id)}">Edit</button>
 <button class="danger" data-teacher-delete="${safe(t.id)}">Delete</button>
-</div>
-</div>`).join(""):'<div class="empty">No teachers registered.</div>';
+</div></div>`).join(""):'<div class="empty">No teachers registered.</div>';
 }
-
 $("teacherSearch").addEventListener("input",renderTeachers);
+
 $("teacherForm").addEventListener("submit",async e=>{
 e.preventDefault();
 const data=formData(e.target);
@@ -924,7 +904,8 @@ $("announcementList").innerHTML=announcements.length?announcements.map(a=>`
 <div class="record"><h3>${safe(a.title)}</h3>
 <p>${safe(a.message)}</p>
 <p>Status: <b>${safe(a.status)}</b></p>
-<p>Expires: ${safe(a.expiresAt||"No expiry date")}</p>
+<p>Publishes: ${safe(displayDate(a.publishAt))}</p>
+<p>Expires: ${safe(displayDate(a.expiresAt))}</p>
 <div class="record-actions">
 <button data-ann-toggle="${safe(a.id)}">${a.status==="PUBLISHED"?"Unpublish":"Publish"}</button>
 <button data-ann-edit="${safe(a.id)}">Edit</button>
@@ -939,8 +920,8 @@ const data=formData(e.target);
 try{
 const record={
 title:data.title,message:data.message,
-publishAt:data.publishAt||"",
-expiresAt:data.expiresAt||"",
+publishAt:dateToTimestamp(data.publishAt),
+expiresAt:dateToTimestamp(data.expiresAt),
 status:data.status,
 createdAt:serverTimestamp(),
 createdBy:currentUser.uid,
@@ -977,11 +958,11 @@ const title=prompt("Announcement title:",a.title||"");
 if(title===null)return;
 const text=prompt("Announcement message:",a.message||"");
 if(text===null)return;
-const expiry=prompt("Expiry date and time (YYYY-MM-DDTHH:MM), or leave blank:",a.expiresAt||"");
+const expiry=prompt("Expiry date and time (YYYY-MM-DDTHH:MM), or leave blank:",dateForInput(a.expiresAt));
 if(expiry===null)return;
 try{
 await updateDoc(doc(db,"announcements",a.id),{
-title,message:text,expiresAt:expiry,updatedAt:serverTimestamp()
+title,message:text,expiresAt:dateToTimestamp(expiry),updatedAt:serverTimestamp()
 });
 await loadAnnouncements();message("announcementMessage","Announcement updated.");
 }catch(err){message("announcementMessage",err.message,true);}
@@ -1064,9 +1045,9 @@ $("schoolForm").addEventListener("submit",async e=>{
 e.preventDefault();
 const data=formData(e.target);
 try{
-await updateDoc(doc(db,"schoolSettings","main"),{
+await setDoc(doc(db,"schoolSettings","main"),{
 ...data,updatedAt:serverTimestamp(),updatedBy:currentUser.uid
-});
+},{merge:true});
 await logActivity("School information updated","School settings");
 message("settingsMessage","School information saved.");
 }catch(err){
@@ -1080,8 +1061,7 @@ const snap=await getDocs(query(collection(db,"activityLogs"),orderBy("createdAt"
 activities=snap.docs.map(x=>({id:x.id,...x.data()}));
 const html=activities.map(a=>`
 <div class="record"><p><b>${safe(a.action)}</b></p>
-<p>${safe(a.details)}</p><p>${safe(a.adminEmail)}</p>
-</div>`).join("");
+<p>${safe(a.details)}</p><p>${safe(a.adminEmail)}</p></div>`).join("");
 $("activityList").innerHTML=html||'<div class="empty">No activity records found.</div>';
 $("recentActivities").innerHTML=html||"No recent activity.";
 }catch(e){$("activityList").textContent="Could not load activity records: "+e.message;}
@@ -1099,7 +1079,7 @@ ${fields.map(([k,v])=>`<div class="line"><b>${safe(k)}:</b> ${safe(v)}</div>`).j
 w.document.close();
 }
 
-/* AUTHENTICATION AND ROLE VERIFICATION */
+/* ADMINISTRATOR AUTHENTICATION */
 onAuthStateChanged(auth,async user=>{
 if(!user){window.location.replace("/login.html");return;}
 currentUser=user;
@@ -1127,7 +1107,6 @@ $("logoutBtn").addEventListener("click",async()=>{
 try{await signOut(auth);window.location.replace("/login.html");}
 catch(e){alert(e.message);}
 });
-
 </script>
 </body>
 </html>
