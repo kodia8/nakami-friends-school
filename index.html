@@ -4,305 +4,781 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NAKAMI FRIENDS SENIOUR SCHOOL</title>
+
+<title>Nakami Friends Seniour School | Hadi Kilele</title>
+<meta name="description" content="Welcome to Nakami Friends Seniour School. A centre of learning, discipline and excellence.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --navy: #092b52;
+    --navy-dark: #061d38;
+    --blue: #1268b3;
+    --gold: #e8b94f;
+    --white: #ffffff;
+    --light: #f5f7fb;
+    --text: #344054;
+    --muted: #667085;
+    --border: #e5eaf1;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --navy: #092b52;
-    --blue: #1268b3;
-    --gold: #e8b94f;
-    --white: #ffffff;
-    --light: #f4f7fb;
-    --dark: #17243b;
-}
-
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    color: var(--dark);
-    line-height: 1.6;
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.7;
     background: white;
 }
 
+a {
+    text-decoration: none;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* TOP BAR */
+
+.topbar {
+    background: var(--navy-dark);
+    color: #dce6f2;
+    padding: 9px 0;
+    font-size: 12px;
+}
+
+.topbar-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.topbar a {
+    color: var(--gold);
+}
+
+/* HEADER */
+
 header {
-    background: var(--navy);
-    color: white;
-    padding: 18px 6%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 18px rgba(9,43,82,.08);
+}
+
+.navbar {
+    min-height: 88px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
+    gap: 25px;
 }
 
-.school-name h1 {
-    font-size: 22px;
-    letter-spacing: 1px;
-}
-
-.school-name p {
-    color: var(--gold);
-    font-weight: bold;
-    letter-spacing: 3px;
-    font-size: 13px;
-}
-
-nav {
+.brand {
     display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
+    align-items: center;
+    gap: 13px;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
+.brand-mark {
+    width: 53px;
+    height: 53px;
+    background: var(--navy);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
     font-weight: bold;
 }
 
-nav a:hover {
-    color: var(--gold);
+.brand-name h1 {
+    color: var(--navy);
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 800;
 }
+
+.brand-name p {
+    color: #a77a20;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.nav-links .nav-apply {
+    background: var(--navy);
+    color: white;
+    padding: 12px 19px;
+    border-radius: 5px;
+}
+
+.nav-links .nav-apply:hover {
+    background: var(--blue);
+    color: white;
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 14px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* HERO */
 
 .hero {
-    min-height: 520px;
+    min-height: 620px;
     background:
-        linear-gradient(rgba(4,26,52,.78), rgba(4,26,52,.82)),
+        linear-gradient(90deg, rgba(4,23,46,.94), rgba(4,23,46,.70), rgba(4,23,46,.35)),
         url("school-background.jpg") center/cover no-repeat;
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 70px 20px;
     color: white;
+    position: relative;
 }
 
 .hero-content {
-    max-width: 850px;
+    max-width: 760px;
+    padding: 100px 0;
+}
+
+.hero-label {
+    display: inline-block;
+    border-left: 4px solid var(--gold);
+    padding: 5px 14px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 23px;
 }
 
 .hero h2 {
-    font-size: clamp(32px, 5vw, 55px);
-    line-height: 1.2;
-    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5.5vw, 67px);
+    line-height: 1.12;
+    margin-bottom: 23px;
+    font-weight: 700;
+}
+
+.hero h2 span {
+    color: var(--gold);
 }
 
 .hero p {
-    font-size: 18px;
-    margin-bottom: 28px;
+    color: #e1e9f2;
+    max-width: 620px;
+    font-size: 16px;
+    margin-bottom: 32px;
 }
 
-.gold-line {
-    width: 85px;
-    height: 4px;
-    background: var(--gold);
-    margin: 18px auto;
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
 }
 
 .btn {
     display: inline-block;
-    background: var(--gold);
-    color: var(--navy);
-    padding: 14px 28px;
-    border-radius: 4px;
-    text-decoration: none;
-    font-weight: bold;
-    border: 2px solid var(--gold);
-    transition: .3s;
+    padding: 14px 25px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .25s;
 }
 
-.btn:hover {
-    background: transparent;
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy-dark);
+}
+
+.btn-gold:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid rgba(255,255,255,.75);
     color: white;
 }
 
-section {
-    padding: 70px 7%;
-}
-
-.section-title {
-    text-align: center;
+.btn-outline:hover {
+    background: white;
     color: var(--navy);
-    font-size: 30px;
-    margin-bottom: 15px;
 }
 
-.section-description {
-    text-align: center;
-    max-width: 750px;
-    margin: 0 auto 35px;
-    color: #596579;
+/* SCHOOL INTRO STRIP */
+
+.intro-strip {
+    background: var(--navy);
+    color: white;
+    padding: 27px 0;
 }
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.intro-item {
+    border-right: 1px solid rgba(255,255,255,.2);
+    padding: 4px 25px;
+}
+
+.intro-item:last-child {
+    border: none;
+}
+
+.intro-item strong {
+    display: block;
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.intro-item span {
+    color: #d6e0ec;
+    font-size: 12px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 90px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 48px;
+}
+
+.section-heading .eyebrow {
+    color: #a77a20;
+    text-transform: uppercase;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 4vw, 42px);
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.heading-line {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 17px auto 0;
+}
+
+/* ABOUT */
 
 .about {
     background: var(--light);
 }
 
-.about-content {
-    max-width: 950px;
-    margin: auto;
-    text-align: center;
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 55px;
+    align-items: center;
 }
+
+.about-text h3 {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    line-height: 1.35;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.about-panel {
+    background: var(--navy);
+    color: white;
+    padding: 38px;
+    border-radius: 8px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.about-panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 13px;
+}
+
+.about-panel p {
+    color: #dce6f2;
+    font-size: 14px;
+}
+
+/* PRINCIPAL */
 
 .principal-section {
     background: white;
 }
 
 .principal-card {
-    max-width: 850px;
-    margin: 35px auto 0;
-    display: flex;
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 330px 1fr;
     align-items: center;
-    justify-content: center;
-    gap: 40px;
     background: var(--light);
-    padding: 30px;
     border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(9,43,82,.07);
+}
+
+.principal-photo {
+    height: 390px;
+    background: #e6ebf2;
+}
+
+.principal-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.principal-details {
+    padding: 40px;
     border-left: 5px solid var(--gold);
 }
 
-.principal-card img {
-    width: 240px;
-    height: 290px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 8px;
-    border: 4px solid white;
-    box-shadow: 0 5px 18px rgba(0,0,0,.12);
+.principal-details .small-title {
+    color: #a77a20;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
-.principal-info h3 {
+.principal-details h3 {
+    font-family: 'Playfair Display', serif;
     color: var(--navy);
-    font-size: 27px;
-    margin-bottom: 8px;
+    font-size: 34px;
+    margin: 12px 0 7px;
 }
 
-.principal-info p {
-    color: #596579;
-}
-
-.principal-info .position {
+.principal-details .role {
     color: var(--blue);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.principal-details .school {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* VALUES */
+
+.values {
+    background: var(--navy);
+}
+
+.values .section-heading h2 {
+    color: white;
+}
+
+.values .section-heading p {
+    color: #d4dfeb;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.value-card {
+    background: white;
+    padding: 30px 24px;
+    border-radius: 7px;
+    border-bottom: 4px solid var(--gold);
+    transition: .25s;
+}
+
+.value-card:hover {
+    transform: translateY(-6px);
+}
+
+.value-number {
+    color: #b58a31;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
     font-weight: bold;
 }
 
-.why {
-    background: var(--navy);
-    color: white;
-}
-
-.why .section-title {
-    color: white;
-}
-
-.features {
-    max-width: 1050px;
-    margin: 35px auto 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
-
-.feature {
-    background: white;
-    color: var(--dark);
-    padding: 28px;
-    border-radius: 7px;
-    border-bottom: 4px solid var(--gold);
-}
-
-.feature h3 {
+.value-card h3 {
     color: var(--navy);
-    margin-bottom: 10px;
+    font-size: 16px;
+    margin: 12px 0 9px;
 }
+
+.value-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ADMISSIONS */
 
 .admissions {
-    text-align: center;
     background: var(--light);
 }
 
-.admissions .btn {
-    margin-top: 15px;
-}
-
-.tracking {
-    text-align: center;
+.admissions-box {
     background: white;
+    max-width: 950px;
+    margin: auto;
+    border-radius: 9px;
+    padding: 55px 35px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(9,43,82,.06);
+    border-top: 4px solid var(--gold);
 }
 
-.tracking-note {
-    max-width: 650px;
-    margin: 15px auto;
-    color: #596579;
+.admissions-box h2 {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 12px;
 }
 
-.contact {
+.admissions-box p {
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 25px;
+    font-size: 14px;
+}
+
+.admissions-box .btn {
     background: var(--navy);
     color: white;
+}
+
+.admissions-box .btn:hover {
+    background: var(--blue);
+}
+
+/* TRACKING */
+
+.tracking {
+    background: white;
     text-align: center;
 }
 
-.contact .section-title {
+.tracking-box {
+    max-width: 800px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.tracking-box h3 {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.tracking-box p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--navy-dark);
+    color: white;
+    text-align: center;
+}
+
+.contact .section-heading h2 {
     color: white;
 }
 
-.contact a {
-    color: var(--gold);
-    text-decoration: none;
-    font-weight: bold;
+.contact .section-heading p {
+    color: #d2dce8;
 }
 
-.contact-details {
-    margin-top: 25px;
-    line-height: 2;
+.contact-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px;
 }
+
+.contact-card p {
+    color: #dbe5f0;
+    font-size: 14px;
+    margin: 9px 0;
+}
+
+.contact-card a {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+/* FOOTER */
 
 footer {
-    background: #061d38;
+    background: #04152a;
     color: white;
-    text-align: center;
-    padding: 25px 15px;
+    padding: 35px 0 20px;
 }
 
-footer .motto {
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding-bottom: 25px;
+}
+
+.footer-brand h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}
+
+.footer-brand p {
     color: var(--gold);
-    font-weight: bold;
+    font-weight: 800;
     letter-spacing: 3px;
-    margin: 5px 0;
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.footer-links a {
+    color: #d5dfeb;
+    font-size: 12px;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,.13);
+    padding-top: 18px;
+    text-align: center;
+    color: #aebccc;
+    font-size: 11px;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media(max-width: 700px) {
-    header {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    nav {
+    .topbar-content {
         justify-content: center;
-        gap: 12px;
-    }
-
-    .principal-card {
-        flex-direction: column;
         text-align: center;
     }
 
-    .principal-card img {
-        width: 220px;
-        height: 270px;
+    .navbar {
+        min-height: 76px;
+    }
+
+    .brand-name h1 {
+        font-size: 13px;
+    }
+
+    .brand-mark {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: 0 10px 15px rgba(0,0,0,.1);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 9px 0;
+        font-size: 14px;
+    }
+
+    .nav-links .nav-apply {
+        text-align: center;
+        padding: 12px;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero-content {
+        padding: 75px 0;
+    }
+
+    .hero h2 {
+        font-size: 40px;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .intro-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,.2);
+        padding: 12px 5px;
+    }
+
+    .intro-item:last-child {
+        border-bottom: none;
     }
 
     section {
-        padding: 50px 6%;
+        padding: 65px 0;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .principal-card {
+        grid-template-columns: 1fr;
+    }
+
+    .principal-photo {
+        height: 350px;
+    }
+
+    .principal-details {
+        border-left: none;
+        border-top: 5px solid var(--gold);
+        padding: 30px;
+    }
+
+    .principal-details h3 {
+        font-size: 29px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admissions-box {
+        padding: 40px 22px;
+    }
+
+    .admissions-box h2 {
+        font-size: 28px;
+    }
+
+    .tracking-box {
+        padding: 25px 18px;
+    }
+
+    .contact-card {
+        padding: 25px 15px;
+    }
+
+    .footer-main {
+        flex-direction: column;
     }
 }
 </style>
@@ -310,144 +786,338 @@ footer .motto {
 
 <body>
 
-<header>
-    <div class="school-name">
-        <h1>NAKAMI FRIENDS SENIOUR SCHOOL</h1>
-        <p>HADI KILELE</p>
+<div class="topbar">
+    <div class="container topbar-content">
+        <span>NAKAMI FRIENDS SENIOUR SCHOOL</span>
+        <span>Email: <a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a></span>
     </div>
+</div>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#principal">Principal</a>
-        <a href="#admissions">Admissions</a>
-        <a href="#tracking">Track Application</a>
-        <a href="#contact">Contact</a>
-    </nav>
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="brand">
+            <div class="brand-mark">NF</div>
+            <div class="brand-name">
+                <h1>NAKAMI FRIENDS<br>SENIOUR SCHOOL</h1>
+                <p>HADI KILELE</p>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#principal">Our Principal</a>
+            <a href="#values">Why Choose Us</a>
+            <a href="#contact">Contact</a>
+            <a href="application.html" class="nav-apply">Apply for Admission</a>
+        </nav>
+
+    </div>
 </header>
 
+<main>
+
 <section class="hero" id="home">
-    <div class="hero-content">
-        <h2>Welcome to Nakami Friends Seniour School</h2>
-        <div class="gold-line"></div>
-        <p>
-            A centre of learning, discipline, excellence and opportunity.
-            We are committed to developing responsible and capable future leaders.
-        </p>
-        <a href="#about" class="btn">Discover Our School</a>
+    <div class="container">
+        <div class="hero-content">
+
+            <span class="hero-label">Welcome to our school</span>
+
+            <h2>
+                Building Knowledge.<br>
+                Inspiring <span>Excellence.</span>
+            </h2>
+
+            <p>
+                Welcome to Nakami Friends Seniour School.
+                A place where learning, discipline and personal development
+                come together to prepare learners for a brighter future.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="application.html" class="btn btn-gold">
+                    Apply for Admission
+                </a>
+
+                <a href="#about" class="btn btn-outline">
+                    Explore Our School
+                </a>
+            </div>
+
+        </div>
     </div>
 </section>
 
-<section class="about" id="about">
-    <h2 class="section-title">About Our School</h2>
-    <p class="section-description">HADI KILELE</p>
+<div class="intro-strip">
+    <div class="container intro-grid">
 
-    <div class="about-content">
-        <p>
-            Nakami Friends Seniour School is committed to providing quality
-            education in a supportive learning environment. We encourage
-            academic achievement, discipline, responsibility and personal growth.
-            Our goal is to prepare learners for a successful future.
-        </p>
+        <div class="intro-item">
+            <strong>Academic Development</strong>
+            <span>Encouraging knowledge and achievement</span>
+        </div>
+
+        <div class="intro-item">
+            <strong>Discipline and Values</strong>
+            <span>Building responsible and respectful learners</span>
+        </div>
+
+        <div class="intro-item">
+            <strong>Our Motto: HADI KILELE</strong>
+            <span>Striving for excellence and higher achievement</span>
+        </div>
+
+    </div>
+</div>
+
+<section class="about" id="about">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">Discover our school</span>
+            <h2>About Nakami Friends Seniour School</h2>
+            <p>
+                Committed to learning, character development and a brighter future.
+            </p>
+            <div class="heading-line"></div>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-text">
+                <h3>A learning environment that encourages every learner to grow.</h3>
+
+                <p>
+                    Nakami Friends Seniour School is committed to providing
+                    quality education in a supportive learning environment.
+                    We encourage academic achievement, discipline,
+                    responsibility and personal growth.
+                </p>
+
+                <p>
+                    Our aim is to support learners as they develop their
+                    knowledge, talents and abilities for the future.
+                </p>
+            </div>
+
+            <div class="about-panel">
+                <h3>Our Commitment</h3>
+                <p>
+                    We believe that education is an important foundation
+                    for personal growth and responsible citizenship.
+                    Through teaching, guidance and discipline, we encourage
+                    learners to work towards their goals.
+                </p>
+            </div>
+
+        </div>
     </div>
 </section>
 
 <section class="principal-section" id="principal">
-    <h2 class="section-title">Our Principal</h2>
-    <div class="gold-line"></div>
+    <div class="container">
 
-    <div class="principal-card">
-        <img
-            src="principal.jpg.jpeg"
-            alt="Mr. Samuel Oriyo, School Principal"
-        >
+        <div class="section-heading">
+            <span class="eyebrow">School leadership</span>
+            <h2>Meet Our Principal</h2>
+            <p>Introducing the leadership of Nakami Friends Seniour School.</p>
+            <div class="heading-line"></div>
+        </div>
 
-        <div class="principal-info">
-            <h3>Mr. Samuel Oriyo</h3>
-            <p class="position">School Principal</p>
-            <p>NAKAMI FRIENDS SENIOUR SCHOOL</p>
+        <div class="principal-card">
+
+            <div class="principal-photo">
+                <img
+                    src="principal.jpg.jpeg"
+                    alt="Mr. Samuel Oriyo, Principal of Nakami Friends Seniour School"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="principal-details">
+                <span class="small-title">School Leadership</span>
+                <h3>Mr. Samuel Oriyo</h3>
+                <p class="role">School Principal</p>
+                <p class="school">NAKAMI FRIENDS SENIOUR SCHOOL</p>
+            </div>
+
         </div>
     </div>
 </section>
 
-<section class="why">
-    <h2 class="section-title">Why Choose Our School?</h2>
+<section class="values" id="values">
+    <div class="container">
 
-    <p class="section-description" style="color:#dce7f3;">
-        We focus on developing learners through quality education and guidance.
-    </p>
-
-    <div class="features">
-        <div class="feature">
-            <h3>Academic Excellence</h3>
-            <p>We encourage hard work, achievement and continuous improvement.</p>
+        <div class="section-heading">
+            <span class="eyebrow">What makes us different</span>
+            <h2>Our Educational Priorities</h2>
+            <p>
+                We encourage learners to develop knowledge, confidence
+                and responsibility.
+            </p>
+            <div class="heading-line"></div>
         </div>
 
-        <div class="feature">
-            <h3>Qualified Teachers</h3>
-            <p>Our learning environment supports teaching, guidance and mentorship.</p>
-        </div>
+        <div class="values-grid">
 
-        <div class="feature">
-            <h3>Discipline</h3>
-            <p>We promote respect, responsibility and good character.</p>
-        </div>
+            <div class="value-card">
+                <span class="value-number">01</span>
+                <h3>Academic Excellence</h3>
+                <p>
+                    Encouraging hard work, learning and continuous improvement.
+                </p>
+            </div>
 
-        <div class="feature">
-            <h3>Student Development</h3>
-            <p>We encourage learners to discover their abilities and potential.</p>
+            <div class="value-card">
+                <span class="value-number">02</span>
+                <h3>Discipline</h3>
+                <p>
+                    Promoting respect, responsibility and good character.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <span class="value-number">03</span>
+                <h3>Quality Teaching</h3>
+                <p>
+                    Supporting effective teaching and a positive learning environment.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <span class="value-number">04</span>
+                <h3>Personal Development</h3>
+                <p>
+                    Encouraging learners to discover their abilities and potential.
+                </p>
+            </div>
+
         </div>
     </div>
 </section>
 
 <section class="admissions" id="admissions">
-    <h2 class="section-title">Online Admissions</h2>
+    <div class="container">
 
-    <p class="section-description">
-        Join Nakami Friends Seniour School. Submit your admission application
-        through our online application portal.
-    </p>
+        <div class="admissions-box">
+            <span class="eyebrow">Admissions</span>
+            <h2>Begin Your Journey With Us</h2>
 
-    <a href="application.html" class="btn">Apply for Admission</a>
-</section>
+            <p>
+                Interested in joining Nakami Friends Seniour School?
+                Start your application through our online admissions portal.
+            </p>
 
-<section class="tracking" id="tracking">
-    <h2 class="section-title">Track Your Application</h2>
-
-    <p class="tracking-note">
-        Applicants can use their application reference number to check
-        their admission progress when the tracking portal is available.
-    </p>
-</section>
-
-<section class="contact" id="contact">
-    <h2 class="section-title">Contact Our School</h2>
-
-    <p>For enquiries and further information, contact us through our email.</p>
-
-    <div class="contact-details">
-        <p>
-            Email:
-            <a href="mailto:nakamifriends@gmail.com">
-                nakamifriends@gmail.com
+            <a href="application.html" class="btn">
+                Apply for Admission
             </a>
-        </p>
+        </div>
 
-        <p>School: NAKAMI FRIENDS SENIOUR SCHOOL</p>
-        <p>Motto: HADI KILELE</p>
     </div>
 </section>
 
+<section class="tracking" id="tracking">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">Admissions information</span>
+            <h2>Application Tracking</h2>
+            <p>Keep informed about your admission application.</p>
+            <div class="heading-line"></div>
+        </div>
+
+        <div class="tracking-box">
+            <h3>Check Your Admission Progress</h3>
+            <p>
+                The online application tracking feature will be connected
+                to the admissions system in a later update.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">Get in touch</span>
+            <h2>Contact Our School</h2>
+            <p>
+                For school enquiries and admissions information,
+                contact us through our official email.
+            </p>
+            <div class="heading-line"></div>
+        </div>
+
+        <div class="contact-card">
+            <p><strong>School:</strong> NAKAMI FRIENDS SENIOUR SCHOOL</p>
+            <p><strong>School Motto:</strong> HADI KILELE</p>
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:nakamifriends@gmail.com">
+                    nakamifriends@gmail.com
+                </a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
 <footer>
-    <h3>NAKAMI FRIENDS SENIOUR SCHOOL</h3>
-    <p class="motto">HADI KILELE</p>
-    <p>
-        &copy; <span id="year"></span>
-        Nakami Friends Seniour School. All Rights Reserved.
-    </p>
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <h3>NAKAMI FRIENDS SENIOUR SCHOOL</h3>
+                <p>HADI KILELE</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#principal">Principal</a>
+                <a href="#values">Our Priorities</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            &copy; <span id="year"></span>
+            Nakami Friends Seniour School. All Rights Reserved.
+        </div>
+
+    </div>
 </footer>
 
 <script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
+
+    const isOpen = navLinks.classList.contains("active");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    });
+});
+
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
