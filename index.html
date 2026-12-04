@@ -1,1201 +1,147 @@
+<!-- SCHOOL PHOTO GALLERY -->
+<section class="gallery-section" id="gallery">
+    <div class="gallery-container">
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <div class="gallery-heading">
+            <span>OUR MEMORIES</span>
+            <h2>Our School in Pictures</h2>
+            <p>Discover the people, learning experiences and memorable moments that make Nakami Friends School special.</p>
+        </div>
 
-<title>NAKAMI FRIENDS SENIOUR SCHOOL | Hadi Kilele</title>
+        <div class="gallery-grid">
 
-<meta name="description" content="Welcome to Nakami Friends Seniour School. Education, discipline, excellence and a brighter future.">
+            <!-- PRINCIPAL PHOTO -->
+            <div class="gallery-card">
+                <img src="principal.jpg.jpeg"
+                     alt="Nakami Friends School Leadership"
+                     loading="lazy">
+                <div class="gallery-caption">
+                    <h3>Our School Leadership</h3>
+                    <p>Committed to guiding our school towards excellence.</p>
+                </div>
+            </div>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+            <!-- CLASS OF 2026 -->
+            <div class="gallery-card">
+                <img src="class of 2026.jpg.jpeg"
+                     alt="Nakami Friends School Class of 2026"
+                     loading="lazy">
+                <div class="gallery-caption">
+                    <h3>Class of 2026</h3>
+                    <p>Celebrating our learners and their journey towards success.</p>
+                </div>
+            </div>
+
+            <!-- COMPUTER STUDENTS 2025 -->
+            <div class="gallery-card">
+                <img src="2025 computer student.jpg"
+                     alt="Nakami Friends School Computer Students of 2025"
+                     loading="lazy">
+                <div class="gallery-caption">
+                    <h3>Computer Studies – 2025</h3>
+                    <p>Developing digital skills and preparing learners for the future.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
 
 <style>
-:root {
-  --navy:#082746;
-  --navy2:#0d385f;
-  --blue:#1768a8;
-  --gold:#d9ad45;
-  --white:#ffffff;
-  --light:#f4f7fb;
-  --text:#25364a;
-  --muted:#68788b;
-}
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html {
-  scroll-behavior:smooth;
-}
-
-body {
-  font-family:'DM Sans',sans-serif;
-  color:var(--text);
-  background:#fff;
-  line-height:1.7;
-}
-
-a {
-  text-decoration:none;
-  color:inherit;
-}
-
-img {
-  max-width:100%;
-  display:block;
-}
-
-.container {
-  width:min(1160px,92%);
-  margin:auto;
-}
-
-/* TOP BAR */
-
-.topbar {
-  background:var(--navy);
-  color:#fff;
-  padding:9px 0;
-  font-size:13px;
-}
-
-.topbar-content {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-}
-
-/* HEADER */
-
-header {
-  background:#fff;
-  position:sticky;
-  top:0;
-  z-index:1000;
-  box-shadow:0 3px 18px rgba(0,0,0,.07);
-}
-
-.navbar {
-  min-height:82px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.brand-icon {
-  width:48px;
-  height:48px;
-  background:var(--navy);
-  color:var(--gold);
-  display:grid;
-  place-items:center;
-  font-family:'Playfair Display',serif;
-  font-size:23px;
-  font-weight:800;
-  border-radius:9px;
-}
-
-.brand-name strong {
-  display:block;
-  color:var(--navy);
-  font-size:16px;
-  line-height:1.3;
-}
-
-.brand-name span {
-  font-size:11px;
-  letter-spacing:2px;
-  color:var(--gold);
-  font-weight:700;
-}
-
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:25px;
-  list-style:none;
-}
-
-.nav-links a {
-  font-size:13px;
-  font-weight:700;
-  color:#26394d;
-  transition:.2s;
-}
-
-.nav-links a:hover {
-  color:var(--blue);
-}
-
-.nav-links .nav-apply {
-  background:var(--gold);
-  color:var(--navy);
-  padding:12px 19px;
-  border-radius:4px;
-}
-
-.menu-toggle {
-  display:none;
-  border:0;
-  background:var(--navy);
-  color:#fff;
-  padding:9px 13px;
-  border-radius:5px;
-  font-size:22px;
-  cursor:pointer;
-}
-
-/* HERO */
-
-.hero {
-  min-height:590px;
-  display:flex;
-  align-items:center;
-  position:relative;
-  background:
-    linear-gradient(90deg,rgba(5,28,51,.94),rgba(5,28,51,.72),rgba(5,28,51,.25)),
-    url('school-background.jpg') center/cover no-repeat;
-  color:#fff;
-}
-
-.hero-content {
-  max-width:750px;
-  padding:90px 0;
-}
-
-.hero-label {
-  display:inline-block;
-  color:var(--gold);
-  border:1px solid rgba(217,173,69,.7);
-  padding:7px 15px;
-  letter-spacing:2px;
-  font-size:11px;
-  font-weight:800;
-  margin-bottom:24px;
-}
-
-.hero h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(39px,6vw,68px);
-  line-height:1.12;
-  margin-bottom:22px;
-}
-
-.hero h1 span {
-  color:var(--gold);
-}
-
-.hero p {
-  font-size:17px;
-  color:#e2eaf2;
-  max-width:600px;
-  margin-bottom:32px;
-}
-
-.hero-buttons {
-  display:flex;
-  gap:14px;
-  flex-wrap:wrap;
-}
-
-.btn {
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  padding:14px 24px;
-  border-radius:4px;
-  font-weight:800;
-  font-size:13px;
-  transition:.25s;
-}
-
-.btn-gold {
-  background:var(--gold);
-  color:var(--navy);
-}
-
-.btn-outline {
-  border:1px solid #fff;
-  color:#fff;
-}
-
-.btn:hover {
-  transform:translateY(-3px);
-}
-
-/* INTRO STRIP */
-
-.intro-strip {
-  background:var(--gold);
-  color:var(--navy);
-  padding:20px 0;
-}
-
-.intro-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-  text-align:center;
-}
-
-.intro-item strong {
-  display:block;
-  font-size:15px;
-  font-weight:800;
-}
-
-.intro-item span {
-  font-size:12px;
-}
-
-/* GENERAL SECTIONS */
-
-section {
-  padding:85px 0;
-  scroll-margin-top:90px;
-}
-
-.section-heading {
-  text-align:center;
-  max-width:700px;
-  margin:0 auto 48px;
-}
-
-.section-heading small {
-  color:var(--blue);
-  font-size:11px;
-  letter-spacing:3px;
-  font-weight:800;
-}
-
-.section-heading h2 {
-  font-family:'Playfair Display',serif;
-  color:var(--navy);
-  font-size:clamp(29px,4vw,42px);
-  line-height:1.2;
-  margin:12px 0;
-}
-
-.section-heading p {
-  color:var(--muted);
-  font-size:14px;
-}
-
-/* ABOUT */
-
-.about-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:55px;
-  align-items:center;
-}
-
-.about-image {
-  min-height:390px;
-  border-radius:8px;
-  background:
-    linear-gradient(rgba(8,39,70,.08),rgba(8,39,70,.08)),
-    url('school-background.jpg') center/cover no-repeat;
-  box-shadow:18px 18px 0 var(--gold);
-}
-
-.about-text small {
-  color:var(--blue);
-  font-weight:800;
-  letter-spacing:2px;
-  font-size:11px;
-}
-
-.about-text h2 {
-  font-family:'Playfair Display',serif;
-  font-size:38px;
-  color:var(--navy);
-  line-height:1.2;
-  margin:13px 0 20px;
-}
-
-.about-text p {
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:15px;
-}
-
-.about-points {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:13px;
-  margin-top:25px;
-}
-
-.about-point {
-  background:var(--light);
-  border-left:3px solid var(--gold);
-  padding:12px;
-  color:var(--navy);
-  font-weight:700;
-  font-size:13px;
-}
-
-/* ACADEMICS */
-
-.academics {
-  background:var(--light);
-}
-
-.academic-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-
-.academic-card {
-  background:#fff;
-  padding:30px 25px;
-  border-radius:7px;
-  border-bottom:4px solid var(--gold);
-  box-shadow:0 8px 30px rgba(8,39,70,.05);
-  transition:.25s;
-}
-
-.academic-card:hover {
-  transform:translateY(-6px);
-  box-shadow:0 14px 35px rgba(8,39,70,.1);
-}
-
-.academic-icon {
-  width:49px;
-  height:49px;
-  background:#edf4fa;
-  color:var(--blue);
-  display:grid;
-  place-items:center;
-  border-radius:7px;
-  font-size:23px;
-  margin-bottom:20px;
-}
-
-.academic-card h3 {
-  color:var(--navy);
-  font-size:18px;
-  margin-bottom:10px;
-}
-
-.academic-card p {
-  color:var(--muted);
-  font-size:13px;
-}
-
-/* GALLERY */
-
 .gallery-section {
-  background:#fff;
+    padding: 80px 7%;
+    background: #f4f7fb;
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.gallery-heading span {
+    color: #c49a35;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.gallery-heading h2 {
+    color: #092b52;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.gallery-heading p {
+    color: #64748b;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
 }
 
 .gallery-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
 .gallery-card {
-  background:#fff;
-  border-radius:8px;
-  overflow:hidden;
-  box-shadow:0 8px 28px rgba(8,39,70,.09);
-  transition:.25s;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
 }
 
 .gallery-card:hover {
-  transform:translateY(-6px);
-  box-shadow:0 15px 35px rgba(8,39,70,.15);
+    transform: translateY(-7px);
 }
 
-.gallery-image {
-  height:250px;
-  overflow:hidden;
-  background:#e8edf2;
-}
-
-.gallery-image img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform .4s;
-}
-
-.gallery-card:hover img {
-  transform:scale(1.06);
+.gallery-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
 }
 
 .gallery-caption {
-  padding:22px;
-  border-top:3px solid var(--gold);
-}
-
-.gallery-caption span {
-  color:var(--blue);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
-  text-transform:uppercase;
+    padding: 22px;
+    border-bottom: 4px solid #e8b94f;
 }
 
 .gallery-caption h3 {
-  color:var(--navy);
-  font-size:19px;
-  margin:6px 0;
+    color: #092b52;
+    font-size: 19px;
+    margin-bottom: 10px;
 }
 
 .gallery-caption p {
-  color:var(--muted);
-  font-size:13px;
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 14px;
 }
 
-/* ADMISSIONS */
-
-.admissions {
-  background:var(--navy);
-  color:#fff;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
+@media (max-width: 850px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-.admissions .section-heading h2 {
-  color:#fff;
-}
+@media (max-width: 550px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
 
-.admissions .section-heading p {
-  color:#d3deea;
-}
+    .gallery-heading h2 {
+        font-size: 28px;
+    }
 
-.admissions .section-heading small {
-  color:var(--gold);
-}
-
-.admission-content {
-  max-width:700px;
-  margin:auto;
-}
-
-.admission-content p {
-  color:#d3deea;
-  margin-bottom:28px;
-}
-
-/* NEWS */
-
-.news-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:22px;
-}
-
-.news-card {
-  padding:28px;
-  background:var(--light);
-  border-left:4px solid var(--gold);
-  border-radius:5px;
-}
-
-.news-card span {
-  color:var(--blue);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
-.news-card h3 {
-  color:var(--navy);
-  font-size:19px;
-  margin:9px 0;
-}
-
-.news-card p {
-  color:var(--muted);
-  font-size:13px;
-}
-
-/* CONTACT */
-
-.contact-section {
-  background:var(--light);
-}
-
-.contact-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:40px;
-}
-
-.contact-info h3 {
-  font-family:'Playfair Display',serif;
-  font-size:30px;
-  color:var(--navy);
-  margin-bottom:15px;
-}
-
-.contact-info p {
-  color:var(--muted);
-  margin-bottom:20px;
-  font-size:14px;
-}
-
-.contact-detail {
-  padding:15px 0;
-  border-bottom:1px solid #dce3eb;
-  font-size:14px;
-}
-
-.contact-detail strong {
-  color:var(--navy);
-  display:block;
-}
-
-.contact-box {
-  background:#fff;
-  padding:30px;
-  border-radius:7px;
-  box-shadow:0 8px 30px rgba(8,39,70,.05);
-}
-
-.contact-box h3 {
-  color:var(--navy);
-  margin-bottom:12px;
-}
-
-.contact-box p {
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:20px;
-}
-
-/* FOOTER */
-
-footer {
-  background:#041b30;
-  color:#c4d0dc;
-  padding:45px 0 20px;
-}
-
-.footer-grid {
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  gap:35px;
-  padding-bottom:30px;
-}
-
-.footer-brand {
-  font-family:'Playfair Display',serif;
-  font-size:22px;
-  color:#fff;
-  margin-bottom:12px;
-}
-
-footer h4 {
-  color:var(--gold);
-  margin-bottom:13px;
-}
-
-footer p, footer a {
-  font-size:13px;
-  color:#c4d0dc;
-}
-
-.footer-links {
-  display:grid;
-  gap:9px;
-}
-
-.footer-links a:hover {
-  color:var(--gold);
-}
-
-.copyright {
-  border-top:1px solid rgba(255,255,255,.13);
-  padding-top:18px;
-  text-align:center;
-  font-size:12px;
-}
-
-/* MOBILE */
-
-@media(max-width:850px) {
-  .menu-toggle {
-    display:block;
-  }
-
-  .nav-links {
-    display:none;
-    position:absolute;
-    top:82px;
-    left:0;
-    right:0;
-    background:#fff;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    padding:12px 5%;
-    box-shadow:0 10px 20px rgba(0,0,0,.1);
-  }
-
-  .nav-links.active {
-    display:flex;
-  }
-
-  .nav-links a {
-    display:block;
-    padding:13px 5px;
-  }
-
-  .nav-links .nav-apply {
-    display:inline-block;
-    margin-top:8px;
-    text-align:center;
-  }
-
-  .about-grid {
-    grid-template-columns:1fr;
-    gap:35px;
-  }
-
-  .about-image {
-    min-height:300px;
-  }
-
-  .academic-grid {
-    grid-template-columns:1fr 1fr;
-  }
-
-  .gallery-grid {
-    grid-template-columns:1fr 1fr;
-  }
-
-  .contact-grid {
-    grid-template-columns:1fr;
-  }
-}
-
-@media(max-width:560px) {
-  .topbar-content {
-    justify-content:center;
-    text-align:center;
-  }
-
-  .brand-name strong {
-    font-size:13px;
-  }
-
-  .brand-icon {
-    width:41px;
-    height:41px;
-  }
-
-  .hero {
-    min-height:520px;
-  }
-
-  .hero-content {
-    padding:70px 0;
-  }
-
-  .hero p {
-    font-size:15px;
-  }
-
-  .intro-grid {
-    grid-template-columns:1fr;
-    gap:13px;
-  }
-
-  section {
-    padding:65px 0;
-  }
-
-  .academic-grid,
-  .gallery-grid,
-  .news-grid {
-    grid-template-columns:1fr;
-  }
-
-  .gallery-image {
-    height:240px;
-  }
-
-  .about-points {
-    grid-template-columns:1fr;
-  }
-
-  .footer-grid {
-    grid-template-columns:1fr;
-    gap:25px;
-  }
-
-  .about-text h2 {
-    font-size:31px;
-  }
+    .gallery-card img {
+        height: 230px;
+    }
 }
 </style>
-</head>
-
-<body>
-
-<div class="topbar">
-  <div class="container topbar-content">
-    <span>Welcome to Nakami Friends Seniour School</span>
-    <span>Email: nakamifriends@gmail.com</span>
-  </div>
-</div>
-
-<header>
-  <div class="container navbar">
-
-    <a href="#home" class="brand">
-      <div class="brand-icon">NF</div>
-      <div class="brand-name">
-        <strong>NAKAMI FRIENDS</strong>
-        <span>SENIOUR SCHOOL</span>
-      </div>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About Us</a></li>
-      <li><a href="#academics">Academics</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#news">News</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="application.html" class="nav-apply">Apply Now</a></li>
-    </ul>
-
-  </div>
-</header>
-
-<main>
-
-<!-- HERO -->
-
-<section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-
-      <div class="hero-label">WELCOME TO NAKAMI FRIENDS</div>
-
-      <h1>Inspiring Excellence.<br><span>Building Futures.</span></h1>
-
-      <p>
-        A place where knowledge, discipline, talent and determination
-        come together to prepare learners for a brighter tomorrow.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#about" class="btn btn-gold">DISCOVER OUR SCHOOL</a>
-        <a href="application.html" class="btn btn-outline">STUDENT ADMISSION</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- INTRO -->
-
-<div class="intro-strip">
-  <div class="container intro-grid">
-
-    <div class="intro-item">
-      <strong>ACADEMIC EXCELLENCE</strong>
-      <span>Committed to quality education</span>
-    </div>
-
-    <div class="intro-item">
-      <strong>DISCIPLINE & VALUES</strong>
-      <span>Building responsible citizens</span>
-    </div>
-
-    <div class="intro-item">
-      <strong>HADI KILELE</strong>
-      <span>Our motto, our inspiration</span>
-    </div>
-
-  </div>
-</div>
-
-<!-- ABOUT -->
-
-<section id="about">
-  <div class="container about-grid">
-
-    <div class="about-image"></div>
-
-    <div class="about-text">
-      <small>ABOUT OUR INSTITUTION</small>
-
-      <h2>Welcome to Nakami Friends Seniour School</h2>
-
-      <p>
-        Nakami Friends Seniour School is committed to providing
-        an environment where learners can develop their knowledge,
-        abilities, talents and character.
-      </p>
-
-      <p>
-        We believe that education goes beyond the classroom.
-        Through learning, discipline and participation in school
-        activities, we encourage learners to become confident
-        and responsible members of society.
-      </p>
-
-      <div class="about-points">
-        <div class="about-point">✓ Quality Education</div>
-        <div class="about-point">✓ Discipline</div>
-        <div class="about-point">✓ Talent Development</div>
-        <div class="about-point">✓ Personal Growth</div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ACADEMICS -->
-
-<section class="academics" id="academics">
-
-  <div class="container">
-
-    <div class="section-heading">
-      <small>LEARNING AND DEVELOPMENT</small>
-      <h2>Education for a Brighter Future</h2>
-      <p>
-        We value learning, creativity and the development of
-        essential skills for life beyond school.
-      </p>
-    </div>
-
-    <div class="academic-grid">
-
-      <div class="academic-card">
-        <div class="academic-icon">📚</div>
-        <h3>Academic Learning</h3>
-        <p>
-          Encouraging curiosity, knowledge and strong learning
-          habits across the school curriculum.
-        </p>
-      </div>
-
-      <div class="academic-card">
-        <div class="academic-icon">💻</div>
-        <h3>Computer Studies</h3>
-        <p>
-          Developing digital knowledge and computer skills
-          that prepare learners for a changing world.
-        </p>
-      </div>
-
-      <div class="academic-card">
-        <div class="academic-icon">🏆</div>
-        <h3>Talent and Leadership</h3>
-        <p>
-          Supporting creativity, teamwork, responsibility
-          and participation in school activities.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- SCHOOL PHOTO GALLERY -->
-
-<section class="gallery-section" id="gallery">
-
-  <div class="container">
-
-    <div class="section-heading">
-      <small>OUR SCHOOL COMMUNITY</small>
-      <h2>Our School in Pictures</h2>
-      <p>
-        A glimpse of our school life, learning experiences
-        and memorable moments.
-      </p>
-    </div>
-
-    <div class="gallery-grid">
-
-      <div class="gallery-card">
-        <div class="gallery-image">
-          <img src="principal.jpg.jpeg"
-               alt="Nakami Friends School principal"
-               loading="lazy">
-        </div>
-        <div class="gallery-caption">
-          <span>School Leadership</span>
-          <h3>Our School Leadership</h3>
-          <p>
-            Dedicated leadership supporting the vision
-            and growth of our school community.
-          </p>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <div class="gallery-image">
-          <img src="class of 2026.jpg.jpeg"
-               alt="Nakami Friends School Class of 2026"
-               loading="lazy">
-        </div>
-        <div class="gallery-caption">
-          <span>School Memories</span>
-          <h3>Class of 2026</h3>
-          <p>
-            Celebrating the learners, friendships
-            and memorable moments of the 2026 class.
-          </p>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <div class="gallery-image">
-          <img src="2025 computer student.jpg"
-               alt="Nakami Friends School computer students"
-               loading="lazy">
-        </div>
-        <div class="gallery-caption">
-          <span>Digital Learning</span>
-          <h3>Computer Studies</h3>
-          <p>
-            Developing computer knowledge and digital
-            skills through practical learning.
-          </p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- ADMISSIONS -->
-
-<section class="admissions" id="admissions">
-
-  <div class="container">
-
-    <div class="section-heading">
-      <small>JOIN OUR SCHOOL COMMUNITY</small>
-      <h2>Admissions at Nakami Friends School</h2>
-      <p>
-        Take the next step towards a rewarding educational journey.
-      </p>
-    </div>
-
-    <div class="admission-content">
-      <p>
-        Prospective learners and parents can access the
-        admissions page to find application information
-        and submit an admission request.
-      </p>
-
-      <a href="application.html" class="btn btn-gold">
-        APPLY FOR ADMISSION
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<!-- NEWS -->
-
-<section id="news">
-
-  <div class="container">
-
-    <div class="section-heading">
-      <small>STAY CONNECTED</small>
-      <h2>School News and Updates</h2>
-      <p>
-        Important information and updates from our school community.
-      </p>
-    </div>
-
-    <div class="news-grid">
-
-      <div class="news-card">
-        <span>SCHOOL ANNOUNCEMENTS</span>
-        <h3>Important School Notices</h3>
-        <p>
-          Parents and learners are encouraged to stay informed
-          about school announcements and important notices.
-        </p>
-      </div>
-
-      <div class="news-card">
-        <span>SCHOOL ACTIVITIES</span>
-        <h3>Learning Beyond the Classroom</h3>
-        <p>
-          School activities provide opportunities for learners
-          to develop teamwork, confidence and practical skills.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact-section" id="contact">
-
-  <div class="container">
-
-    <div class="section-heading">
-      <small>GET IN TOUCH</small>
-      <h2>Contact Our School</h2>
-      <p>
-        We welcome enquiries from parents, learners
-        and members of our community.
-      </p>
-    </div>
-
-    <div class="contact-grid">
-
-      <div class="contact-info">
-        <h3>We Are Here to Help</h3>
-
-        <p>
-          For school enquiries and admission information,
-          please contact us using the details below.
-        </p>
-
-        <div class="contact-detail">
-          <strong>School Name</strong>
-          Nakami Friends Seniour School
-        </div>
-
-        <div class="contact-detail">
-          <strong>Email Address</strong>
-          nakamifriends@gmail.com
-        </div>
-
-        <div class="contact-detail">
-          <strong>School Motto</strong>
-          HADI KILELE
-        </div>
-      </div>
-
-      <div class="contact-box">
-        <h3>Admissions Enquiries</h3>
-        <p>
-          Interested in joining Nakami Friends Seniour School?
-          Visit our admissions page for the application process.
-        </p>
-
-        <a href="application.html" class="btn btn-gold">
-          VISIT ADMISSIONS
-        </a>
-
-        <p style="margin-top:22px;">
-          You can also send your enquiry directly to our school email.
-        </p>
-
-        <a href="mailto:nakamifriends@gmail.com" class="btn btn-outline"
-           style="background:var(--navy);">
-          EMAIL THE SCHOOL
-        </a>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-
-  <div class="container">
-
-    <div class="footer-grid">
-
-      <div>
-        <div class="footer-brand">NAKAMI FRIENDS SENIOUR SCHOOL</div>
-        <p>
-          Inspiring excellence, building character
-          and preparing learners for a brighter future.
-        </p>
-        <p style="color:var(--gold);font-weight:800;margin-top:12px;">
-          HADI KILELE
-        </p>
-      </div>
-
-      <div>
-        <h4>Quick Links</h4>
-        <div class="footer-links">
-          <a href="#home">Home</a>
-          <a href="#about">About Us</a>
-          <a href="#academics">Academics</a>
-          <a href="#gallery">Photo Gallery</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </div>
-
-      <div>
-        <h4>Admissions</h4>
-        <div class="footer-links">
-          <a href="application.html">Apply for Admission</a>
-          <a href="#admissions">Admission Information</a>
-          <a href="mailto:nakamifriends@gmail.com">Email the School</a>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="copyright">
-      © <span id="year"></span> Nakami Friends Seniour School.
-      All Rights Reserved.
-    </div>
-
-  </div>
-</footer>
-
-<script>
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", function() {
-  navLinks.classList.toggle("active");
-});
-
-document.querySelectorAll(".nav-links a").forEach(function(link) {
-  link.addEventListener("click", function() {
-    navLinks.classList.remove("active");
-  });
-});
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
-
-</body>
-</html>
