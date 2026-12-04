@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply for Admission | Nakami Friends School</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#092b52;--gold:#e8b94f}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#26364a;line-height:1.6}
+header{background:var(--navy);color:white;padding:20px 6%}
+header h2{font-size:20px}
+header p{color:var(--gold);letter-spacing:2px;font-weight:bold;font-size:12px}
+main{max-width:850px;margin:35px auto;padding:0 15px}
+.form-box,.success-box{background:white;padding:25px;border-radius:9px;box-shadow:0 5px 22px #092b5212}
+h1{color:var(--navy);margin-bottom:8px}
+.intro{color:#64748b;margin-bottom:25px}
+.form-heading{color:var(--navy);margin:25px 0 12px;border-bottom:1px solid #e5eaf0;padding-bottom:8px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.full{grid-column:1/-1}
+label{font-weight:bold;font-size:14px;display:block}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccd5df;border-radius:5px;font-size:15px}
+.btn{background:var(--gold);color:var(--navy);padding:13px 20px;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+.btn:disabled{opacity:.6}
+.notice{background:#fff8e5;border-left:4px solid var(--gold);padding:15px;margin:15px 0;border-radius:4px}
+.error-message{background:#fff0f0;color:#9b2020;padding:12px;border-radius:5px;margin-top:12px;display:none}
+.success-box{display:none;text-align:center}
+.success-box h2{color:#155b32}
+.reference-code{font-size:30px;font-weight:bold;letter-spacing:4px;color:var(--navy);background:#f4f7fb;padding:15px;margin:15px 0;border:2px dashed var(--gold);border-radius:8px;overflow-wrap:anywhere}
+.copy-btn{background:var(--navy);color:white;padding:12px 20px;border:0;border-radius:5px;cursor:pointer;margin:5px}
+footer{text-align:center;background:#061d38;color:white;padding:25px;margin-top:40px}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:600px){.field-grid{grid-template-columns:1fr}.full{grid-column:auto}.reference-code{font-size:24px}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>NAKAMI FRIENDS SENIOUR SCHOOL</h2>
+<p>HADI KILELE</p>
+</header>
+
+<main>
+<div class="form-box" id="applicationBox">
+<h1>Online Admission Application</h1>
+<p class="intro">Complete the form below to apply for admission to Nakami Friends School.</p>
+
+<form id="admissionForm">
+
+<h3 class="form-heading">Student Information</h3>
+<div class="field-grid">
+
+<div class="full">
+<label>Student Full Name *</label>
+<input name="studentName" required maxlength="100" placeholder="Enter student's full name">
+</div>
+
+<div>
+<label>Date of Birth *</label>
+<input type="date" name="dob" required>
+</div>
+
+<div>
+<label>Gender *</label>
+<select name="gender" required>
+<option value="">Select gender</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+</div>
+
+<div>
+<label>Previous School *</label>
+<input name="previousSchool" required placeholder="Previous school">
+</div>
+
+<div>
+<label>Last Class Attended *</label>
+<input name="lastClass" required placeholder="e.g. Grade 9">
+</div>
+
+<div class="full">
+<label>Class Applying For *</label>
+<select name="applyingGrade" required>
+<option value="">Select class</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+</div>
+
+</div>
+
+<h3 class="form-heading">Parent / Guardian Information</h3>
+<div class="field-grid">
+
+<div class="full">
+<label>Parent / Guardian Full Name *</label>
+<input name="parentName" required placeholder="Enter parent or guardian name">
+</div>
+
+<div>
+<label>Phone Number *</label>
+<input type="tel" name="phone" required maxlength="25" placeholder="07XXXXXXXX">
+</div>
+
+<div>
+<label>Email Address</label>
+<input type="email" name="email" placeholder="example@email.com">
+</div>
+
+<div class="full">
+<label>Home Location *</label>
+<input name="location" required placeholder="County, town or village">
+</div>
+
+<div class="full">
+<label>Additional Information</label>
+<textarea name="message" rows="3" placeholder="Any additional information for the school"></textarea>
+</div>
+
+</div>
+
+<div class="notice">
+Please check your information carefully before submitting. Your application reference number will be generated after successful submission.
+</div>
+
+<button type="submit" class="btn" id="submitApplication" style="width:100%">
+SUBMIT ADMISSION APPLICATION
+</button>
+<div id="formError" class="error-message"></div>
+</form>
+</div>
+
+<div class="success-box" id="successBox">
+<h2>Application Submitted!</h2>
+<p>Your application has been submitted successfully.</p>
+<p><strong>Your application reference number is:</strong></p>
+<div class="reference-code" id="generatedReference"></div>
+
+<button class="copy-btn" type="button" onclick="copyReference()">COPY REFERENCE NUMBER</button>
+
+<div class="notice">
+<strong>IMPORTANT: SAVE YOUR REFERENCE NUMBER!</strong><br>
+You will need this 8-character code to track your application.
+</div>
+
+<a href="index.html" class="btn" style="display:inline-block;text-decoration:none">RETURN TO HOMEPAGE</a>
+</div>
+</main>
+
+<footer>
+<p>NAKAMI FRIENDS SENIOUR SCHOOL</p>
+<p>HADI KILELE</p>
+<p><a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a></p>
+</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import {getFirestore,doc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
+  authDomain: "nakami-friends-school.firebaseapp.com",
+  projectId: "nakami-friends-school",
+  storageBucket: "nakami-friends-school.firebasestorage.app",
+  messagingSenderId: "643103836630",
+  appId: "1:643103836630:web:3db8c49d3912b1600e3c77",
+  measurementId: "G-TZNVT0EFQ0"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+let currentReference = "";
+
+function generateReference(){
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for(let i=0;i<8;i++){
+    code += chars.charAt(Math.floor(Math.random()*chars.length));
+  }
+  return code;
+}
+
+const form = document.getElementById("admissionForm");
+
+form.addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const button = document.getElementById("submitApplication");
+  const errorBox = document.getElementById("formError");
+  errorBox.style.display = "none";
+
+  if(!form.reportValidity()) return;
+
+  const data = new FormData(form);
+
+  const application = {
+    studentName:data.get("studentName").trim(),
+    dob:data.get("dob"),
+    gender:data.get("gender"),
+    previousSchool:data.get("previousSchool").trim(),
+    lastClass:data.get("lastClass").trim(),
+    applyingGrade:data.get("applyingGrade"),
+    parentName:data.get("parentName").trim(),
+    phone:data.get("phone").trim(),
+    email:data.get("email").trim(),
+    location:data.get("location").trim(),
+    message:data.get("message").trim(),
+    status:"PENDING",
+    adminMessage:"",
+    reportingDate:"",
+    submittedAt:serverTimestamp()
+  };
+
+  button.disabled = true;
+  button.textContent = "SUBMITTING APPLICATION...";
+
+  try{
+    let saved = false;
+
+    for(let attempt=0;attempt<3;attempt++){
+      const reference = generateReference();
+      const applicationRef = doc(db,"admissions",reference);
+
+      try{
+        await setDoc(applicationRef,application);
+        currentReference = reference;
+        saved = true;
+        break;
+      }catch(error){
+        if(error.code === "permission-denied") throw error;
+        throw error;
+      }
+    }
+
+    if(!saved) throw new Error("Could not create the application reference.");
+
+    document.getElementById("applicationBox").style.display = "none";
+    document.getElementById("generatedReference").textContent = currentReference;
+    document.getElementById("successBox").style.display = "block";
+    document.getElementById("successBox").scrollIntoView({behavior:"smooth"});
+    form.reset();
+
+  }catch(error){
+    console.error("Firebase application error:",error);
+    errorBox.style.display = "block";
+
+    if(error.code === "permission-denied"){
+      errorBox.textContent = "Firebase rejected this application. Please check your Firestore rules.";
+    }else{
+      errorBox.textContent = "Application submission failed. Please check your internet connection and try again.";
+    }
+  }finally{
+    button.disabled = false;
+    button.textContent = "SUBMIT ADMISSION APPLICATION";
+  }
+});
+
+window.copyReference = async function(){
+  if(!currentReference) return;
+  try{
+    await navigator.clipboard.writeText(currentReference);
+    alert("Reference number copied. Save it safely!");
+  }catch(error){
+    alert("Your reference number is: " + currentReference);
+  }
+};
+</script>
+
+</body>
+</html>
