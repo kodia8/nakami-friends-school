@@ -4,1769 +4,1854 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Official website of Nakami Friends Seniour School, Kitale. Hadi Kilele.">
-<meta name="theme-color" content="#092b52">
-<title>NAKAMI FRIENDS SENIOUR SCHOOL | HADI KILELE</title>
+
+<title>Nakami Friends Seniour School | Hadi Kilele</title>
+
+<meta name="description" content="Welcome to Nakami Friends Seniour School, Kitale. Hadi Kilele.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --navy:#092b52;
-  --deep:#061a32;
-  --blue:#1769a8;
-  --gold:#d9ad48;
-  --light:#f4f7fb;
-  --white:#ffffff;
-  --text:#26364a;
-  --muted:#68788b;
-  --border:#e5eaf0;
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  scroll-behavior:smooth;
+:root{
+ --navy:#092b52;
+ --blue:#1268b3;
+ --gold:#e8b94f;
+ --white:#ffffff;
+ --light:#f4f7fb;
+ --dark:#18283c;
+ --muted:#64748b;
+ --border:#e1e7ef;
 }
 
-body {
-  font-family:'DM Sans',sans-serif;
-  color:var(--text);
-  line-height:1.7;
-  background:#fff;
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:100px;
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
+body{
+ font-family:'DM Sans',Arial,sans-serif;
+ background:var(--white);
+ color:var(--dark);
+ line-height:1.7;
 }
 
-img {
-  display:block;
-  max-width:100%;
+a{
+ text-decoration:none;
+ color:inherit;
 }
 
-button,
-input,
-textarea,
-select {
-  font:inherit;
+button{
+ font-family:inherit;
+ cursor:pointer;
 }
 
-.container {
-  width:min(1160px,92%);
-  margin:auto;
+.container{
+ width:90%;
+ max-width:1200px;
+ margin:auto;
 }
 
-.section {
-  padding:85px 0;
-  scroll-margin-top:90px;
+/* LOADING SCREEN */
+
+#loadingScreen{
+ position:fixed;
+ inset:0;
+ background:var(--navy);
+ z-index:9999;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:white;
+ transition:opacity .5s ease;
 }
 
-.section-heading {
-  text-align:center;
-  max-width:720px;
-  margin:0 auto 45px;
+.loading-content h1{
+ font-family:'Playfair Display',serif;
+ font-size:30px;
 }
 
-.section-heading span,
-.eyebrow {
-  color:var(--blue);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:2px;
-  text-transform:uppercase;
+.loading-content p{
+ color:var(--gold);
+ letter-spacing:4px;
+ font-weight:700;
+ margin-top:8px;
 }
 
-.section-heading h2 {
-  color:var(--navy);
-  font-family:'Playfair Display',serif;
-  font-size:clamp(30px,4vw,43px);
-  line-height:1.2;
-  margin:10px 0;
+.loading-line{
+ width:150px;
+ height:3px;
+ background:#ffffff35;
+ margin:25px auto 0;
+ overflow:hidden;
 }
 
-.section-heading p {
-  color:var(--muted);
+.loading-line span{
+ display:block;
+ width:40%;
+ height:100%;
+ background:var(--gold);
+ animation:loading 1.2s infinite;
 }
 
-.btn {
-  display:inline-block;
-  border:1px solid transparent;
-  border-radius:4px;
-  padding:13px 22px;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.5px;
-  text-align:center;
-  cursor:pointer;
-  transition:.25s;
-}
-
-.btn-gold {
-  background:var(--gold);
-  color:var(--deep);
-}
-
-.btn-gold:hover {
-  background:#f0cf7d;
-}
-
-.btn-navy {
-  background:var(--navy);
-  color:white;
-}
-
-.btn-navy:hover {
-  background:var(--blue);
-}
-
-.btn-outline {
-  border-color:white;
-  color:white;
-}
-
-.btn-outline:hover {
-  background:white;
-  color:var(--navy);
+@keyframes loading{
+ from{transform:translateX(-100%)}
+ to{transform:translateX(250%)}
 }
 
 /* TOP BAR */
 
-.topbar {
-  background:var(--deep);
-  color:#e4ebf3;
-  padding:8px 0;
-  font-size:11px;
+.topbar{
+ background:var(--navy);
+ color:white;
+ padding:8px 0;
+ font-size:12px;
 }
 
-.topbar-inner {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
+.topbar-content{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:8px;
 }
 
 /* HEADER */
 
-header {
-  position:sticky;
-  top:0;
-  z-index:1000;
-  background:white;
-  box-shadow:0 4px 18px rgba(0,0,0,.07);
+header{
+ background:white;
+ position:sticky;
+ top:0;
+ z-index:1000;
+ box-shadow:0 3px 15px rgba(0,0,0,.07);
 }
 
-.navbar {
-  min-height:82px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+.header-content{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ min-height:82px;
+ gap:20px;
 }
 
-.brand {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  min-width:220px;
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
 }
 
-.brand-mark {
-  width:48px;
-  height:48px;
-  display:grid;
-  place-items:center;
-  background:var(--navy);
-  color:var(--gold);
-  border-bottom:4px solid var(--gold);
-  border-radius:5px;
-  font-weight:800;
-  font-size:19px;
+.brand-logo{
+ width:52px;
+ height:52px;
+ background:var(--navy);
+ color:var(--gold);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-family:'Playfair Display',serif;
+ font-size:22px;
+ font-weight:800;
+ border-radius:4px;
 }
 
-.brand-text strong {
-  display:block;
-  color:var(--navy);
-  font-size:12px;
-  line-height:1.35;
+.brand-text h1{
+ color:var(--navy);
+ font-family:'Playfair Display',serif;
+ font-size:18px;
+ line-height:1.3;
 }
 
-.brand-text small {
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:2px;
+.brand-text p{
+ color:var(--gold);
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:3px;
 }
 
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:15px;
-  list-style:none;
+nav{
+ display:flex;
+ align-items:center;
+ gap:18px;
 }
 
-.nav-links a {
-  color:var(--navy);
-  font-size:11px;
-  font-weight:700;
-  transition:.2s;
+nav a{
+ font-size:12px;
+ font-weight:700;
+ color:var(--navy);
+ transition:.2s;
 }
 
-.nav-links a:hover {
-  color:var(--blue);
+nav a:hover{
+ color:var(--blue);
 }
 
-.nav-links .admin-btn {
-  background:var(--navy);
-  color:white;
-  padding:11px 15px;
-  border-radius:4px;
+nav .admin-link{
+ background:var(--navy);
+ color:white;
+ padding:11px 15px;
+ border-radius:4px;
 }
 
-.nav-links .admin-btn:hover {
-  background:var(--gold);
-  color:var(--deep);
-}
-
-.menu-toggle {
-  display:none;
-  border:0;
-  background:var(--navy);
-  color:white;
-  border-radius:4px;
-  padding:10px 14px;
-  font-size:12px;
-  font-weight:800;
-  cursor:pointer;
-}
-
-/* SEARCH */
-
-.search-area {
-  display:none;
-  background:var(--light);
-  padding:14px 0;
-  border-top:1px solid var(--border);
-}
-
-.search-area.active {
-  display:block;
-}
-
-.search-inner {
-  display:flex;
-  gap:10px;
-}
-
-.search-inner input {
-  flex:1;
-  min-width:0;
-  padding:11px 13px;
-  border:1px solid var(--border);
-  border-radius:4px;
-  outline:none;
-}
-
-.search-inner input:focus {
-  border-color:var(--blue);
-}
-
-.search-toggle {
-  border:1px solid var(--border);
-  background:white;
-  color:var(--navy);
-  border-radius:4px;
-  padding:9px 12px;
-  font-size:11px;
-  font-weight:800;
-  cursor:pointer;
+.menu-toggle{
+ display:none;
+ background:var(--navy);
+ color:white;
+ border:0;
+ padding:10px 13px;
+ border-radius:4px;
 }
 
 /* HERO */
 
-.hero {
-  min-height:590px;
-  display:flex;
-  align-items:center;
-  color:white;
-  background:
-    linear-gradient(90deg,rgba(3,20,40,.94),rgba(3,20,40,.72),rgba(3,20,40,.28)),
-    url('school-background.jpg') center/cover no-repeat;
+.hero{
+ min-height:590px;
+ display:flex;
+ align-items:center;
+ background:
+ linear-gradient(90deg,rgba(5,28,54,.94),rgba(5,28,54,.65)),
+ url('school-background.jpg') center/cover no-repeat;
+ color:white;
 }
 
-.hero-content {
-  max-width:760px;
-  padding:90px 0;
+.hero-content{
+ max-width:760px;
+ padding:90px 0;
 }
 
-.hero-label {
-  display:inline-block;
-  color:var(--gold);
-  border-left:4px solid var(--gold);
-  padding-left:13px;
-  margin-bottom:20px;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:3px;
+.hero-label{
+ color:var(--gold);
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:4px;
+ margin-bottom:18px;
 }
 
-.hero h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(40px,6vw,68px);
-  line-height:1.08;
-  margin-bottom:20px;
+.hero h2{
+ font-family:'Playfair Display',serif;
+ font-size:55px;
+ line-height:1.15;
+ margin-bottom:20px;
 }
 
-.hero h1 span {
-  color:var(--gold);
+.hero h2 span{
+ color:var(--gold);
 }
 
-.hero p {
-  max-width:620px;
-  color:#e0e8f1;
-  font-size:16px;
-  margin-bottom:30px;
+.hero p{
+ font-size:17px;
+ color:#e3eaf2;
+ max-width:650px;
+ margin-bottom:28px;
 }
 
-.hero-buttons {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
+.hero-buttons{
+ display:flex;
+ flex-wrap:wrap;
+ gap:13px;
 }
 
-/* MOTTO */
-
-.motto-band {
-  background:var(--navy);
-  color:white;
-  padding:22px 0;
-  text-align:center;
+.btn{
+ display:inline-block;
+ border:0;
+ padding:13px 22px;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:.5px;
+ border-radius:4px;
+ transition:.2s;
 }
 
-.motto-band strong {
-  color:var(--gold);
-  font-size:22px;
-  letter-spacing:4px;
+.btn:hover{
+ transform:translateY(-2px);
 }
 
-.motto-band p {
-  color:#d7e1ed;
-  font-size:10px;
-  letter-spacing:2px;
+.btn-gold{
+ background:var(--gold);
+ color:var(--navy);
 }
 
-/* ABOUT */
-
-.about-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:55px;
-  align-items:center;
+.btn-white{
+ background:white;
+ color:var(--navy);
 }
 
-.about-image img {
-  width:100%;
-  height:420px;
-  object-fit:cover;
-  border-radius:5px;
-  background:var(--light);
+.btn-navy{
+ background:var(--navy);
+ color:white;
 }
 
-.about-content h2 {
-  color:var(--navy);
-  font-family:'Playfair Display',serif;
-  font-size:37px;
-  line-height:1.2;
-  margin:12px 0 18px;
+/* GENERAL SECTIONS */
+
+.section{
+ padding:75px 0;
 }
 
-.about-content p {
-  color:var(--muted);
-  margin-bottom:15px;
+.section-light{
+ background:var(--light);
 }
 
-.about-links {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:22px;
+.section-heading{
+ text-align:center;
+ max-width:720px;
+ margin:0 auto 42px;
+}
+
+.eyebrow{
+ color:#a77a0a;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:3px;
+ text-transform:uppercase;
+}
+
+.section-heading h2{
+ font-family:'Playfair Display',serif;
+ color:var(--navy);
+ font-size:35px;
+ margin:10px 0;
+}
+
+.section-heading p{
+ color:var(--muted);
+ font-size:14px;
+}
+
+.gold-line{
+ width:60px;
+ height:3px;
+ background:var(--gold);
+ margin:15px auto;
+}
+
+/* ABOUT AND TRACKING */
+
+.about-tracking-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:28px;
+ align-items:stretch;
+}
+
+.about-panel,
+.tracking-panel{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:6px;
+ padding:28px;
+}
+
+.about-image{
+ height:220px;
+ margin-bottom:22px;
+ overflow:hidden;
+ background:var(--light);
+}
+
+.about-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.about-panel h2,
+.tracking-panel h2{
+ font-family:'Playfair Display',serif;
+ color:var(--navy);
+ font-size:28px;
+ line-height:1.3;
+ margin:12px 0 16px;
+}
+
+.about-panel p,
+.tracking-panel p{
+ color:var(--muted);
+ font-size:14px;
+ margin-bottom:14px;
+}
+
+.about-links{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:22px;
+}
+
+.tracking-panel{
+ border-top:4px solid var(--gold);
+}
+
+.tracking-panel label{
+ display:block;
+ color:var(--navy);
+ font-weight:800;
+ font-size:12px;
+ margin:15px 0 7px;
+}
+
+.tracking-panel input{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccd5e0;
+ border-radius:4px;
+ font-size:15px;
+ text-transform:uppercase;
+ margin-bottom:14px;
+}
+
+.tracking-panel button{
+ width:100%;
+}
+
+.tracking-result{
+ display:none;
+ margin-top:20px;
+ padding:18px;
+ border:1px solid var(--border);
+ border-radius:5px;
+ background:var(--light);
+}
+
+.tracking-result h3{
+ color:var(--navy);
+ margin-bottom:12px;
+}
+
+.tracking-result p{
+ margin-bottom:8px;
+ overflow-wrap:anywhere;
+}
+
+.tracking-status{
+ display:inline-block;
+ padding:4px 10px;
+ background:#e4ebf4;
+ color:var(--navy);
+ font-weight:800;
+ border-radius:4px;
+}
+
+.tracking-error{
+ color:#a32626;
+ font-size:13px;
+ margin-top:12px;
 }
 
 /* WHY CHOOSE US */
 
-.why-section {
-  background:var(--light);
+.features-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
 }
 
-.why-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+.feature-card{
+ padding:27px;
+ background:white;
+ border:1px solid var(--border);
+ border-bottom:3px solid var(--gold);
 }
 
-.why-card {
-  padding:28px;
-  background:white;
-  border:1px solid var(--border);
-  border-bottom:4px solid var(--gold);
-  border-radius:5px;
+.feature-card h3{
+ color:var(--navy);
+ font-family:'Playfair Display',serif;
+ font-size:20px;
+ margin-bottom:10px;
 }
 
-.why-card h3 {
-  color:var(--navy);
-  font-size:18px;
-  margin-bottom:9px;
-}
-
-.why-card p {
-  color:var(--muted);
-  font-size:14px;
+.feature-card p{
+ color:var(--muted);
+ font-size:13px;
 }
 
 /* FACILITIES */
 
-.facilities-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+.facility-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
 }
 
-.facility-card {
-  background:white;
-  padding:27px;
-  border:1px solid var(--border);
-  border-left:4px solid var(--gold);
-  border-radius:4px;
+.facility-card{
+ background:white;
+ border:1px solid var(--border);
+ padding:25px;
 }
 
-.facility-card h3 {
-  color:var(--navy);
-  font-size:17px;
-  margin-bottom:8px;
+.facility-card h3{
+ color:var(--navy);
+ font-family:'Playfair Display',serif;
+ font-size:20px;
+ margin-bottom:8px;
 }
 
-.facility-card p {
-  color:var(--muted);
-  font-size:13px;
+.facility-card p{
+ color:var(--muted);
+ font-size:13px;
 }
 
 /* ACHIEVEMENTS */
 
-.achievements {
-  background:var(--navy);
-  color:white;
+.achievement-band{
+ background:var(--navy);
+ color:white;
+ padding:55px 0;
 }
 
-.achievements .section-heading h2 {
-  color:white;
+.achievement-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:25px;
+ text-align:center;
 }
 
-.achievements .section-heading p {
-  color:#d3dfeb;
+.achievement-item{
+ padding:15px;
 }
 
-.achievement-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+.achievement-item h3{
+ font-family:'Playfair Display',serif;
+ color:var(--gold);
+ font-size:24px;
+ margin-bottom:8px;
 }
 
-.achievement-card {
-  padding:28px;
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:5px;
-}
-
-.achievement-card h3 {
-  color:var(--gold);
-  font-size:18px;
-  margin-bottom:10px;
-}
-
-.achievement-card p {
-  color:#d4deea;
-  font-size:13px;
+.achievement-item p{
+ color:#d9e4ef;
+ font-size:13px;
 }
 
 /* GALLERY */
 
-.gallery-section {
-  background:var(--light);
+.gallery-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
 }
 
-.gallery-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
+.gallery-card{
+ background:white;
+ border:1px solid var(--border);
+ overflow:hidden;
 }
 
-.gallery-card {
-  background:white;
-  overflow:hidden;
-  border-radius:5px;
-  box-shadow:0 6px 22px rgba(0,0,0,.06);
+.gallery-card img{
+ width:100%;
+ height:250px;
+ object-fit:cover;
+ display:block;
+ transition:.4s;
 }
 
-.gallery-card img {
-  width:100%;
-  height:260px;
-  object-fit:cover;
-  transition:.35s;
-  background:#e8edf3;
+.gallery-card:hover img{
+ transform:scale(1.04);
 }
 
-.gallery-card:hover img {
-  transform:scale(1.04);
+.gallery-caption{
+ padding:16px;
 }
 
-.gallery-caption {
-  padding:17px;
-  border-top:3px solid var(--gold);
+.gallery-caption h3{
+ color:var(--navy);
+ font-size:15px;
 }
 
-.gallery-caption h3 {
-  color:var(--navy);
-  font-size:16px;
+.gallery-caption p{
+ color:var(--muted);
+ font-size:12px;
 }
 
-.gallery-caption p {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:3px;
+/* ANNOUNCEMENTS */
+
+.announcement-list{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:18px;
 }
 
-/* NEWS */
-
-.news-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+.announcement-card{
+ background:white;
+ border:1px solid var(--border);
+ border-left:4px solid var(--gold);
+ padding:22px;
 }
 
-.news-card {
-  padding:25px;
-  border:1px solid var(--border);
-  border-radius:5px;
+.announcement-card h3{
+ color:var(--navy);
+ font-size:18px;
+ margin-bottom:8px;
 }
 
-.news-card small {
-  color:var(--blue);
-  font-weight:800;
-  letter-spacing:1px;
-  text-transform:uppercase;
+.announcement-card p{
+ color:var(--muted);
+ font-size:13px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
 
-.news-card h3 {
-  color:var(--navy);
-  font-size:18px;
-  margin:10px 0;
+.announcement-date{
+ color:#a77a0a;
+ font-size:11px;
+ font-weight:800;
+ margin-bottom:8px;
 }
 
-.news-card p {
-  color:var(--muted);
-  font-size:13px;
+.empty-message{
+ text-align:center;
+ color:var(--muted);
+ padding:25px;
+ background:white;
+ border:1px solid var(--border);
+ grid-column:1/-1;
 }
 
 /* EVENTS */
 
-.events-section {
-  background:var(--light);
+.events-box{
+ background:white;
+ border:1px solid var(--border);
+ border-top:4px solid var(--gold);
+ padding:30px;
+ max-width:850px;
+ margin:auto;
+ text-align:center;
 }
 
-.events-panel {
-  max-width:850px;
-  margin:auto;
-  background:white;
-  padding:30px;
-  border-left:4px solid var(--gold);
-  border-radius:5px;
+.events-box h3{
+ color:var(--navy);
+ font-family:'Playfair Display',serif;
+ font-size:23px;
+ margin-bottom:10px;
 }
 
-.events-panel h3 {
-  color:var(--navy);
-  margin-bottom:8px;
+.events-box p{
+ color:var(--muted);
+ font-size:14px;
 }
 
-.events-panel p {
-  color:var(--muted);
-  font-size:14px;
+/* ADMISSIONS CALL TO ACTION */
+
+.admissions-banner{
+ background:
+ linear-gradient(90deg,rgba(9,43,82,.96),rgba(9,43,82,.83)),
+ url('school-background.jpg') center/cover;
+ padding:65px 20px;
+ color:white;
+ text-align:center;
 }
 
-/* ADMISSIONS */
-
-.admissions {
-  padding:80px 0;
-  text-align:center;
-  color:white;
-  background:
-    linear-gradient(rgba(5,27,52,.93),rgba(5,27,52,.93)),
-    url('school-background.jpg') center/cover;
+.admissions-banner h2{
+ font-family:'Playfair Display',serif;
+ font-size:35px;
+ margin-bottom:12px;
 }
 
-.admissions h2 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(30px,4vw,43px);
-  margin-bottom:13px;
-}
-
-.admissions p {
-  max-width:650px;
-  margin:0 auto 25px;
-  color:#dce6f1;
+.admissions-banner p{
+ max-width:650px;
+ margin:0 auto 22px;
+ color:#e1e9f2;
+ font-size:14px;
 }
 
 /* DOWNLOAD CENTRE */
 
-.download-panel {
-  max-width:850px;
-  margin:auto;
-  padding:30px;
-  border:1px solid var(--border);
-  border-radius:5px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
+.download-box{
+ background:white;
+ border:1px solid var(--border);
+ padding:25px;
+ text-align:center;
 }
 
-.download-panel h3 {
-  color:var(--navy);
-  margin-bottom:5px;
+.download-box h3{
+ color:var(--navy);
+ margin-bottom:8px;
 }
 
-.download-panel p {
-  color:var(--muted);
-  font-size:13px;
+.download-box p{
+ color:var(--muted);
+ font-size:13px;
 }
 
-/* ENQUIRIES */
+/* ENQUIRIES AND CONTACT */
 
-.enquiry-section {
-  background:var(--light);
+.contact-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:25px;
 }
 
-.enquiry-grid {
-  display:grid;
-  grid-template-columns:.8fr 1.2fr;
-  gap:35px;
-  align-items:start;
+.contact-card{
+ background:white;
+ padding:28px;
+ border:1px solid var(--border);
 }
 
-.enquiry-info h3 {
-  color:var(--navy);
-  font-family:'Playfair Display',serif;
-  font-size:28px;
-  margin:10px 0;
+.contact-card h3{
+ color:var(--navy);
+ font-family:'Playfair Display',serif;
+ font-size:23px;
+ margin-bottom:16px;
 }
 
-.enquiry-info p {
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:14px;
+.contact-card p{
+ color:var(--muted);
+ font-size:14px;
+ margin-bottom:12px;
 }
 
-.enquiry-form {
-  background:white;
-  padding:30px;
-  border:1px solid var(--border);
-  border-top:4px solid var(--gold);
-  border-radius:5px;
+.contact-card strong{
+ color:var(--navy);
 }
 
-.form-row {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-}
-
-.form-group {
-  margin-bottom:16px;
-}
-
-.form-group label {
-  display:block;
-  color:var(--navy);
-  font-size:12px;
-  font-weight:800;
-  margin-bottom:6px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width:100%;
-  padding:12px;
-  border:1px solid #dce3eb;
-  border-radius:4px;
-  outline:none;
-  background:white;
-  color:var(--text);
-  font-size:13px;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color:var(--blue);
-}
-
-.form-group textarea {
-  min-height:125px;
-  resize:vertical;
-}
-
-.form-note {
-  color:var(--muted);
-  font-size:11px;
-  margin-top:12px;
-}
-
-/* CONTACT */
-
-.contact-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:35px;
-}
-
-.contact-info h3 {
-  color:var(--navy);
-  font-family:'Playfair Display',serif;
-  font-size:28px;
-  margin-bottom:15px;
-}
-
-.contact-info p {
-  color:var(--muted);
-  margin-bottom:12px;
-  font-size:14px;
-}
-
-.contact-panel {
-  background:var(--light);
-  padding:30px;
-  border-top:4px solid var(--gold);
-  border-radius:5px;
-}
-
-.contact-panel h3 {
-  color:var(--navy);
-  margin-bottom:10px;
-}
-
-.contact-panel p {
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:16px;
-}
-
-.map-link {
-  display:inline-block;
-  color:var(--blue);
-  font-size:13px;
-  font-weight:800;
-  border-bottom:2px solid var(--gold);
-  padding-bottom:4px;
+.contact-card a{
+ color:var(--blue);
+ font-weight:700;
 }
 
 /* FOOTER */
 
-footer {
-  background:var(--deep);
-  color:white;
-  padding:55px 0 20px;
+footer{
+ background:#061d38;
+ color:white;
+ padding:45px 0 20px;
 }
 
-.footer-grid {
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  gap:35px;
-  margin-bottom:35px;
+.footer-grid{
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:35px;
+ margin-bottom:35px;
 }
 
-footer h3 {
-  color:var(--gold);
-  font-size:15px;
-  margin-bottom:15px;
+.footer-column h3{
+ color:var(--gold);
+ font-family:'Playfair Display',serif;
+ margin-bottom:15px;
+ font-size:19px;
 }
 
-footer p,
-footer li {
-  color:#c5d0de;
-  font-size:13px;
-  margin-bottom:9px;
+.footer-column p,
+.footer-column a{
+ display:block;
+ color:#c6d2df;
+ font-size:13px;
+ margin-bottom:9px;
 }
 
-footer ul {
-  list-style:none;
+.footer-column a:hover{
+ color:var(--gold);
 }
 
-footer a:hover {
-  color:var(--gold);
+.footer-bottom{
+ border-top:1px solid #ffffff25;
+ padding-top:18px;
+ text-align:center;
+ color:#aebdce;
+ font-size:12px;
 }
 
-.footer-bottom {
-  border-top:1px solid rgba(255,255,255,.15);
-  padding-top:20px;
+/* RESPONSIVE DESIGN */
+
+@media(max-width:1050px){
+ nav{
+  gap:11px;
+ }
+ nav a{
+  font-size:11px;
+ }
+}
+
+@media(max-width:850px){
+ .menu-toggle{
+  display:block;
+ }
+
+ nav{
+  display:none;
+  position:absolute;
+  top:82px;
+  left:0;
+  right:0;
+  background:white;
+  padding:20px 5%;
+  box-shadow:0 8px 15px rgba(0,0,0,.1);
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+ }
+
+ nav.show{
   display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  color:#b9c6d5;
-  font-size:12px;
+ }
+
+ nav a{
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+ }
+
+ nav .admin-link{
+  margin-top:10px;
+  text-align:center;
+ }
+
+ .about-tracking-grid,
+ .contact-grid{
+  grid-template-columns:1fr;
+ }
+
+ .features-grid,
+ .facility-grid,
+ .gallery-grid{
+  grid-template-columns:repeat(2,1fr);
+ }
+
+ .hero h2{
+  font-size:43px;
+ }
+
+ .footer-grid{
+  grid-template-columns:1fr 1fr;
+ }
 }
 
-.footer-admin {
-  color:var(--gold);
-  font-weight:800;
-}
+@media(max-width:550px){
+ .container{
+  width:92%;
+ }
 
-/* BACK TO TOP */
+ .topbar-content{
+  justify-content:center;
+  text-align:center;
+ }
 
-.back-top {
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  z-index:900;
+ .brand-text h1{
+  font-size:14px;
+ }
+
+ .brand-logo{
   width:43px;
   height:43px;
-  border:0;
-  border-radius:4px;
-  background:var(--gold);
-  color:var(--deep);
-  font-weight:900;
-  cursor:pointer;
-  display:none;
-}
+ }
 
-.back-top.visible {
-  display:block;
-}
+ .hero{
+  min-height:510px;
+ }
 
-/* RESPONSIVE */
+ .hero h2{
+  font-size:36px;
+ }
 
-@media(max-width:1050px) {
-  .nav-links {
-    gap:10px;
-  }
+ .hero p{
+  font-size:14px;
+ }
 
-  .nav-links a {
-    font-size:10px;
-  }
-}
+ .section{
+  padding:55px 0;
+ }
 
-@media(max-width:850px) {
-  .menu-toggle {
-    display:block;
-  }
+ .section-heading h2{
+  font-size:28px;
+ }
 
-  .navbar {
-    min-height:75px;
-  }
+ .features-grid,
+ .facility-grid,
+ .gallery-grid,
+ .announcement-list,
+ .achievement-grid,
+ .footer-grid{
+  grid-template-columns:1fr;
+ }
 
-  .nav-links {
-    display:none;
-    position:absolute;
-    top:75px;
-    left:0;
-    width:100%;
-    padding:20px 5%;
-    background:white;
-    flex-direction:column;
-    align-items:stretch;
-    gap:14px;
-    box-shadow:0 10px 20px rgba(0,0,0,.1);
-  }
+ .about-panel,
+ .tracking-panel{
+  padding:20px;
+ }
 
-  .nav-links.active {
-    display:flex;
-  }
+ .admissions-banner h2{
+  font-size:28px;
+ }
 
-  .nav-links a {
-    display:block;
-    font-size:13px;
-  }
-
-  .about-grid,
-  .enquiry-grid,
-  .contact-grid {
-    grid-template-columns:1fr;
-  }
-
-  .about-image img {
-    height:350px;
-  }
-
-  .why-grid,
-  .facilities-grid,
-  .achievement-grid,
-  .news-grid {
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .gallery-grid {
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .footer-grid {
-    grid-template-columns:1fr 1fr;
-  }
-}
-
-@media(max-width:560px) {
-  .topbar-inner {
-    justify-content:center;
-    text-align:center;
-  }
-
-  .brand {
-    min-width:0;
-  }
-
-  .brand-mark {
-    width:42px;
-    height:42px;
-  }
-
-  .brand-text strong {
-    font-size:10px;
-  }
-
-  .brand-text small {
-    font-size:9px;
-  }
-
-  .hero {
-    min-height:500px;
-  }
-
-  .hero-content {
-    padding:65px 0;
-  }
-
-  .hero p {
-    font-size:14px;
-  }
-
-  .section {
-    padding:65px 0;
-  }
-
-  .why-grid,
-  .facilities-grid,
-  .achievement-grid,
-  .gallery-grid,
-  .news-grid {
-    grid-template-columns:1fr;
-  }
-
-  .gallery-card img {
-    height:240px;
-  }
-
-  .form-row {
-    grid-template-columns:1fr;
-    gap:0;
-  }
-
-  .enquiry-form {
-    padding:20px;
-  }
-
-  .download-panel {
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .footer-grid {
-    grid-template-columns:1fr;
-  }
-
-  .about-content h2 {
-    font-size:31px;
-  }
-
-  .search-inner {
-    flex-direction:column;
-  }
+ .gallery-card img{
+  height:230px;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<!-- TOP INFORMATION BAR -->
-<div class="topbar">
-  <div class="container topbar-inner">
-    <span>NAKAMI FRIENDS SENIOUR SCHOOL</span>
-    <span>KITALE–KISAWAI ROAD | P.O. BOX 3870–30200, KITALE</span>
-  </div>
+<!-- LOADING SCREEN -->
+
+<div id="loadingScreen">
+ <div class="loading-content">
+  <h1>NAKAMI FRIENDS</h1>
+  <p>HADI KILELE</p>
+  <div class="loading-line"><span></span></div>
+ </div>
 </div>
 
-<!-- HEADER AND NAVIGATION -->
+<!-- TOP BAR -->
+
+<div class="topbar">
+ <div class="container topbar-content">
+  <span>KITALE–KISAWAI ROAD</span>
+  <span>P.O. BOX 3870–30200, KITALE</span>
+ </div>
+</div>
+
+<!-- HEADER -->
+
 <header>
-  <div class="container navbar">
+ <div class="container header-content">
 
-    <a href="#home" class="brand">
-      <div class="brand-mark">NF</div>
-      <div class="brand-text">
-        <strong>NAKAMI FRIENDS<br>SENIOUR SCHOOL</strong>
-        <small>HADI KILELE</small>
-      </div>
-    </a>
+  <a href="index.html" class="brand">
+   <div class="brand-logo">NF</div>
+   <div class="brand-text">
+    <h1>NAKAMI FRIENDS SENIOUR SCHOOL</h1>
+    <p>HADI KILELE</p>
+   </div>
+  </a>
 
-    <button class="menu-toggle" id="menuToggle" type="button"
-      aria-label="Open navigation" aria-expanded="false">
-      MENU
-    </button>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+   MENU
+  </button>
 
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#facilities">Facilities</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#news">News</a></li>
-      <li><a href="#admissions">Admissions</a></li>
-      <li><a href="#enquiries">Enquiries</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="admin.html" class="admin-btn">ADMIN LOGIN</a></li>
-    </ul>
+  <nav id="navigation">
+   <a href="#home">Home</a>
+   <a href="#about">About</a>
+   <a href="#tracking">Admission Tracking</a>
+   <a href="#facilities">Facilities</a>
+   <a href="#gallery">Gallery</a>
+   <a href="#announcements">News</a>
+   <a href="#admissions">Admissions</a>
+   <a href="#contact">Contact</a>
+   <a href="admin.html" class="admin-link">ADMIN LOGIN</a>
+  </nav>
 
-  </div>
-
-  <div class="search-area" id="searchArea">
-    <div class="container search-inner">
-      <input type="search" id="siteSearch"
-        placeholder="Search school information..."
-        aria-label="Search website">
-      <button class="btn btn-navy" id="searchButton" type="button">SEARCH</button>
-    </div>
-  </div>
+ </div>
 </header>
 
-<main>
+<!-- 1. HOMEPAGE BANNER -->
 
-<!-- HOMEPAGE BANNER -->
 <section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
+ <div class="container">
+  <div class="hero-content">
 
-      <span class="hero-label">WELCOME TO OUR SCHOOL</span>
+   <div class="hero-label">WELCOME TO NAKAMI FRIENDS SENIOUR SCHOOL</div>
 
-      <h1>NAKAMI FRIENDS<br><span>SENIOUR SCHOOL</span></h1>
+   <h2>
+    Education for Excellence.
+    <span>Building Tomorrow.</span>
+   </h2>
 
-      <p>
-        A school committed to quality education, discipline,
-        character development and preparing learners for a
-        successful future.
-      </p>
+   <p>
+    We are committed to creating a supportive learning environment
+    where learners develop knowledge, discipline, confidence and
+    responsibility for a better future.
+   </p>
 
-      <div class="hero-buttons">
-        <a href="application.html" class="btn btn-gold">
-          APPLY FOR ADMISSION
-        </a>
-        <a href="#about" class="btn btn-outline">
-          DISCOVER OUR SCHOOL
-        </a>
-      </div>
+   <div class="hero-buttons">
+    <a href="application.html" class="btn btn-gold">APPLY FOR ADMISSION</a>
+    <a href="#about" class="btn btn-white">DISCOVER OUR SCHOOL</a>
+   </div>
 
-    </div>
   </div>
+ </div>
 </section>
 
-<!-- SCHOOL MOTTO -->
-<section class="motto-band">
-  <div class="container">
-    <strong>HADI KILELE</strong>
-    <p>STRIVING FOR EXCELLENCE</p>
-  </div>
+<!-- 2. MOTTO -->
+
+<section class="section section-light">
+ <div class="container section-heading">
+  <span class="eyebrow">OUR SCHOOL MOTTO</span>
+  <h2>HADI KILELE</h2>
+  <div class="gold-line"></div>
+  <p>
+   Striving for excellence through education, discipline,
+   commitment and personal development.
+  </p>
+ </div>
 </section>
 
-<!-- ABOUT THE SCHOOL -->
+<!-- 3. ABOUT AND 4. ADMISSION TRACKING -->
+
 <section class="section" id="about">
-  <div class="container about-grid">
+ <div class="container about-tracking-grid">
 
-    <div class="about-image">
-      <img src="school-background.jpg"
-        alt="Nakami Friends Seniour School"
-        onerror="this.style.display='none'">
-    </div>
+  <div class="about-panel">
 
-    <div class="about-content">
-      <span class="eyebrow">ABOUT OUR SCHOOL</span>
+   <div class="about-image">
+    <img
+     src="school-background.jpg"
+     alt="Nakami Friends Seniour School"
+     onerror="this.style.display='none'"
+    >
+   </div>
 
-      <h2>Building a Strong Foundation for the Future</h2>
+   <span class="eyebrow">ABOUT OUR SCHOOL</span>
 
-      <p>
-        Nakami Friends Seniour School is committed to providing
-        quality education in a supportive and organised learning
-        environment.
-      </p>
+   <h2>Building a Strong Foundation for the Future</h2>
 
-      <p>
-        We encourage learners to develop knowledge, discipline,
-        confidence, responsibility and positive values that prepare
-        them for the future.
-      </p>
+   <p>
+    Nakami Friends Seniour School is committed to providing
+    quality education in a supportive and organised learning
+    environment.
+   </p>
 
-      <div class="about-links">
-        <a href="#facilities" class="btn btn-navy">OUR FACILITIES</a>
-        <a href="#gallery" class="btn btn-gold">VIEW GALLERY</a>
-      </div>
-    </div>
+   <p>
+    We encourage learners to develop knowledge, discipline,
+    confidence, responsibility and positive values that prepare
+    them for the future.
+   </p>
 
-  </div>
-</section>
-
-<!-- WHY CHOOSE OUR SCHOOL -->
-<section class="section why-section" id="why-us">
-  <div class="container">
-
-    <div class="section-heading">
-      <span>OUR COMMITMENT</span>
-      <h2>Why Choose Our School</h2>
-      <p>
-        We aim to provide an environment that supports learning,
-        personal growth and responsible citizenship.
-      </p>
-    </div>
-
-    <div class="why-grid">
-
-      <div class="why-card">
-        <h3>Quality Education</h3>
-        <p>
-          A learning environment focused on knowledge,
-          understanding and continuous improvement.
-        </p>
-      </div>
-
-      <div class="why-card">
-        <h3>Discipline and Values</h3>
-        <p>
-          Encouraging responsibility, respect, integrity
-          and positive behaviour.
-        </p>
-      </div>
-
-      <div class="why-card">
-        <h3>Personal Development</h3>
-        <p>
-          Supporting confidence, creativity, leadership
-          and the development of individual potential.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- SCHOOL FACILITIES -->
-<section class="section" id="facilities">
-  <div class="container">
-
-    <div class="section-heading">
-      <span>OUR LEARNING ENVIRONMENT</span>
-      <h2>School Facilities</h2>
-      <p>
-        Facilities and learning spaces that support education
-        and the development of learners.
-      </p>
-    </div>
-
-    <div class="facilities-grid">
-
-      <div class="facility-card">
-        <h3>Classrooms</h3>
-        <p>Learning spaces that support teaching and student participation.</p>
-      </div>
-
-      <div class="facility-card">
-        <h3>Computer Laboratory</h3>
-        <p>Supporting computer studies and digital learning.</p>
-      </div>
-
-      <div class="facility-card">
-        <h3>Science Learning</h3>
-        <p>Supporting scientific knowledge and practical learning.</p>
-      </div>
-
-      <div class="facility-card">
-        <h3>Library and Reading</h3>
-        <p>Encouraging reading, research and independent learning.</p>
-      </div>
-
-      <div class="facility-card">
-        <h3>Sports and Recreation</h3>
-        <p>Supporting participation, teamwork and student development.</p>
-      </div>
-
-      <div class="facility-card">
-        <h3>Student Support</h3>
-        <p>Encouraging positive behaviour and personal responsibility.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- SCHOOL ACHIEVEMENTS -->
-<section class="section achievements" id="achievements">
-  <div class="container">
-
-    <div class="section-heading">
-      <span>OUR PROGRESS</span>
-      <h2>School Achievements</h2>
-      <p>
-        A place to share the school's milestones, awards
-        and success stories.
-      </p>
-    </div>
-
-    <div class="achievement-grid">
-
-      <div class="achievement-card">
-        <h3>Academic Progress</h3>
-        <p>
-          School academic achievements and learner success
-          stories can be published here.
-        </p>
-      </div>
-
-      <div class="achievement-card">
-        <h3>Student Activities</h3>
-        <p>
-          Highlights from school activities, participation
-          and student development.
-        </p>
-      </div>
-
-      <div class="achievement-card">
-        <h3>School Milestones</h3>
-        <p>
-          Important school milestones, awards and
-          achievements can be shared here.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- SCHOOL GALLERY -->
-<section class="section gallery-section" id="gallery">
-  <div class="container">
-
-    <div class="section-heading">
-      <span>OUR SCHOOL IN PICTURES</span>
-      <h2>School Gallery</h2>
-      <p>
-        A collection of photographs showing our school,
-        leadership, learners and activities.
-      </p>
-    </div>
-
-    <div class="gallery-grid">
-
-      <div class="gallery-card">
-        <img
-          src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/principal.jpg.jpeg"
-          alt="Mr Samuel Oriyo, School Principal"
-          loading="lazy">
-        <div class="gallery-caption">
-          <h3>Mr Samuel Oriyo</h3>
-          <p>School Principal</p>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <img
-          src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/class%20of%202026.jpg.jpeg"
-          alt="Class of 2026"
-          loading="lazy">
-        <div class="gallery-caption">
-          <h3>Class of 2026</h3>
-          <p>Our school community</p>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <img
-          src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/computer%20studies%20class%20of%202025.jpg.jpeg"
-          alt="Computer Studies Class of 2025"
-          loading="lazy">
-        <div class="gallery-caption">
-          <h3>Computer Studies – Class of 2025</h3>
-          <p>School learning activities</p>
-        </div>
-      </div>
-
-    </div>
+   <div class="about-links">
+    <a href="#facilities" class="btn btn-navy">OUR FACILITIES</a>
+    <a href="#gallery" class="btn btn-gold">VIEW GALLERY</a>
+   </div>
 
   </div>
-</section>
 
-<!-- NEWS AND ANNOUNCEMENTS -->
-<section class="section" id="news">
-  <div class="container">
+  <div class="tracking-panel" id="tracking">
 
-    <div class="section-heading">
-      <span>STAY INFORMED</span>
-      <h2>News and Announcements</h2>
-      <p>
-        Important information and updates from Nakami Friends
-        Seniour School.
-      </p>
-    </div>
+   <span class="eyebrow">ADMISSIONS SERVICES</span>
 
-    <div class="news-grid">
+   <h2>Admission Tracking</h2>
 
-      <article class="news-card">
-        <small>School Notices</small>
-        <h3>Official School Announcements</h3>
-        <p>
-          Official notices and important information from
-          the school administration will appear here.
-        </p>
-      </article>
+   <p>
+    Already submitted an application? Enter your eight-character
+    reference number below to check its progress.
+   </p>
 
-      <article class="news-card">
-        <small>Academic Updates</small>
-        <h3>School Information</h3>
-        <p>
-          Important academic dates and school updates
-          will be shared here.
-        </p>
-      </article>
+   <form id="trackingForm">
 
-      <article class="news-card">
-        <small>School Community</small>
-        <h3>Activities and Updates</h3>
-        <p>
-          School activities, events and achievements
-          will be published here.
-        </p>
-      </article>
+    <label for="trackingReference">
+     Application Reference Number
+    </label>
 
-    </div>
+    <input
+     type="text"
+     id="trackingReference"
+     maxlength="8"
+     minlength="8"
+     placeholder="ENTER YOUR REFERENCE"
+     autocomplete="off"
+     required
+    >
 
-  </div>
-</section>
+    <button type="submit" class="btn btn-navy" id="trackingButton">
+     CHECK APPLICATION
+    </button>
 
-<!-- SCHOOL EVENTS -->
-<section class="section events-section" id="events">
-  <div class="container">
+   </form>
 
-    <div class="section-heading">
-      <span>IMPORTANT DATES</span>
-      <h2>School Events</h2>
-      <p>
-        School activities and upcoming events will be
-        communicated through this section.
-      </p>
-    </div>
+   <div id="trackingError" class="tracking-error" role="alert"></div>
 
-    <div class="events-panel">
-      <h3>School Events and Calendar</h3>
-      <p>
-        Official school event dates, activity notices and
-        calendar updates will be published here when
-        confirmed by the school administration.
-      </p>
-    </div>
+   <div id="trackingResult" class="tracking-result" aria-live="polite">
 
-  </div>
-</section>
-
-<!-- ADMISSIONS -->
-<section class="admissions" id="admissions">
-  <div class="container">
-
-    <h2>Join Nakami Friends Seniour School</h2>
+    <h3>Application Information</h3>
 
     <p>
-      Take the next step in your educational journey.
-      Find out about admission opportunities and become
-      part of our school community.
+     <strong>Reference:</strong>
+     <span id="resultReference"></span>
     </p>
 
-    <a href="application.html" class="btn btn-gold">
-      APPLY FOR ADMISSION
+    <p>
+     <strong>Status:</strong>
+     <span id="resultStatus" class="tracking-status"></span>
+    </p>
+
+    <p>
+     <strong>School Message:</strong>
+     <span id="resultMessage"></span>
+    </p>
+
+    <p>
+     <strong>Reporting Date:</strong>
+     <span id="resultDate"></span>
+    </p>
+
+   </div>
+
+   <p>
+    Keep your application reference number safe. Contact the
+    school administration if you need assistance.
+   </p>
+
+  </div>
+
+ </div>
+</section>
+
+<!-- 5. WHY CHOOSE OUR SCHOOL -->
+
+<section class="section section-light" id="why-us">
+
+ <div class="container">
+
+  <div class="section-heading">
+   <span class="eyebrow">WHY CHOOSE US</span>
+   <h2>Learning Beyond the Classroom</h2>
+   <div class="gold-line"></div>
+   <p>
+    We aim to provide an environment that supports learning,
+    character development and personal growth.
+   </p>
+  </div>
+
+  <div class="features-grid">
+
+   <div class="feature-card">
+    <h3>Quality Learning</h3>
+    <p>
+     Supporting learners through organised teaching and
+     meaningful learning experiences.
+    </p>
+   </div>
+
+   <div class="feature-card">
+    <h3>Discipline and Values</h3>
+    <p>
+     Encouraging responsibility, respect, integrity and
+     positive behaviour.
+    </p>
+   </div>
+
+   <div class="feature-card">
+    <h3>Student Development</h3>
+    <p>
+     Promoting confidence, creativity, teamwork and
+     personal responsibility.
+    </p>
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- 6. SCHOOL FACILITIES -->
+
+<section class="section" id="facilities">
+
+ <div class="container">
+
+  <div class="section-heading">
+   <span class="eyebrow">OUR FACILITIES</span>
+   <h2>Our Learning Environment</h2>
+   <div class="gold-line"></div>
+   <p>
+    Our school continues to focus on providing an environment
+    that supports learning and student development.
+   </p>
+  </div>
+
+  <div class="facility-grid">
+
+   <div class="facility-card">
+    <h3>Learning Classrooms</h3>
+    <p>
+     A learning environment designed to support classroom
+     teaching and student participation.
+    </p>
+   </div>
+
+   <div class="facility-card">
+    <h3>Computer Studies</h3>
+    <p>
+     Opportunities for learners to develop computer knowledge
+     and digital skills.
+    </p>
+   </div>
+
+   <div class="facility-card">
+    <h3>School Environment</h3>
+    <p>
+     A school setting that encourages responsibility,
+     organisation and positive learning habits.
+    </p>
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- 7. ACHIEVEMENTS -->
+
+<section class="achievement-band" id="achievements">
+
+ <div class="container">
+
+  <div class="section-heading">
+   <span class="eyebrow">OUR COMMITMENT</span>
+   <h2 style="color:white">Working Towards Excellence</h2>
+   <div class="gold-line"></div>
+   <p style="color:#d9e4ef">
+    We value progress, commitment and continuous improvement.
+   </p>
+  </div>
+
+  <div class="achievement-grid">
+
+   <div class="achievement-item">
+    <h3>Academic Growth</h3>
+    <p>
+     Encouraging consistent learning and academic progress.
+    </p>
+   </div>
+
+   <div class="achievement-item">
+    <h3>Student Talent</h3>
+    <p>
+     Supporting learners to discover and develop their abilities.
+    </p>
+   </div>
+
+   <div class="achievement-item">
+    <h3>Future Focus</h3>
+    <p>
+     Preparing learners for future opportunities and responsibilities.
+    </p>
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- 8. GALLERY -->
+
+<section class="section section-light" id="gallery">
+
+ <div class="container">
+
+  <div class="section-heading">
+   <span class="eyebrow">SCHOOL GALLERY</span>
+   <h2>Life at Nakami Friends</h2>
+   <div class="gold-line"></div>
+   <p>
+    A collection of school activities, learning experiences
+    and important moments.
+   </p>
+  </div>
+
+  <div class="gallery-grid">
+
+   <div class="gallery-card">
+    <img
+     src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/principal.jpg.jpeg"
+     alt="Mr Samuel Oriyo"
+     loading="lazy"
+    >
+    <div class="gallery-caption">
+     <h3>Mr Samuel Oriyo</h3>
+     <p>School Principal</p>
+    </div>
+   </div>
+
+   <div class="gallery-card">
+    <img
+     src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/class%20of%202026.jpg.jpeg"
+     alt="Class of 2026"
+     loading="lazy"
+    >
+    <div class="gallery-caption">
+     <h3>Class of 2026</h3>
+     <p>School community</p>
+    </div>
+   </div>
+
+   <div class="gallery-card">
+    <img
+     src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/computer%20studies%20class%20of%202025.jpg.jpeg"
+     alt="Computer Studies Class of 2025"
+     loading="lazy"
+    >
+    <div class="gallery-caption">
+     <h3>Computer Studies Class of 2025</h3>
+     <p>Computer studies learners</p>
+    </div>
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- 9. NEWS AND ANNOUNCEMENTS -->
+
+<section class="section" id="announcements">
+
+ <div class="container">
+
+  <div class="section-heading">
+   <span class="eyebrow">LATEST UPDATES</span>
+   <h2>News and Announcements</h2>
+   <div class="gold-line"></div>
+   <p>
+    Official school announcements and important information
+    published by the administration.
+   </p>
+  </div>
+
+  <div class="announcement-list" id="publicAnnouncements">
+
+   <div class="empty-message">
+    Loading school announcements...
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- 10. EVENTS -->
+
+<section class="section section-light" id="events">
+
+ <div class="container">
+
+  <div class="section-heading">
+   <span class="eyebrow">SCHOOL CALENDAR</span>
+   <h2>Events and Activities</h2>
+   <div class="gold-line"></div>
+   <p>
+    Stay informed about school activities and important dates.
+   </p>
+  </div>
+
+  <div class="events-box">
+   <h3>School Events and Activities</h3>
+   <p>
+    Information about upcoming school events and activities
+    will be communicated through official school announcements.
+    Please check this page regularly for updates.
+   </p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- 11. ADMISSIONS -->
+
+<section class="admissions-banner" id="admissions">
+
+ <div class="container">
+
+  <span class="eyebrow">JOIN OUR SCHOOL</span>
+
+  <h2>Admissions Are Welcome</h2>
+
+  <p>
+   Take the next step in your educational journey.
+   Submit an online admission application through our
+   admissions page.
+  </p>
+
+  <a href="application.html" class="btn btn-gold">
+   APPLY FOR ADMISSION
+  </a>
+
+  <a href="#tracking" class="btn btn-white">
+   TRACK APPLICATION
+  </a>
+
+ </div>
+
+</section>
+
+<!-- 12. DOWNLOAD CENTRE -->
+
+<section class="section section-light" id="downloads">
+
+ <div class="container">
+
+  <div class="section-heading">
+   <span class="eyebrow">SCHOOL RESOURCES</span>
+   <h2>Download Centre</h2>
+   <div class="gold-line"></div>
+   <p>
+    School documents and resources will be made available
+    here when published by the administration.
+   </p>
+  </div>
+
+  <div class="download-box">
+   <h3>School Documents</h3>
+   <p>
+    Please contact the school administration for official
+    school documents and information.
+   </p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- 13. ENQUIRIES -->
+
+<section class="section" id="enquiries">
+
+ <div class="container">
+
+  <div class="section-heading">
+   <span class="eyebrow">GET IN TOUCH</span>
+   <h2>Enquiries</h2>
+   <div class="gold-line"></div>
+   <p>
+    For admission questions, school information and other
+    enquiries, contact the school administration.
+   </p>
+  </div>
+
+  <div class="contact-grid">
+
+   <div class="contact-card">
+    <h3>Admissions Enquiries</h3>
+    <p>
+     For questions about applications, admission requirements
+     and application progress, use the admission application
+     and tracking services on this website.
+    </p>
+    <a href="application.html" class="btn btn-navy">
+     OPEN ADMISSION FORM
     </a>
+   </div>
+
+   <div class="contact-card">
+    <h3>General Enquiries</h3>
+    <p>
+     Visit or write to the school using the official
+     location and postal address below.
+    </p>
+    <p>
+     <strong>Location:</strong><br>
+     KITALE–KISAWAI ROAD
+    </p>
+    <p>
+     <strong>Postal Address:</strong><br>
+     P.O. BOX 3870–30200, KITALE
+    </p>
+   </div>
 
   </div>
+
+ </div>
+
 </section>
 
-<!-- DOWNLOAD CENTRE -->
-<section class="section" id="downloads">
-  <div class="container">
+<!-- 14. CONTACT INFORMATION -->
 
-    <div class="section-heading">
-      <span>SCHOOL RESOURCES</span>
-      <h2>Download Centre</h2>
-      <p>
-        Official school forms and documents will be made
-        available here for parents and visitors.
-      </p>
-    </div>
+<section class="section section-light" id="contact">
 
-    <div class="download-panel">
-      <div>
-        <h3>Admission Application</h3>
-        <p>Visit the admissions page to access the online application.</p>
-      </div>
+ <div class="container">
 
-      <a href="application.html" class="btn btn-navy">
-        OPEN ADMISSIONS
-      </a>
-    </div>
+  <div class="section-heading">
+   <span class="eyebrow">CONTACT INFORMATION</span>
+   <h2>Find Our School</h2>
+   <div class="gold-line"></div>
+   <p>
+    We welcome enquiries from parents, guardians and visitors.
+   </p>
+  </div>
+
+  <div class="contact-grid">
+
+   <div class="contact-card">
+    <h3>School Address</h3>
+
+    <p>
+     <strong>School:</strong><br>
+     NAKAMI FRIENDS SENIOUR SCHOOL
+    </p>
+
+    <p>
+     <strong>Location:</strong><br>
+     KITALE–KISAWAI ROAD
+    </p>
+
+    <p>
+     <strong>Postal Address:</strong><br>
+     P.O. BOX 3870–30200, KITALE
+    </p>
+
+    <a
+     href="https://www.google.com/maps/search/?api=1&query=Kitale-Kisawai+Road+Kenya"
+     target="_blank"
+     rel="noopener"
+     class="btn btn-navy"
+    >
+     VIEW LOCATION
+    </a>
+   </div>
+
+   <div class="contact-card">
+    <h3>School Administration</h3>
+
+    <p>
+     For official enquiries, admission assistance and
+     school information, please contact or visit the
+     school administration.
+    </p>
+
+    <p>
+     <strong>School Principal:</strong><br>
+     Mr Samuel Oriyo
+    </p>
+
+    <p>
+     <strong>School Motto:</strong><br>
+     HADI KILELE
+    </p>
+   </div>
 
   </div>
+
+ </div>
+
 </section>
 
-<!-- ENQUIRIES -->
-<section class="section enquiry-section" id="enquiries">
-  <div class="container">
+<!-- 15. FOOTER -->
 
-    <div class="section-heading">
-      <span>WE ARE HERE TO HELP</span>
-      <h2>Enquiries</h2>
-      <p>
-        Parents, learners and visitors can use this section
-        to send questions to the school.
-      </p>
-    </div>
-
-    <div class="enquiry-grid">
-
-      <div class="enquiry-info">
-        <h3>Contact the School Administration</h3>
-
-        <p>
-          Have a question about admissions, school activities
-          or general school information? Send an enquiry
-          using the form.
-        </p>
-
-        <p>
-          Please provide correct contact information so
-          the school can respond to your enquiry.
-        </p>
-
-        <p><strong>School:</strong> Nakami Friends Seniour School</p>
-        <p><strong>Location:</strong> Kitale–Kisawai Road</p>
-      </div>
-
-      <form class="enquiry-form" id="enquiryForm">
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="enquiryName">Full Name</label>
-            <input type="text" id="enquiryName"
-              name="name" placeholder="Enter your full name" required>
-          </div>
-
-          <div class="form-group">
-            <label for="enquiryEmail">Email Address</label>
-            <input type="email" id="enquiryEmail"
-              name="email" placeholder="Enter your email" required>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="enquiryPhone">Phone Number</label>
-            <input type="tel" id="enquiryPhone"
-              name="phone" placeholder="Enter your phone number" required>
-          </div>
-
-          <div class="form-group">
-            <label for="enquiryCategory">Enquiry Category</label>
-            <select id="enquiryCategory" name="category" required>
-              <option value="">Select a category</option>
-              <option value="Admissions">Admissions</option>
-              <option value="General Information">General Information</option>
-              <option value="School Activities">School Activities</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="enquiryMessage">Your Message</label>
-          <textarea id="enquiryMessage" name="message"
-            placeholder="Write your enquiry here..." required></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-navy">
-          SEND ENQUIRY
-        </button>
-
-        <p class="form-note">
-          This form currently prepares an email using your device's
-          email application. It does not yet save enquiries in the
-          school database.
-        </p>
-
-      </form>
-
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT INFORMATION -->
-<section class="section" id="contact">
-  <div class="container">
-
-    <div class="section-heading">
-      <span>GET IN TOUCH</span>
-      <h2>Contact Information</h2>
-      <p>
-        We welcome enquiries from parents, learners and
-        members of the community.
-      </p>
-    </div>
-
-    <div class="contact-grid">
-
-      <div class="contact-info">
-        <h3>Visit or Contact Our School</h3>
-
-        <p><strong>School Name:</strong><br>
-          Nakami Friends Seniour School</p>
-
-        <p><strong>Location:</strong><br>
-          Kitale–Kisawai Road</p>
-
-        <p><strong>Postal Address:</strong><br>
-          P.O. BOX 3870–30200, KITALE</p>
-
-        <p><strong>School Motto:</strong><br>
-          HADI KILELE</p>
-
-        <p><strong>Principal:</strong><br>
-          Mr Samuel Oriyo</p>
-
-        <p><strong>Email:</strong><br>
-          nakamifriends@gmail.com</p>
-      </div>
-
-      <div class="contact-panel">
-        <h3>Find Our Location</h3>
-
-        <p>
-          Nakami Friends Seniour School is located along
-          Kitale–Kisawai Road, Kitale.
-        </p>
-
-        <a class="map-link"
-          href="https://www.google.com/maps/search/?api=1&query=Kitale-Kisawai+Road%2C+Kitale%2C+Kenya"
-          target="_blank" rel="noopener">
-          VIEW LOCATION ON GOOGLE MAPS
-        </a>
-
-        <p style="margin-top:20px;">
-          For school enquiries, please use the enquiry form
-          or email the school.
-        </p>
-
-        <a href="mailto:nakamifriends@gmail.com"
-          class="btn btn-navy">EMAIL THE SCHOOL</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
 <footer>
-  <div class="container">
 
-    <div class="footer-grid">
+ <div class="container">
 
-      <div>
-        <h3>NAKAMI FRIENDS SENIOUR SCHOOL</h3>
+  <div class="footer-grid">
 
-        <p>
-          Committed to education, discipline,
-          character development and the future
-          of our learners.
-        </p>
+   <div class="footer-column">
+    <h3>NAKAMI FRIENDS SENIOUR SCHOOL</h3>
 
-        <p><strong>HADI KILELE</strong></p>
+    <p>
+     Committed to learning, discipline, responsibility
+     and excellence.
+    </p>
 
-        <p>
-          Kitale–Kisawai Road<br>
-          P.O. BOX 3870–30200, KITALE
-        </p>
-      </div>
+    <p><strong>HADI KILELE</strong></p>
+   </div>
 
-      <div>
-        <h3>QUICK LINKS</h3>
-        <ul>
-          <li><a href="#about">About Our School</a></li>
-          <li><a href="#facilities">School Facilities</a></li>
-          <li><a href="#gallery">School Gallery</a></li>
-          <li><a href="#news">News and Announcements</a></li>
-          <li><a href="#events">School Events</a></li>
-          <li><a href="#admissions">Admissions</a></li>
-        </ul>
-      </div>
+   <div class="footer-column">
+    <h3>Quick Links</h3>
 
-      <div>
-        <h3>CONTACT AND ADMIN</h3>
-        <ul>
-          <li><a href="#enquiries">Send an Enquiry</a></li>
-          <li><a href="#contact">Contact Information</a></li>
-          <li><a href="application.html">Apply for Admission</a></li>
-          <li><a href="admin.html" class="footer-admin">ADMIN LOGIN</a></li>
-        </ul>
-      </div>
+    <a href="#home">Home</a>
+    <a href="#about">About Our School</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#announcements">Announcements</a>
+    <a href="#contact">Contact</a>
+   </div>
 
-    </div>
+   <div class="footer-column">
+    <h3>School Services</h3>
 
-    <div class="footer-bottom">
-      <span>
-        © <span id="year"></span>
-        Nakami Friends Seniour School. All rights reserved.
-      </span>
-      <span>HADI KILELE</span>
-    </div>
+    <a href="application.html">Online Admissions</a>
+    <a href="#tracking">Admission Tracking</a>
+    <a href="#downloads">Download Centre</a>
+    <a href="admin.html">Administrator Login</a>
+   </div>
 
   </div>
+
+  <div class="footer-bottom">
+   <p>
+    &copy; <span id="currentYear"></span>
+    Nakami Friends Seniour School. All Rights Reserved.
+   </p>
+  </div>
+
+ </div>
+
 </footer>
 
-<button class="back-top" id="backTop"
-  type="button" aria-label="Back to top">TOP</button>
+<!-- NAVIGATION AND GENERAL PAGE FUNCTIONS -->
 
 <script>
-/* MOBILE NAVIGATION */
-
 const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const navigation = document.getElementById("navigation");
 
-menuToggle.addEventListener("click", function() {
-  const isOpen = navLinks.classList.toggle("active");
-  menuToggle.setAttribute("aria-expanded", isOpen);
+menuToggle.addEventListener("click",function(){
+ navigation.classList.toggle("show");
 });
 
-document.querySelectorAll("#navLinks a").forEach(function(link) {
-  link.addEventListener("click", function() {
-    navLinks.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
+document.querySelectorAll("#navigation a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navigation.classList.remove("show");
+ });
 });
 
-/* CURRENT YEAR */
+document.getElementById("currentYear").textContent =
+ new Date().getFullYear();
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+window.addEventListener("load",function(){
+ setTimeout(function(){
+  const loader = document.getElementById("loadingScreen");
+  loader.style.opacity = "0";
 
-/* SEARCH */
+  setTimeout(function(){
+   loader.style.display = "none";
+  },500);
 
-const searchArea = document.getElementById("searchArea");
-const searchButton = document.getElementById("searchButton");
-const siteSearch = document.getElementById("siteSearch");
-
-const searchToggle = document.createElement("button");
-searchToggle.type = "button";
-searchToggle.className = "search-toggle";
-searchToggle.textContent = "SEARCH";
-searchToggle.setAttribute("aria-label", "Open website search");
-
-document.querySelector(".navbar").appendChild(searchToggle);
-
-searchToggle.addEventListener("click", function() {
-  searchArea.classList.toggle("active");
-
-  if (searchArea.classList.contains("active")) {
-    siteSearch.focus();
-  }
+ },700);
 });
+</script>
 
-function performSearch() {
-  const query = siteSearch.value.trim().toLowerCase();
+<!-- FIREBASE: ADMISSION TRACKING AND PUBLIC ANNOUNCEMENTS -->
 
-  if (!query) {
-    alert("Please enter something to search for.");
-    return;
-  }
+<script type="module">
 
-  const searchableSections = document.querySelectorAll("main section");
-  let found = null;
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-  searchableSections.forEach(function(section) {
-    if (!found && section.innerText.toLowerCase().includes(query)) {
-      found = section;
-    }
-  });
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ collection,
+ getDocs,
+ query,
+ where
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  if (found) {
-    found.scrollIntoView({behavior:"smooth"});
-  } else {
-    alert("No matching information was found on this page.");
-  }
-}
+const firebaseConfig = {
+ apiKey: "AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
+ authDomain: "nakami-friends-school.firebaseapp.com",
+ projectId: "nakami-friends-school",
+ storageBucket: "nakami-friends-school.firebasestorage.app",
+ messagingSenderId: "643103836630",
+ appId: "1:643103836630:web:3db8c49d3912b1600e3c77",
+ measurementId: "G-TZNVT0EFQ0"
+};
 
-searchButton.addEventListener("click", performSearch);
+const publicApp = initializeApp(firebaseConfig,"nakamiPublicWebsite");
+const db = getFirestore(publicApp);
 
-siteSearch.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    performSearch();
-  }
-});
+/* ADMISSION TRACKING */
 
-/* ENQUIRY FORM */
+const trackingForm = document.getElementById("trackingForm");
+const trackingInput = document.getElementById("trackingReference");
+const trackingButton = document.getElementById("trackingButton");
+const trackingError = document.getElementById("trackingError");
+const trackingResult = document.getElementById("trackingResult");
 
-document.getElementById("enquiryForm").addEventListener("submit", function(event) {
-  event.preventDefault();
+trackingForm.addEventListener("submit",async function(event){
 
-  const name = document.getElementById("enquiryName").value.trim();
-  const email = document.getElementById("enquiryEmail").value.trim();
-  const phone = document.getElementById("enquiryPhone").value.trim();
-  const category = document.getElementById("enquiryCategory").value;
-  const message = document.getElementById("enquiryMessage").value.trim();
+ event.preventDefault();
 
-  if (!name || !email || !phone || !category || !message) {
-    alert("Please complete all the required fields.");
-    return;
-  }
+ const reference = trackingInput.value.trim().toUpperCase();
 
-  const subject = encodeURIComponent("School Enquiry: " + category);
+ trackingError.textContent = "";
+ trackingResult.style.display = "none";
 
-  const body = encodeURIComponent(
-    "Name: " + name + "\n" +
-    "Email: " + email + "\n" +
-    "Phone: " + phone + "\n" +
-    "Category: " + category + "\n\n" +
-    "Message:\n" + message
+ if(!/^[A-HJ-NP-Z2-9]{8}$/.test(reference)){
+  trackingError.textContent =
+   "Enter a valid eight-character application reference number.";
+  return;
+ }
+
+ trackingButton.disabled = true;
+ trackingButton.textContent = "CHECKING...";
+
+ try{
+
+  const trackingRef = doc(
+   db,
+   "admissionTracking",
+   reference
   );
 
-  window.location.href =
-    "mailto:nakamifriends@gmail.com?subject=" +
-    subject + "&body=" + body;
-});
+  const snapshot = await getDoc(trackingRef);
 
-/* BACK TO TOP */
-
-const backTop = document.getElementById("backTop");
-
-window.addEventListener("scroll", function() {
-  if (window.scrollY > 450) {
-    backTop.classList.add("visible");
-  } else {
-    backTop.classList.remove("visible");
+  if(!snapshot.exists()){
+   trackingError.textContent =
+    "No application was found with that reference number.";
+   return;
   }
+
+  const data = snapshot.data();
+
+  document.getElementById("resultReference").textContent =
+   data.referenceNumber || reference;
+
+  document.getElementById("resultStatus").textContent =
+   data.status || "PENDING";
+
+  document.getElementById("resultMessage").textContent =
+   data.adminMessage || "No additional message from the school yet.";
+
+  document.getElementById("resultDate").textContent =
+   data.reportingDate || "Not yet provided";
+
+  trackingResult.style.display = "block";
+
+ }catch(error){
+
+  console.error("Tracking error:",error);
+
+  trackingError.textContent =
+   "Unable to check the application right now. Please try again later.";
+
+ }finally{
+
+  trackingButton.disabled = false;
+  trackingButton.textContent = "CHECK APPLICATION";
+
+ }
+
 });
 
-backTop.addEventListener("click", function() {
-  window.scrollTo({top:0, behavior:"smooth"});
+trackingInput.addEventListener("input",function(){
+ this.value = this.value
+  .toUpperCase()
+  .replace(/[^A-HJ-NP-Z2-9]/g,"");
 });
+
+/* PUBLIC ANNOUNCEMENTS */
+
+function safeText(value){
+ return String(value ?? "");
+}
+
+function announcementDate(value){
+
+ if(!value) return "";
+
+ let date;
+
+ if(typeof value.toDate === "function"){
+  date = value.toDate();
+ }else{
+  date = new Date(value);
+ }
+
+ if(Number.isNaN(date.getTime())) return "";
+
+ return date.toLocaleDateString("en-GB",{
+  day:"numeric",
+  month:"long",
+  year:"numeric"
+ });
+
+}
+
+async function loadPublicAnnouncements(){
+
+ const area = document.getElementById("publicAnnouncements");
+
+ try{
+
+  const announcementsQuery = query(
+   collection(db,"announcements"),
+   where("status","==","PUBLISHED")
+  );
+
+  const snapshot = await getDocs(announcementsQuery);
+
+  const now = new Date();
+
+  const published = snapshot.docs
+   .map(item=>({
+    id:item.id,
+    ...item.data()
+   }))
+   .filter(item=>{
+
+    let publishDate = item.publishAt;
+    let expiryDate = item.expiresAt;
+
+    if(publishDate && typeof publishDate.toDate === "function"){
+     publishDate = publishDate.toDate();
+    }else if(publishDate){
+     publishDate = new Date(publishDate);
+    }
+
+    if(expiryDate && typeof expiryDate.toDate === "function"){
+     expiryDate = expiryDate.toDate();
+    }else if(expiryDate){
+     expiryDate = new Date(expiryDate);
+    }
+
+    if(publishDate && !Number.isNaN(publishDate.getTime()) &&
+       publishDate > now){
+     return false;
+    }
+
+    if(expiryDate && !Number.isNaN(expiryDate.getTime()) &&
+       expiryDate <= now){
+     return false;
+    }
+
+    return true;
+
+   })
+   .sort((a,b)=>{
+
+    const dateA = a.createdAt?.toMillis?.() || 0;
+    const dateB = b.createdAt?.toMillis?.() || 0;
+
+    return dateB-dateA;
+
+   });
+
+  if(!published.length){
+
+   area.innerHTML =
+    '<div class="empty-message">There are currently no published announcements.</div>';
+
+   return;
+
+  }
+
+  area.innerHTML = published.map(item=>{
+
+   const card = document.createElement("article");
+   card.className = "announcement-card";
+
+   const date = document.createElement("div");
+   date.className = "announcement-date";
+   date.textContent = announcementDate(item.createdAt) ||
+    "School Announcement";
+
+   const title = document.createElement("h3");
+   title.textContent = safeText(item.title || "School Announcement");
+
+   const message = document.createElement("p");
+   message.textContent = safeText(item.message || "");
+
+   card.appendChild(date);
+   card.appendChild(title);
+   card.appendChild(message);
+
+   return card.outerHTML;
+
+  }).join("");
+
+ }catch(error){
+
+  console.error("Announcement loading error:",error);
+
+  area.innerHTML =
+   '<div class="empty-message">School announcements are temporarily unavailable.</div>';
+
+ }
+
+}
+
+loadPublicAnnouncements();
+
 </script>
 
 </body>
