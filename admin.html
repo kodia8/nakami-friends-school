@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ADMIN Dashboard | Nakami Friends School</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--navy:#092b52;--blue:#174a78;--gold:#edc65b;--bg:#f3f5f9}
@@ -77,6 +78,7 @@ th{background:#f1f5f9;color:var(--navy)}
 }
 </style>
 </head>
+
 <body>
 
 <div id="status" style="padding:30px;text-align:center">
@@ -84,8 +86,10 @@ Verifying administrator access...
 </div>
 
 <div class="layout" id="dashboard" style="display:none">
+
 <aside class="sidebar">
 <div class="brand">NAKAMI FRIENDS SCHOOL</div>
+
 <nav class="menu" id="mainMenu">
 <button class="active" data-page="overview">Overview</button>
 <button data-page="admissions">Admissions</button>
@@ -100,6 +104,7 @@ Verifying administrator access...
 </aside>
 
 <main class="main">
+
 <header class="topbar">
 <h2 id="pageTitle">ADMIN Dashboard</h2>
 <button id="logoutBtn">Logout</button>
@@ -108,12 +113,14 @@ Verifying administrator access...
 <div class="content">
 
 <section class="page active" id="overview">
+
 <div class="welcome">
 <h1>Welcome, Administrator</h1>
 <p>NAKAMI FRIENDS SENIOUR SCHOOL MANAGEMENT SYSTEM</p>
 <p>Motto: HADI KILELE</p>
 <p id="adminEmail"></p>
 </div>
+
 <div class="cards">
 <div class="card"><h3>Total Students</h3><p id="totalStudents">0</p></div>
 <div class="card"><h3>Total Teachers</h3><p id="totalTeachers">0</p></div>
@@ -122,6 +129,7 @@ Verifying administrator access...
 <div class="card"><h3>Departments</h3><p id="totalDepartments">0</p></div>
 <div class="card"><h3>Announcements</h3><p id="totalAnnouncements">0</p></div>
 </div>
+
 <div class="section">
 <h2>Administrator Control Centre</h2>
 <p>Manage admissions, students, teachers, academic activities and school information.</p>
@@ -132,10 +140,12 @@ Verifying administrator access...
 <button data-goto="reports">View Reports</button>
 </div>
 </div>
+
 <div class="section">
 <h2>Recent Activities</h2>
 <div id="recentActivities" class="empty">Activity records will appear here.</div>
 </div>
+
 </section>
 
 <section class="page" id="admissions">
@@ -143,24 +153,35 @@ Verifying administrator access...
 <h2>Student Admissions Management</h2>
 <p class="small">Review applications and register accepted applicants when they report to school.</p>
 <div id="admissionMessage" class="message hidden"></div>
+
 <div class="filters">
-<div><label>Search applicant</label><input id="searchApplicant" placeholder="Name or reference number"></div>
-<div><label>Filter grade</label>
+<div>
+<label>Search applicant</label>
+<input id="searchApplicant" placeholder="Name or reference number">
+</div>
+<div>
+<label>Filter grade</label>
 <select id="gradeFilter">
 <option value="ALL">All grades</option>
-<option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
-</select></div>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
 </div>
+</div>
+
 <div class="actions" id="statusTabs">
 <button data-filter="ALL">All</button>
 <button data-filter="PENDING">Pending</button>
 <button data-filter="ACCEPTED">Accepted</button>
 <button data-filter="DENIED">Denied</button>
 </div>
+
 <div class="actions">
 <button id="refreshBtn">Refresh Applications</button>
 <button id="downloadApplicants">Download Applicant List</button>
 </div>
+
 <p id="applicationCount" class="small"></p>
 <div id="applicationList"><div class="empty">Loading applications...</div></div>
 </div>
@@ -171,7 +192,9 @@ Verifying administrator access...
 <h2>Student Management</h2>
 <p class="small">Register students manually or register accepted applicants after they report.</p>
 <div id="studentMessage" class="message hidden"></div>
+
 <h3>Register New Student</h3>
+
 <form id="studentForm">
 <div class="grid">
 <div><label>Full name *</label><input name="name" required></div>
@@ -189,6 +212,7 @@ Verifying administrator access...
 </div>
 <button type="submit">Register Student</button>
 </form>
+
 <hr>
 <h3>Student Records</h3>
 <input id="studentSearch" placeholder="Search by name or admission number">
@@ -200,6 +224,7 @@ Verifying administrator access...
 <div class="section">
 <h2>Teacher Management</h2>
 <div id="teacherMessage" class="message hidden"></div>
+
 <h3>Register Teacher</h3>
 <form id="teacherForm">
 <div class="grid">
@@ -212,6 +237,7 @@ Verifying administrator access...
 </div>
 <button type="submit">Register Teacher</button>
 </form>
+
 <hr>
 <h3>Registered Teachers</h3>
 <input id="teacherSearch" placeholder="Search teacher name or TSC number">
@@ -223,6 +249,7 @@ Verifying administrator access...
 <div class="section">
 <h2>Academic Management</h2>
 <div id="academicMessage" class="message hidden"></div>
+
 <h3>Create Class or Stream</h3>
 <form id="classForm">
 <div class="grid">
@@ -233,21 +260,26 @@ Verifying administrator access...
 </div>
 <button type="submit">Save Class</button>
 </form>
+
 <hr>
 <h3>Classes and Streams</h3>
 <div id="classList"><div class="empty">Loading classes...</div></div>
+
 <hr>
 <h3>Create Examination Record</h3>
 <form id="examForm">
-<label>Examination name *</label><input name="name" required placeholder="e.g. Term One Examination">
+<label>Examination name *</label>
+<input name="name" required placeholder="e.g. Term One Examination">
 <div class="grid">
 <div><label>Academic year *</label><input name="year" required type="number" value="2026"></div>
 <div><label>Term</label><select name="term"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select></div>
 </div>
 <button type="submit">Create Examination</button>
 </form>
+
 <h3 style="margin-top:18px">Examination Records</h3>
 <div id="examList"><div class="empty">Loading examinations...</div></div>
+
 <p class="small">Marks entry, results approval and report-card generation will be connected to the ACADEMIC dashboard and its authorised staff operations.</p>
 </div>
 </section>
@@ -256,12 +288,17 @@ Verifying administrator access...
 <div class="section">
 <h2>Department Management</h2>
 <div id="departmentMessage" class="message hidden"></div>
+
 <form id="departmentForm">
-<label>Department name *</label><input name="name" required placeholder="Department name">
-<label>Head of department</label><input name="head" placeholder="Head of department">
-<label>Description</label><textarea name="description"></textarea>
+<label>Department name *</label>
+<input name="name" required placeholder="Department name">
+<label>Head of department</label>
+<input name="head" placeholder="Head of department">
+<label>Description</label>
+<textarea name="description"></textarea>
 <button type="submit">Create Department</button>
 </form>
+
 <hr>
 <h3>School Departments</h3>
 <div id="departmentList"><div class="empty">Loading departments...</div></div>
@@ -273,17 +310,23 @@ Verifying administrator access...
 <h2>School Announcements</h2>
 <p class="small">Published announcements are stored in the shared Firestore collection.</p>
 <div id="announcementMessage" class="message hidden"></div>
+
 <form id="announcementForm">
-<label>Announcement title *</label><input name="title" required>
-<label>Announcement message *</label><textarea name="message" required></textarea>
+<label>Announcement title *</label>
+<input name="title" required>
+<label>Announcement message *</label>
+<textarea name="message" required></textarea>
+
 <div class="grid">
 <div><label>Publish date</label><input name="publishAt" type="datetime-local"></div>
 <div><label>Expiry date</label><input name="expiresAt" type="datetime-local"></div>
 </div>
+
 <label>Publication status</label>
 <select name="status"><option value="PUBLISHED">Publish</option><option value="DRAFT">Save as draft</option></select>
 <button type="submit">Save Announcement</button>
 </form>
+
 <hr>
 <h3>Existing Announcements</h3>
 <div id="announcementList"><div class="empty">Loading announcements...</div></div>
@@ -294,6 +337,7 @@ Verifying administrator access...
 <div class="section">
 <h2>School Reports</h2>
 <p class="small">Download current school records as CSV files.</p>
+
 <div class="actions">
 <button data-report="students">Download Student Report</button>
 <button data-report="teachers">Download Teacher Report</button>
@@ -301,6 +345,7 @@ Verifying administrator access...
 <button data-report="departments">Download Department Report</button>
 <button data-report="announcements">Download Announcement Report</button>
 </div>
+
 <div class="message">Reports contain the records currently stored in the connected Firebase collections.</div>
 </div>
 </section>
@@ -309,6 +354,7 @@ Verifying administrator access...
 <div class="section">
 <h2>Administrator Settings</h2>
 <div id="settingsMessage" class="message hidden"></div>
+
 <h3>My Administrator Profile</h3>
 <form id="profileForm">
 <label>Full name</label><input name="name" id="profileName">
@@ -316,6 +362,7 @@ Verifying administrator access...
 <label>Phone number</label><input name="phone" id="profilePhone">
 <button type="submit">Save Profile</button>
 </form>
+
 <hr>
 <h3>Change Password</h3>
 <form id="passwordForm">
@@ -323,6 +370,7 @@ Verifying administrator access...
 <label>Confirm new password</label><input type="password" name="confirmPassword" minlength="8" required>
 <button type="submit">Change Password</button>
 </form>
+
 <hr>
 <h3>School Information</h3>
 <form id="schoolForm">
@@ -334,6 +382,7 @@ Verifying administrator access...
 <label>School phone</label><input name="phone">
 <button type="submit">Save School Information</button>
 </form>
+
 <hr>
 <h3>Administrator Activity Records</h3>
 <div id="activityList"><div class="empty">Loading activity records...</div></div>
@@ -345,16 +394,42 @@ Verifying administrator access...
 </div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
-getAuth,onAuthStateChanged,signOut,updateProfile,
-updateEmail,updatePassword
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+getAuth,
+onAuthStateChanged,
+signOut,
+updateProfile,
+updateEmail,
+updatePassword,
+setPersistence,
+browserLocalPersistence
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 import {
-getFirestore,doc,getDoc,collection,getDocs,addDoc,
-updateDoc,deleteDoc,query,where,serverTimestamp,orderBy,
-limit,writeBatch,setDoc,Timestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+getFirestore,
+doc,
+getDoc,
+collection,
+getDocs,
+addDoc,
+updateDoc,
+deleteDoc,
+query,
+where,
+serverTimestamp,
+orderBy,
+limit,
+writeBatch,
+setDoc,
+Timestamp
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 
 const firebaseConfig={
 apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_RZk0qkzIlqA",
@@ -395,8 +470,14 @@ el.textContent=text;
 el.classList.remove("hidden","error");
 if(error)el.classList.add("error");
 }
-function clearMessage(id){$(id).classList.add("hidden");}
-function formData(form){return Object.fromEntries(new FormData(form).entries());}
+
+function clearMessage(id){
+$(id).classList.add("hidden");
+}
+
+function formData(form){
+return Object.fromEntries(new FormData(form).entries());
+}
 
 function dateToTimestamp(value){
 if(!value)return null;
@@ -404,6 +485,7 @@ const date=new Date(value);
 if(Number.isNaN(date.getTime()))throw new Error("Enter a valid date and time.");
 return Timestamp.fromDate(date);
 }
+
 function dateForInput(value){
 if(!value)return "";
 const date=value?.toDate?value.toDate():new Date(value);
@@ -412,21 +494,40 @@ const pad=n=>String(n).padStart(2,"0");
 return date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate())+
 "T"+pad(date.getHours())+":"+pad(date.getMinutes());
 }
+
 function displayDate(value){
 if(!value)return "Not set";
 const date=value?.toDate?value.toDate():new Date(value);
 return Number.isNaN(date.getTime())?"Not set":date.toLocaleString();
 }
 
+
+/* PAGE NAVIGATION */
+
 function showPage(page){
-document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
-document.querySelectorAll("#mainMenu button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+
+document.querySelectorAll(".page").forEach(p=>
+p.classList.toggle("active",p.id===page)
+);
+
+document.querySelectorAll("#mainMenu button").forEach(b=>
+b.classList.toggle("active",b.dataset.page===page)
+);
+
 const titles={
-overview:"Overview",admissions:"Admissions",students:"Students",
-teachers:"Teachers",academic:"Academic",departments:"Departments",
-announcements:"Announcements",reports:"Reports",settings:"Settings"
+overview:"Overview",
+admissions:"Admissions",
+students:"Students",
+teachers:"Teachers",
+academic:"Academic",
+departments:"Departments",
+announcements:"Announcements",
+reports:"Reports",
+settings:"Settings"
 };
+
 $("pageTitle").textContent=titles[page]||"ADMIN Dashboard";
+
 if(page==="overview")loadOverview();
 if(page==="admissions")loadApplications();
 if(page==="students")loadStudents();
@@ -434,24 +535,52 @@ if(page==="teachers")loadTeachers();
 if(page==="academic")loadAcademic();
 if(page==="departments")loadDepartments();
 if(page==="announcements")loadAnnouncements();
-if(page==="settings"){loadActivities();loadProfile();}
+
+if(page==="settings"){
+loadActivities();
+loadProfile();
 }
 
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
+}
+
+document.querySelectorAll("[data-page]").forEach(b=>
+b.addEventListener("click",()=>showPage(b.dataset.page))
+);
+
+document.querySelectorAll("[data-goto]").forEach(b=>
+b.addEventListener("click",()=>showPage(b.dataset.goto))
+);
+
+
+/* ACTIVITY LOGS */
 
 async function logActivity(action,details){
+
 try{
+
 await addDoc(collection(db,"activityLogs"),{
-action,details,adminEmail:currentUser?.email||"",
-adminUid:currentUser?.uid||"",createdAt:serverTimestamp()
+action,
+details,
+adminEmail:currentUser?.email||"",
+adminUid:currentUser?.uid||"",
+createdAt:serverTimestamp()
 });
-}catch(e){console.warn("Activity log not saved:",e.message);}
+
+}catch(e){
+
+console.warn("Activity log not saved:",e.message);
+
 }
 
+}
+
+
 /* OVERVIEW */
+
 async function loadOverview(){
+
 try{
+
 const [s,t,a,d,n]=await Promise.all([
 getDocs(collection(db,"students")),
 getDocs(collection(db,"teachers")),
@@ -459,62 +588,129 @@ getDocs(collection(db,"admissions")),
 getDocs(collection(db,"departments")),
 getDocs(collection(db,"announcements"))
 ]);
+
 $("totalStudents").textContent=s.size;
 $("totalTeachers").textContent=t.size;
-$("totalPending").textContent=a.docs.filter(x=>(x.data().status||"PENDING").toUpperCase()==="PENDING").length;
-$("totalAccepted").textContent=a.docs.filter(x=>(x.data().status||"").toUpperCase()==="ACCEPTED").length;
+
+$("totalPending").textContent=a.docs.filter(x=>
+(x.data().status||"PENDING").toUpperCase()==="PENDING"
+).length;
+
+$("totalAccepted").textContent=a.docs.filter(x=>
+(x.data().status||"").toUpperCase()==="ACCEPTED"
+).length;
+
 $("totalDepartments").textContent=d.size;
-$("totalAnnouncements").textContent=n.docs.filter(x=>x.data().status==="PUBLISHED").length;
-}catch(e){console.error("Overview error:",e);}
+
+$("totalAnnouncements").textContent=n.docs.filter(x=>
+x.data().status==="PUBLISHED"
+).length;
+
+}catch(e){
+
+console.error("Overview error:",e);
+
 }
+
+}
+
 
 /* ADMISSIONS */
+
 async function loadApplications(){
+
 $("applicationList").innerHTML='<div class="empty">Loading applications...</div>';
+
 clearMessage("admissionMessage");
+
 try{
+
 const snap=await getDocs(collection(db,"admissions"));
+
 applications=snap.docs.map(x=>({id:x.id,...x.data()}));
-applications.sort((a,b)=>(b.submittedAt?.toMillis?.()||0)-(a.submittedAt?.toMillis?.()||0));
+
+applications.sort((a,b)=>
+(b.submittedAt?.toMillis?.()||0)-(a.submittedAt?.toMillis?.()||0)
+);
+
 renderApplications();
+
 }catch(e){
+
 $("applicationList").innerHTML='<div class="empty">Unable to load applications.</div>';
+
 message("admissionMessage",e.message,true);
-}
+
 }
 
+}
+
+
 function renderApplications(){
+
 const search=$("searchApplicant").value.toLowerCase().trim();
 const grade=$("gradeFilter").value;
+
 const filtered=applications.filter(a=>{
+
 const status=(a.status||"PENDING").toUpperCase();
-return(admissionFilter==="ALL"||status===admissionFilter)
-&&((a.studentName||"").toLowerCase().includes(search)||(a.referenceNumber||a.id).toLowerCase().includes(search))
-&&(grade==="ALL"||a.applyingGrade===grade);
+
+return(
+(admissionFilter==="ALL"||status===admissionFilter)
+&&
+(
+(a.studentName||"").toLowerCase().includes(search)
+||
+(a.referenceNumber||a.id).toLowerCase().includes(search)
+)
+&&
+(grade==="ALL"||a.applyingGrade===grade)
+);
+
 });
-$("applicationCount").textContent=`Showing ${filtered.length} of ${applications.length} applications.`;
+
+$("applicationCount").textContent=
+`Showing ${filtered.length} of ${applications.length} applications.`;
+
 if(!filtered.length){
-$("applicationList").innerHTML='<div class="empty">No matching applications.</div>';
+
+$("applicationList").innerHTML=
+'<div class="empty">No matching applications.</div>';
+
 return;
+
 }
+
 $("applicationList").innerHTML=filtered.map(a=>{
+
 const id=safe(a.id);
 const reference=safe(a.referenceNumber||a.id);
 const status=(a.status||"PENDING").toUpperCase();
-return `<div class="record" data-app="${id}">
+
+return `
+<div class="record" data-app="${id}">
+
 <h3>${safe(a.studentName||"Unnamed applicant")}</h3>
+
 <p><b>Reference:</b> ${reference}</p>
 <p><b>Grade:</b> ${safe(a.applyingGrade)}</p>
 <p><b>Parent:</b> ${safe(a.parentName)}</p>
 <p><b>Phone:</b> ${safe(a.phone)}</p>
 <p><b>Status:</b> <span class="status">${safe(status)}</span></p>
+
 <div class="record-actions">
 <button data-app-action="details" data-id="${id}">View Details</button>
 <button class="secondary" data-app-action="print" data-id="${id}">Print</button>
-${status==="ACCEPTED"?`<button class="success" data-app-action="register" data-id="${id}">Register as Student</button>`:""}
+
+${status==="ACCEPTED"?
+`<button class="success" data-app-action="register" data-id="${id}">Register as Student</button>`:""}
+
 </div>
+
 <div id="app-details-${id}" class="hidden">
+
 <hr>
+
 <p><b>Date of birth:</b> ${safe(a.dob)}</p>
 <p><b>Gender:</b> ${safe(a.gender)}</p>
 <p><b>Previous school:</b> ${safe(a.previousSchool)}</p>
@@ -523,590 +719,1515 @@ ${status==="ACCEPTED"?`<button class="success" data-app-action="register" data-i
 <p><b>Location:</b> ${safe(a.location)}</p>
 <p><b>Parent message:</b> ${safe(a.message)}</p>
 <p><b>Reporting date:</b> ${safe(a.reportingDate)}</p>
+
 <label>Decision</label>
+
 <select data-app-field="decision">
 <option value="PENDING" ${status==="PENDING"?"selected":""}>Pending</option>
 <option value="ACCEPTED" ${status==="ACCEPTED"?"selected":""}>Accepted</option>
 <option value="DENIED" ${status==="DENIED"?"selected":""}>Denied</option>
 </select>
+
 <label>Message to applicant</label>
 <textarea data-app-field="message">${safe(a.adminMessage)}</textarea>
+
 <label>Reporting date</label>
 <input type="date" data-app-field="date" value="${safe(a.reportingDate)}">
+
 <label>Private administrator notes</label>
 <textarea data-app-field="notes">${safe(a.adminNotes)}</textarea>
+
 <button class="success" data-app-action="save" data-id="${id}">Save Decision</button>
-</div></div>`;
+
+</div>
+</div>`;
+
 }).join("");
+
 }
 
+
 $("statusTabs").addEventListener("click",e=>{
+
 const b=e.target.closest("[data-filter]");
 if(!b)return;
+
 admissionFilter=b.dataset.filter;
 renderApplications();
+
 });
+
 $("searchApplicant").addEventListener("input",renderApplications);
 $("gradeFilter").addEventListener("change",renderApplications);
 $("refreshBtn").addEventListener("click",loadApplications);
 
+
 $("applicationList").addEventListener("click",async e=>{
+
 const b=e.target.closest("[data-app-action]");
 if(!b)return;
+
 const id=b.dataset.id;
 const a=applications.find(x=>x.id===id);
+
 if(!a)return;
-if(b.dataset.appAction==="details")$("app-details-"+id).classList.toggle("hidden");
+
+if(b.dataset.appAction==="details"){
+$("app-details-"+id).classList.toggle("hidden");
+}
+
 
 if(b.dataset.appAction==="save"){
+
 const box=$("app-details-"+id);
+
 const decision=box.querySelector('[data-app-field="decision"]').value;
 const reportingDate=box.querySelector('[data-app-field="date"]').value;
-if(decision==="ACCEPTED"&&!reportingDate){alert("Enter the reporting date.");return;}
-if(decision!=="ACCEPTED"&&reportingDate){alert("Reporting date is for accepted applicants only.");return;}
+
+if(decision==="ACCEPTED"&&!reportingDate){
+alert("Enter the reporting date.");
+return;
+}
+
+if(decision!=="ACCEPTED"&&reportingDate){
+alert("Reporting date is for accepted applicants only.");
+return;
+}
+
 try{
+
 const publicMessage=box.querySelector('[data-app-field="message"]').value.trim();
+
 const reference=a.referenceNumber||a.id;
+
 const batch=writeBatch(db);
+
 batch.update(doc(db,"admissions",id),{
-status:decision,adminMessage:publicMessage,reportingDate,
+status:decision,
+adminMessage:publicMessage,
+reportingDate,
 adminNotes:box.querySelector('[data-app-field="notes"]').value,
-updatedAt:serverTimestamp(),updatedBy:currentUser.uid
+updatedAt:serverTimestamp(),
+updatedBy:currentUser.uid
 });
+
 batch.set(doc(db,"admissionTracking",reference),{
-referenceNumber:reference,status:decision,adminMessage:publicMessage,
-reportingDate,submittedAt:a.submittedAt||serverTimestamp(),
+referenceNumber:reference,
+status:decision,
+adminMessage:publicMessage,
+reportingDate,
+submittedAt:a.submittedAt||serverTimestamp(),
 updatedAt:serverTimestamp()
 },{merge:true});
+
 await batch.commit();
+
 await logActivity("Admission updated",reference);
+
 message("admissionMessage","Admission decision saved.");
+
 await loadApplications();
-}catch(err){message("admissionMessage",err.message,true);}
+
+}catch(err){
+
+message("admissionMessage",err.message,true);
+
 }
 
-if(b.dataset.appAction==="register")await registerApplicant(a);
+}
+
+
+if(b.dataset.appAction==="register"){
+await registerApplicant(a);
+}
+
 
 if(b.dataset.appAction==="print"){
+
 printRecord("Admission Application",[
-["Reference",a.referenceNumber||a.id],["Student",a.studentName],
-["Grade",a.applyingGrade],["Parent",a.parentName],["Phone",a.phone],
-["Email",a.email],["Previous school",a.previousSchool],["Status",a.status]
+["Reference",a.referenceNumber||a.id],
+["Student",a.studentName],
+["Grade",a.applyingGrade],
+["Parent",a.parentName],
+["Phone",a.phone],
+["Email",a.email],
+["Previous school",a.previousSchool],
+["Status",a.status]
 ]);
+
 }
+
 });
+
 
 async function registerApplicant(a){
+
 try{
-const existing=await getDocs(query(collection(db,"students"),where("admissionRef","==",a.id)));
-if(!existing.empty){alert("This applicant is already registered as a student.");return;}
+
+const existing=await getDocs(query(
+collection(db,"students"),
+where("admissionRef","==",a.id)
+));
+
+if(!existing.empty){
+alert("This applicant is already registered as a student.");
+return;
+}
+
 const admissionNo="NFS-"+Date.now().toString().slice(-8);
+
 const name=prompt("Confirm student's full name:",a.studentName||"");
 if(!name)return;
+
 const grade=a.applyingGrade||"Grade 10";
+
 const className=prompt("Enter class:",grade);
 if(className===null)return;
+
 const stream=prompt("Enter stream:","")||"";
+
 await addDoc(collection(db,"students"),{
-name,admissionNo,grade,className,stream,
-dob:a.dob||"",gender:a.gender||"",
-parentName:a.parentName||"",parentPhone:a.phone||"",
-parentEmail:a.email||"",previousSchool:a.previousSchool||"",
-admissionRef:a.id,source:"ACCEPTED_ADMISSION",
-status:"ACTIVE",createdAt:serverTimestamp(),createdBy:currentUser.uid
+name,
+admissionNo,
+grade,
+className,
+stream,
+dob:a.dob||"",
+gender:a.gender||"",
+parentName:a.parentName||"",
+parentPhone:a.phone||"",
+parentEmail:a.email||"",
+previousSchool:a.previousSchool||"",
+admissionRef:a.id,
+source:"ACCEPTED_ADMISSION",
+status:"ACTIVE",
+createdAt:serverTimestamp(),
+createdBy:currentUser.uid
 });
+
 await updateDoc(doc(db,"admissions",a.id),{
-registeredAsStudent:true,studentRegisteredAt:serverTimestamp()
+registeredAsStudent:true,
+studentRegisteredAt:serverTimestamp()
 });
+
 await logActivity("Applicant registered as student",a.id);
+
 alert("Student registered successfully. Admission number: "+admissionNo);
+
 await loadApplications();
-}catch(e){alert("Registration failed: "+e.message);}
+
+}catch(e){
+
+alert("Registration failed: "+e.message);
+
 }
+
+}
+
 
 $("downloadApplicants").addEventListener("click",()=>{
-downloadCSV("Nakami_Admissions.csv",
+
+downloadCSV(
+"Nakami_Admissions.csv",
 ["Reference","Student","Grade","Parent","Phone","Email","Status"],
-applications.map(a=>[a.referenceNumber||a.id,a.studentName,a.applyingGrade,a.parentName,a.phone,a.email,a.status]));
+applications.map(a=>[
+a.referenceNumber||a.id,
+a.studentName,
+a.applyingGrade,
+a.parentName,
+a.phone,
+a.email,
+a.status
+])
+);
+
 });
+
 
 /* STUDENTS */
+
 async function loadStudents(){
+
 $("studentList").innerHTML='<div class="empty">Loading students...</div>';
+
 try{
+
 const snap=await getDocs(collection(db,"students"));
+
 students=snap.docs.map(x=>({id:x.id,...x.data()}));
+
 renderStudents();
-}catch(e){$("studentList").innerHTML='<div class="empty">Could not load students: '+safe(e.message)+'</div>';}
+
+}catch(e){
+
+$("studentList").innerHTML=
+'<div class="empty">Could not load students: '+safe(e.message)+'</div>';
+
 }
+
+}
+
 
 function renderStudents(){
+
 const search=$("studentSearch").value.toLowerCase().trim();
-const list=students.filter(s=>(s.name||"").toLowerCase().includes(search)||(s.admissionNo||"").toLowerCase().includes(search));
+
+const list=students.filter(s=>
+(s.name||"").toLowerCase().includes(search)
+||
+(s.admissionNo||"").toLowerCase().includes(search)
+);
+
 $("studentList").innerHTML=list.length?list.map(s=>`
+
 <div class="record">
+
 <h3>${safe(s.name)}</h3>
+
 <p><b>Admission number:</b> ${safe(s.admissionNo)}</p>
+
 <p><b>Grade:</b> ${safe(s.grade)} | <b>Class:</b> ${safe(s.className)} | <b>Stream:</b> ${safe(s.stream)}</p>
+
 <p><b>Parent:</b> ${safe(s.parentName)} | <b>Phone:</b> ${safe(s.parentPhone)}</p>
+
 <p><b>Status:</b> ${safe(s.status||"ACTIVE")}</p>
+
 <div class="record-actions">
+
 <button data-student-edit="${safe(s.id)}">Edit</button>
+
 <button class="secondary" data-student-print="${safe(s.id)}">Print Profile</button>
+
 <button class="danger" data-student-delete="${safe(s.id)}">Deactivate</button>
-</div></div>`).join(""):'<div class="empty">No student records found.</div>';
+
+</div>
+</div>
+
+`).join(""):'<div class="empty">No student records found.</div>';
+
 }
+
+
 $("studentSearch").addEventListener("input",renderStudents);
 
+
 $("studentForm").addEventListener("submit",async e=>{
+
 e.preventDefault();
+
 const data=formData(e.target);
+
 try{
-const admissionNo=data.admissionNo.trim()||"NFS-"+Date.now().toString().slice(-8);
-const duplicate=await getDocs(query(collection(db,"students"),where("admissionNo","==",admissionNo)));
-if(!duplicate.empty){message("studentMessage","That admission number already exists.",true);return;}
+
+const admissionNo=data.admissionNo.trim()||
+"NFS-"+Date.now().toString().slice(-8);
+
+const duplicate=await getDocs(query(
+collection(db,"students"),
+where("admissionNo","==",admissionNo)
+));
+
+if(!duplicate.empty){
+message("studentMessage","That admission number already exists.",true);
+return;
+}
+
 await addDoc(collection(db,"students"),{
-...data,admissionNo,status:"ACTIVE",source:"MANUAL",
-createdAt:serverTimestamp(),createdBy:currentUser.uid
-});
-await logActivity("Student registered",admissionNo);
-e.target.reset();
-message("studentMessage","Student registered successfully. Admission number: "+admissionNo);
-await loadStudents();
-}catch(err){message("studentMessage",err.message,true);}
+...data,
+admissionNo,
+status:"ACTIVE",
+source:"MANUAL",
+createdAt:serverTimestamp(),
+createdBy:currentUser.uid
 });
 
+await logActivity("Student registered",admissionNo);
+
+e.target.reset();
+
+message("studentMessage","Student registered successfully. Admission number: "+admissionNo);
+
+await loadStudents();
+
+}catch(err){
+
+message("studentMessage",err.message,true);
+
+}
+
+});
+
+
 $("studentList").addEventListener("click",async e=>{
+
 const edit=e.target.closest("[data-student-edit]");
 const del=e.target.closest("[data-student-delete]");
 const print=e.target.closest("[data-student-print]");
+
+
 if(edit){
+
 const s=students.find(x=>x.id===edit.dataset.studentEdit);
 if(!s)return;
+
 const name=prompt("Student full name:",s.name||"");
 if(name===null)return;
+
 const grade=prompt("Grade:",s.grade||"");
 if(grade===null)return;
+
 const cls=prompt("Class:",s.className||"");
 if(cls===null)return;
+
 const stream=prompt("Stream:",s.stream||"");
 if(stream===null)return;
+
 const phone=prompt("Parent phone:",s.parentPhone||"");
 if(phone===null)return;
+
 try{
+
 await updateDoc(doc(db,"students",s.id),{
-name,grade,className:cls,stream,parentPhone:phone,
-updatedAt:serverTimestamp(),updatedBy:currentUser.uid
+name,
+grade,
+className:cls,
+stream,
+parentPhone:phone,
+updatedAt:serverTimestamp(),
+updatedBy:currentUser.uid
 });
+
 await logActivity("Student record edited",s.admissionNo);
+
 await loadStudents();
+
 message("studentMessage","Student details updated.");
-}catch(err){message("studentMessage",err.message,true);}
+
+}catch(err){
+
+message("studentMessage",err.message,true);
+
 }
+
+}
+
+
 if(del){
+
 const s=students.find(x=>x.id===del.dataset.studentDelete);
+
 if(!s||!confirm("Deactivate this student record?"))return;
+
 try{
+
 await updateDoc(doc(db,"students",s.id),{
-status:"INACTIVE",updatedAt:serverTimestamp(),updatedBy:currentUser.uid
+status:"INACTIVE",
+updatedAt:serverTimestamp(),
+updatedBy:currentUser.uid
 });
+
 await logActivity("Student deactivated",s.admissionNo);
+
 await loadStudents();
-}catch(err){message("studentMessage",err.message,true);}
+
+}catch(err){
+
+message("studentMessage",err.message,true);
+
 }
+
+}
+
+
 if(print){
+
 const s=students.find(x=>x.id===print.dataset.studentPrint);
-if(s)printRecord("Student Profile",Object.entries(s).filter(([k])=>!["id","createdAt","updatedAt"].includes(k)));
+
+if(s){
+
+printRecord(
+"Student Profile",
+Object.entries(s).filter(([k])=>
+!["id","createdAt","updatedAt"].includes(k)
+)
+);
+
 }
+
+}
+
 });
+
 
 /* TEACHERS */
+
 async function loadTeachers(){
+
 $("teacherList").innerHTML='<div class="empty">Loading teachers...</div>';
+
 try{
+
 const snap=await getDocs(collection(db,"teachers"));
+
 teachers=snap.docs.map(x=>({id:x.id,...x.data()}));
+
 renderTeachers();
-}catch(e){$("teacherList").innerHTML='<div class="empty">'+safe(e.message)+'</div>';}
+
+}catch(e){
+
+$("teacherList").innerHTML=
+'<div class="empty">'+safe(e.message)+'</div>';
+
 }
+
+}
+
 
 function renderTeachers(){
+
 const search=$("teacherSearch").value.toLowerCase().trim();
-const list=teachers.filter(t=>(t.name||"").toLowerCase().includes(search)||(t.tsc||"").toLowerCase().includes(search));
+
+const list=teachers.filter(t=>
+(t.name||"").toLowerCase().includes(search)
+||
+(t.tsc||"").toLowerCase().includes(search)
+);
+
 $("teacherList").innerHTML=list.length?list.map(t=>`
+
 <div class="record">
+
 <h3>${safe(t.name)}</h3>
+
 <p><b>TSC:</b> ${safe(t.tsc)}</p>
+
 <p><b>Phone:</b> ${safe(t.phone)} | <b>Email:</b> ${safe(t.email)}</p>
+
 <p><b>Department:</b> ${safe(t.department)}</p>
+
 <p><b>Subjects:</b> ${safe(t.subjects)}</p>
+
 <div class="record-actions">
+
 <button data-teacher-edit="${safe(t.id)}">Edit</button>
+
 <button class="danger" data-teacher-delete="${safe(t.id)}">Delete</button>
-</div></div>`).join(""):'<div class="empty">No teachers registered.</div>';
+
+</div>
+</div>
+
+`).join(""):'<div class="empty">No teachers registered.</div>';
+
 }
+
+
 $("teacherSearch").addEventListener("input",renderTeachers);
 
+
 $("teacherForm").addEventListener("submit",async e=>{
+
 e.preventDefault();
+
 const data=formData(e.target);
+
 try{
+
 await addDoc(collection(db,"teachers"),{
-...data,status:"ACTIVE",createdAt:serverTimestamp(),createdBy:currentUser.uid
+...data,
+status:"ACTIVE",
+createdAt:serverTimestamp(),
+createdBy:currentUser.uid
 });
+
 await logActivity("Teacher registered",data.name);
-e.target.reset();message("teacherMessage","Teacher registered successfully.");
+
+e.target.reset();
+
+message("teacherMessage","Teacher registered successfully.");
+
 await loadTeachers();
-}catch(err){message("teacherMessage",err.message,true);}
+
+}catch(err){
+
+message("teacherMessage",err.message,true);
+
+}
+
 });
+
 
 $("teacherList").addEventListener("click",async e=>{
+
 const edit=e.target.closest("[data-teacher-edit]");
 const del=e.target.closest("[data-teacher-delete]");
+
+
 if(edit){
+
 const t=teachers.find(x=>x.id===edit.dataset.teacherEdit);
 if(!t)return;
+
 const name=prompt("Teacher name:",t.name||"");
 if(name===null)return;
+
 const phone=prompt("Phone:",t.phone||"");
 if(phone===null)return;
+
 const department=prompt("Department:",t.department||"");
 if(department===null)return;
+
 const subjects=prompt("Subjects:",t.subjects||"");
 if(subjects===null)return;
+
 try{
+
 await updateDoc(doc(db,"teachers",t.id),{
-name,phone,department,subjects,updatedAt:serverTimestamp()
+name,
+phone,
+department,
+subjects,
+updatedAt:serverTimestamp()
 });
+
 await logActivity("Teacher updated",name);
-await loadTeachers();message("teacherMessage","Teacher updated.");
-}catch(err){message("teacherMessage",err.message,true);}
-}
-if(del){
-const t=teachers.find(x=>x.id===del.dataset.teacherDelete);
-if(!t||!confirm("Delete this teacher record?"))return;
-try{
-await deleteDoc(doc(db,"teachers",t.id));
-await logActivity("Teacher deleted",t.name);
+
 await loadTeachers();
-}catch(err){message("teacherMessage",err.message,true);}
+
+message("teacherMessage","Teacher updated.");
+
+}catch(err){
+
+message("teacherMessage",err.message,true);
+
 }
+
+}
+
+
+if(del){
+
+const t=teachers.find(x=>x.id===del.dataset.teacherDelete);
+
+if(!t||!confirm("Delete this teacher record?"))return;
+
+try{
+
+await deleteDoc(doc(db,"teachers",t.id));
+
+await logActivity("Teacher deleted",t.name);
+
+await loadTeachers();
+
+}catch(err){
+
+message("teacherMessage",err.message,true);
+
+}
+
+}
+
 });
+
 
 /* ACADEMIC */
+
 async function loadAcademic(){
+
 try{
+
 const [c,x]=await Promise.all([
-getDocs(collection(db,"classes")),getDocs(collection(db,"examinations"))
+getDocs(collection(db,"classes")),
+getDocs(collection(db,"examinations"))
 ]);
+
 classes=c.docs.map(d=>({id:d.id,...d.data()}));
 exams=x.docs.map(d=>({id:d.id,...d.data()}));
+
 $("classList").innerHTML=classes.length?classes.map(c=>`
-<div class="record"><h3>${safe(c.className)}</h3>
+
+<div class="record">
+
+<h3>${safe(c.className)}</h3>
+
 <p>${safe(c.grade)} | ${safe(c.stream)}</p>
+
 <p>Class teacher: ${safe(c.classTeacher)}</p>
-<button class="danger" data-class-delete="${safe(c.id)}">Delete</button></div>`).join(""):'<div class="empty">No classes created.</div>';
+
+<button class="danger" data-class-delete="${safe(c.id)}">Delete</button>
+
+</div>
+
+`).join(""):'<div class="empty">No classes created.</div>';
+
+
 $("examList").innerHTML=exams.length?exams.map(x=>`
-<div class="record"><h3>${safe(x.name)}</h3><p>${safe(x.year)} | ${safe(x.term)}</p>
-<button class="danger" data-exam-delete="${safe(x.id)}">Delete</button></div>`).join(""):'<div class="empty">No examinations created.</div>';
-}catch(e){message("academicMessage",e.message,true);}
+
+<div class="record">
+
+<h3>${safe(x.name)}</h3>
+
+<p>${safe(x.year)} | ${safe(x.term)}</p>
+
+<button class="danger" data-exam-delete="${safe(x.id)}">Delete</button>
+
+</div>
+
+`).join(""):'<div class="empty">No examinations created.</div>';
+
+}catch(e){
+
+message("academicMessage",e.message,true);
+
 }
+
+}
+
 
 $("classForm").addEventListener("submit",async e=>{
+
 e.preventDefault();
+
 const data=formData(e.target);
+
 try{
-await addDoc(collection(db,"classes"),{...data,createdAt:serverTimestamp()});
-await logActivity("Class created",data.className+" "+data.stream);
-e.target.reset();message("academicMessage","Class created successfully.");await loadAcademic();
-}catch(err){message("academicMessage",err.message,true);}
+
+await addDoc(collection(db,"classes"),{
+...data,
+createdAt:serverTimestamp()
 });
+
+await logActivity("Class created",data.className+" "+data.stream);
+
+e.target.reset();
+
+message("academicMessage","Class created successfully.");
+
+await loadAcademic();
+
+}catch(err){
+
+message("academicMessage",err.message,true);
+
+}
+
+});
+
 
 $("examForm").addEventListener("submit",async e=>{
+
 e.preventDefault();
+
 const data=formData(e.target);
+
 try{
-await addDoc(collection(db,"examinations"),{...data,createdAt:serverTimestamp()});
-await logActivity("Examination created",data.name);
-e.target.reset();message("academicMessage","Examination created.");await loadAcademic();
-}catch(err){message("academicMessage",err.message,true);}
+
+await addDoc(collection(db,"examinations"),{
+...data,
+createdAt:serverTimestamp()
 });
+
+await logActivity("Examination created",data.name);
+
+e.target.reset();
+
+message("academicMessage","Examination created.");
+
+await loadAcademic();
+
+}catch(err){
+
+message("academicMessage",err.message,true);
+
+}
+
+});
+
 
 $("classList").addEventListener("click",async e=>{
+
 const b=e.target.closest("[data-class-delete]");
+
 if(!b||!confirm("Delete this class record?"))return;
-try{await deleteDoc(doc(db,"classes",b.dataset.classDelete));await loadAcademic();}
-catch(err){message("academicMessage",err.message,true);}
+
+try{
+
+await deleteDoc(doc(db,"classes",b.dataset.classDelete));
+
+await loadAcademic();
+
+}catch(err){
+
+message("academicMessage",err.message,true);
+
+}
+
 });
+
+
 $("examList").addEventListener("click",async e=>{
+
 const b=e.target.closest("[data-exam-delete]");
+
 if(!b||!confirm("Delete this examination record?"))return;
-try{await deleteDoc(doc(db,"examinations",b.dataset.examDelete));await loadAcademic();}
-catch(err){message("academicMessage",err.message,true);}
+
+try{
+
+await deleteDoc(doc(db,"examinations",b.dataset.examDelete));
+
+await loadAcademic();
+
+}catch(err){
+
+message("academicMessage",err.message,true);
+
+}
+
 });
+
 
 /* DEPARTMENTS */
+
 async function loadDepartments(){
+
 try{
+
 const snap=await getDocs(collection(db,"departments"));
+
 departments=snap.docs.map(x=>({id:x.id,...x.data()}));
+
 $("departmentList").innerHTML=departments.length?departments.map(d=>`
-<div class="record"><h3>${safe(d.name)}</h3>
-<p>Head: ${safe(d.head)}</p><p>${safe(d.description)}</p>
+
+<div class="record">
+
+<h3>${safe(d.name)}</h3>
+
+<p>Head: ${safe(d.head)}</p>
+
+<p>${safe(d.description)}</p>
+
 <div class="record-actions">
+
 <button data-dept-edit="${safe(d.id)}">Edit</button>
+
 <button class="danger" data-dept-delete="${safe(d.id)}">Delete</button>
-</div></div>`).join(""):'<div class="empty">No departments created.</div>';
-}catch(e){message("departmentMessage",e.message,true);}
+
+</div>
+</div>
+
+`).join(""):'<div class="empty">No departments created.</div>';
+
+}catch(e){
+
+message("departmentMessage",e.message,true);
+
 }
+
+}
+
 
 $("departmentForm").addEventListener("submit",async e=>{
+
 e.preventDefault();
+
 const data=formData(e.target);
+
 try{
-await addDoc(collection(db,"departments"),{...data,createdAt:serverTimestamp()});
-await logActivity("Department created",data.name);
-e.target.reset();message("departmentMessage","Department created.");await loadDepartments();
-}catch(err){message("departmentMessage",err.message,true);}
+
+await addDoc(collection(db,"departments"),{
+...data,
+createdAt:serverTimestamp()
 });
+
+await logActivity("Department created",data.name);
+
+e.target.reset();
+
+message("departmentMessage","Department created.");
+
+await loadDepartments();
+
+}catch(err){
+
+message("departmentMessage",err.message,true);
+
+}
+
+});
+
 
 $("departmentList").addEventListener("click",async e=>{
+
 const edit=e.target.closest("[data-dept-edit]");
 const del=e.target.closest("[data-dept-delete]");
+
+
 if(edit){
+
 const d=departments.find(x=>x.id===edit.dataset.deptEdit);
 if(!d)return;
+
 const name=prompt("Department name:",d.name||"");
 if(name===null)return;
+
 const head=prompt("Head of department:",d.head||"");
 if(head===null)return;
+
 const description=prompt("Description:",d.description||"");
 if(description===null)return;
+
 try{
-await updateDoc(doc(db,"departments",d.id),{name,head,description,updatedAt:serverTimestamp()});
-await loadDepartments();message("departmentMessage","Department updated.");
-}catch(err){message("departmentMessage",err.message,true);}
-}
-if(del){
-if(!confirm("Delete this department?"))return;
-try{await deleteDoc(doc(db,"departments",del.dataset.deptDelete));await loadDepartments();}
-catch(err){message("departmentMessage",err.message,true);}
-}
+
+await updateDoc(doc(db,"departments",d.id),{
+name,
+head,
+description,
+updatedAt:serverTimestamp()
 });
 
-/* ANNOUNCEMENTS */
-async function loadAnnouncements(){
-try{
-const snap=await getDocs(collection(db,"announcements"));
-announcements=snap.docs.map(x=>({id:x.id,...x.data()}));
-announcements.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
-$("announcementList").innerHTML=announcements.length?announcements.map(a=>`
-<div class="record"><h3>${safe(a.title)}</h3>
-<p>${safe(a.message)}</p>
-<p>Status: <b>${safe(a.status)}</b></p>
-<p>Publishes: ${safe(displayDate(a.publishAt))}</p>
-<p>Expires: ${safe(displayDate(a.expiresAt))}</p>
-<div class="record-actions">
-<button data-ann-toggle="${safe(a.id)}">${a.status==="PUBLISHED"?"Unpublish":"Publish"}</button>
-<button data-ann-edit="${safe(a.id)}">Edit</button>
-<button class="danger" data-ann-delete="${safe(a.id)}">Delete</button>
-</div></div>`).join(""):'<div class="empty">No announcements created.</div>';
-}catch(e){message("announcementMessage",e.message,true);}
+await loadDepartments();
+
+message("departmentMessage","Department updated.");
+
+}catch(err){
+
+message("departmentMessage",err.message,true);
+
 }
 
-$("announcementForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const data=formData(e.target);
+}
+
+
+if(del){
+
+if(!confirm("Delete this department?"))return;
+
 try{
+
+await deleteDoc(doc(db,"departments",del.dataset.deptDelete));
+
+await loadDepartments();
+
+}catch(err){
+
+message("departmentMessage",err.message,true);
+
+}
+
+}
+
+});
+
+
+/* ANNOUNCEMENTS */
+
+async function loadAnnouncements(){
+
+try{
+
+const snap=await getDocs(collection(db,"announcements"));
+
+announcements=snap.docs.map(x=>({id:x.id,...x.data()}));
+
+announcements.sort((a,b)=>
+(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)
+);
+
+$("announcementList").innerHTML=announcements.length?announcements.map(a=>`
+
+<div class="record">
+
+<h3>${safe(a.title)}</h3>
+
+<p>${safe(a.message)}</p>
+
+<p>Status: <b>${safe(a.status)}</b></p>
+
+<p>Publishes: ${safe(displayDate(a.publishAt))}</p>
+
+<p>Expires: ${safe(displayDate(a.expiresAt))}</p>
+
+<div class="record-actions">
+
+<button data-ann-toggle="${safe(a.id)}">
+${a.status==="PUBLISHED"?"Unpublish":"Publish"}
+</button>
+
+<button data-ann-edit="${safe(a.id)}">Edit</button>
+
+<button class="danger" data-ann-delete="${safe(a.id)}">Delete</button>
+
+</div>
+</div>
+
+`).join(""):'<div class="empty">No announcements created.</div>';
+
+}catch(e){
+
+message("announcementMessage",e.message,true);
+
+}
+
+}
+
+
+$("announcementForm").addEventListener("submit",async e=>{
+
+e.preventDefault();
+
+const data=formData(e.target);
+
+try{
+
 const record={
-title:data.title,message:data.message,
+
+title:data.title,
+message:data.message,
+
 publishAt:dateToTimestamp(data.publishAt),
 expiresAt:dateToTimestamp(data.expiresAt),
+
 status:data.status,
+
 createdAt:serverTimestamp(),
 createdBy:currentUser.uid,
 updatedAt:serverTimestamp()
+
 };
+
 await addDoc(collection(db,"announcements"),record);
+
 await logActivity("Announcement saved",data.title);
+
 e.target.reset();
+
 message("announcementMessage","Announcement saved successfully.");
+
 await loadAnnouncements();
-}catch(err){message("announcementMessage",err.message,true);}
+
+}catch(err){
+
+message("announcementMessage",err.message,true);
+
+}
+
 });
 
+
 $("announcementList").addEventListener("click",async e=>{
+
 const toggle=e.target.closest("[data-ann-toggle]");
 const edit=e.target.closest("[data-ann-edit]");
 const del=e.target.closest("[data-ann-delete]");
+
+
 if(toggle){
+
 const a=announcements.find(x=>x.id===toggle.dataset.annToggle);
 if(!a)return;
+
 try{
+
 await updateDoc(doc(db,"announcements",a.id),{
 status:a.status==="PUBLISHED"?"DRAFT":"PUBLISHED",
 updatedAt:serverTimestamp()
 });
+
 await logActivity("Announcement publication changed",a.title);
+
 await loadAnnouncements();
-}catch(err){message("announcementMessage",err.message,true);}
+
+}catch(err){
+
+message("announcementMessage",err.message,true);
+
 }
+
+}
+
+
 if(edit){
+
 const a=announcements.find(x=>x.id===edit.dataset.annEdit);
 if(!a)return;
+
 const title=prompt("Announcement title:",a.title||"");
 if(title===null)return;
+
 const text=prompt("Announcement message:",a.message||"");
 if(text===null)return;
-const expiry=prompt("Expiry date and time (YYYY-MM-DDTHH:MM), or leave blank:",dateForInput(a.expiresAt));
+
+const expiry=prompt(
+"Expiry date and time (YYYY-MM-DDTHH:MM), or leave blank:",
+dateForInput(a.expiresAt)
+);
+
 if(expiry===null)return;
+
 try{
+
 await updateDoc(doc(db,"announcements",a.id),{
-title,message:text,expiresAt:dateToTimestamp(expiry),updatedAt:serverTimestamp()
+title,
+message:text,
+expiresAt:dateToTimestamp(expiry),
+updatedAt:serverTimestamp()
 });
-await loadAnnouncements();message("announcementMessage","Announcement updated.");
-}catch(err){message("announcementMessage",err.message,true);}
+
+await loadAnnouncements();
+
+message("announcementMessage","Announcement updated.");
+
+}catch(err){
+
+message("announcementMessage",err.message,true);
+
 }
+
+}
+
+
 if(del){
+
 if(!confirm("Permanently delete this announcement?"))return;
+
 try{
+
 await deleteDoc(doc(db,"announcements",del.dataset.annDelete));
-await loadAnnouncements();message("announcementMessage","Announcement deleted.");
-}catch(err){message("announcementMessage",err.message,true);}
+
+await loadAnnouncements();
+
+message("announcementMessage","Announcement deleted.");
+
+}catch(err){
+
+message("announcementMessage",err.message,true);
+
 }
+
+}
+
 });
+
 
 /* REPORTS */
+
 function downloadCSV(filename,headers,rows){
+
 const cell=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
-const csv=[headers,...rows].map(r=>r.map(cell).join(",")).join("\r\n");
-const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+
+const csv=[headers,...rows]
+.map(r=>r.map(cell).join(","))
+.join("\r\n");
+
+const blob=new Blob(["\uFEFF"+csv],{
+type:"text/csv;charset=utf-8"
+});
+
 const url=URL.createObjectURL(blob);
+
 const link=document.createElement("a");
-link.href=url;link.download=filename;link.click();
+
+link.href=url;
+link.download=filename;
+link.click();
+
 URL.revokeObjectURL(url);
+
 }
 
+
 document.querySelectorAll("[data-report]").forEach(b=>{
+
 b.addEventListener("click",async()=>{
+
 const type=b.dataset.report;
+
 try{
+
 const snap=await getDocs(collection(db,type));
+
 const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
-if(!rows.length){alert("No records available for this report.");return;}
-const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))].filter(k=>!["createdAt","updatedAt"].includes(k));
-downloadCSV("Nakami_"+type+"_report.csv",keys,rows.map(r=>keys.map(k=>r[k])));
-}catch(e){alert("Report error: "+e.message);}
-});
+
+if(!rows.length){
+alert("No records available for this report.");
+return;
+}
+
+const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))]
+.filter(k=>!["createdAt","updatedAt"].includes(k));
+
+downloadCSV(
+"Nakami_"+type+"_report.csv",
+keys,
+rows.map(r=>keys.map(k=>r[k]))
+);
+
+}catch(e){
+
+alert("Report error: "+e.message);
+
+}
+
 });
 
-/* SETTINGS */
+});
+
+
+/* ADMINISTRATOR SETTINGS */
+
 async function loadProfile(){
+
 if(!currentUser)return;
+
 try{
+
 const snap=await getDoc(doc(db,"users",currentUser.uid));
+
 const p=snap.exists()?snap.data():{};
+
 $("profileName").value=p.name||currentUser.displayName||"";
 $("profileEmail").value=currentUser.email||"";
 $("profilePhone").value=p.phone||"";
-}catch(e){message("settingsMessage",e.message,true);}
+
+}catch(e){
+
+message("settingsMessage",e.message,true);
+
 }
+
+}
+
 
 $("profileForm").addEventListener("submit",async e=>{
+
 e.preventDefault();
+
 const data=formData(e.target);
+
 try{
+
 await updateDoc(doc(db,"users",currentUser.uid),{
-name:data.name,phone:data.phone,updatedAt:serverTimestamp()
+name:data.name,
+phone:data.phone,
+updatedAt:serverTimestamp()
 });
-if(data.name)await updateProfile(currentUser,{displayName:data.name});
+
+if(data.name){
+await updateProfile(currentUser,{displayName:data.name});
+}
+
 if(data.email&&data.email!==currentUser.email){
+
 await updateEmail(currentUser,data.email);
+
 }
-message("settingsMessage","Profile updated. If your email changed, verify it if Firebase requests verification.");
+
+message(
+"settingsMessage",
+"Profile updated. If your email changed, verify it if Firebase requests verification."
+);
+
 await loadProfile();
+
 }catch(err){
-message("settingsMessage","Profile update failed: "+err.message+". Email changes may require recent login.",true);
+
+message(
+"settingsMessage",
+"Profile update failed: "+err.message+". Email changes may require recent login.",
+true
+);
+
 }
+
 });
+
 
 $("passwordForm").addEventListener("submit",async e=>{
+
 e.preventDefault();
+
 const data=formData(e.target);
-if(data.password!==data.confirmPassword){message("settingsMessage","Passwords do not match.",true);return;}
+
+if(data.password!==data.confirmPassword){
+
+message("settingsMessage","Passwords do not match.",true);
+
+return;
+
+}
+
 try{
+
 await updatePassword(currentUser,data.password);
+
 e.target.reset();
+
 message("settingsMessage","Password changed successfully.");
-}catch(err){message("settingsMessage","Password change failed: "+err.message+". You may need to sign in again first.",true);}
+
+}catch(err){
+
+message(
+"settingsMessage",
+"Password change failed: "+err.message+". You may need to sign in again first.",
+true
+);
+
+}
+
 });
+
 
 $("schoolForm").addEventListener("submit",async e=>{
+
 e.preventDefault();
+
 const data=formData(e.target);
+
 try{
+
 await setDoc(doc(db,"schoolSettings","main"),{
-...data,updatedAt:serverTimestamp(),updatedBy:currentUser.uid
+...data,
+updatedAt:serverTimestamp(),
+updatedBy:currentUser.uid
 },{merge:true});
+
 await logActivity("School information updated","School settings");
+
 message("settingsMessage","School information saved.");
+
 }catch(err){
-message("settingsMessage","Could not save school information. "+err.message,true);
+
+message(
+"settingsMessage",
+"Could not save school information. "+err.message,
+true
+);
+
 }
+
 });
+
 
 async function loadActivities(){
+
 try{
-const snap=await getDocs(query(collection(db,"activityLogs"),orderBy("createdAt","desc"),limit(30)));
+
+const snap=await getDocs(query(
+collection(db,"activityLogs"),
+orderBy("createdAt","desc"),
+limit(30)
+));
+
 activities=snap.docs.map(x=>({id:x.id,...x.data()}));
+
 const html=activities.map(a=>`
-<div class="record"><p><b>${safe(a.action)}</b></p>
-<p>${safe(a.details)}</p><p>${safe(a.adminEmail)}</p></div>`).join("");
-$("activityList").innerHTML=html||'<div class="empty">No activity records found.</div>';
+
+<div class="record">
+
+<p><b>${safe(a.action)}</b></p>
+
+<p>${safe(a.details)}</p>
+
+<p>${safe(a.adminEmail)}</p>
+
+</div>
+
+`).join("");
+
+$("activityList").innerHTML=html||
+'<div class="empty">No activity records found.</div>';
+
 $("recentActivities").innerHTML=html||"No recent activity.";
-}catch(e){$("activityList").textContent="Could not load activity records: "+e.message;}
+
+}catch(e){
+
+$("activityList").textContent=
+"Could not load activity records: "+e.message;
+
 }
+
+}
+
+
+/* PRINTING */
 
 function printRecord(title,fields){
-const w=window.open("","_blank");
-if(!w){alert("Allow pop-ups to print.");return;}
-w.document.write(`<html><head><title>${safe(title)}</title>
-<style>body{font-family:Arial;padding:30px;color:#17243b}h1{color:#092b52}.line{padding:10px;border-bottom:1px solid #ddd}</style>
-</head><body><h1>NAKAMI FRIENDS SENIOUR SCHOOL</h1>
-<p>HADI KILELE</p><h2>${safe(title)}</h2>
-${fields.map(([k,v])=>`<div class="line"><b>${safe(k)}:</b> ${safe(v)}</div>`).join("")}
-<script>window.onload=()=>window.print();<\/script></body></html>`);
-w.document.close();
-}
 
-/* ADMINISTRATOR AUTHENTICATION */
-onAuthStateChanged(auth,async user=>{
-if(!user){window.location.replace("/login.html");return;}
-currentUser=user;
-try{
-const profile=await getDoc(doc(db,"users",user.uid));
-if(!profile.exists())throw new Error("Administrator profile not found.");
-const data=profile.data();
-if(data.role!=="ADMIN"||data.active!==true){
-await signOut(auth);
-$("status").textContent="Access denied. This account is not an active administrator.";
+const w=window.open("","_blank");
+
+if(!w){
+alert("Allow pop-ups to print.");
 return;
 }
-$("adminEmail").textContent=user.email||"Administrator";
-$("status").style.display="none";
-$("dashboard").style.display="flex";
-await loadProfile();
-await loadOverview();
-}catch(e){
-console.error(e);
-$("status").textContent="Unable to verify administrator access: "+e.message;
+
+w.document.write(`
+
+<html>
+<head>
+<title>${safe(title)}</title>
+
+<style>
+body{font-family:Arial;padding:30px;color:#17243b}
+h1{color:#092b52}
+.line{padding:10px;border-bottom:1px solid #ddd}
+</style>
+
+</head>
+
+<body>
+
+<h1>NAKAMI FRIENDS SENIOUR SCHOOL</h1>
+
+<p>HADI KILELE</p>
+
+<h2>${safe(title)}</h2>
+
+${fields.map(([k,v])=>
+`<div class="line"><b>${safe(k)}:</b> ${safe(v)}</div>`
+).join("")}
+
+<script>
+window.onload=()=>window.print();
+<\/script>
+
+</body>
+</html>
+
+`);
+
+w.document.close();
+
 }
+
+
+/* FIREBASE AUTHENTICATION AND SESSION VERIFICATION */
+
+async function startAdminDashboard(){
+
+try{
+
+// Use the same browser login persistence as login.html.
+await setPersistence(auth,browserLocalPersistence);
+
+onAuthStateChanged(auth,async user=>{
+
+if(!user){
+
+$("status").style.display="block";
+
+$("status").innerHTML=`
+<p>Your Firebase login session was not detected.</p>
+<p style="margin-top:12px">
+<a href="/login.html" style="color:#1268b3;font-weight:bold">
+Return to ADMIN Login
+</a>
+</p>
+`;
+
+console.error("ADMIN AUTH ERROR: No signed-in Firebase user detected.");
+
+return;
+
+}
+
+currentUser=user;
+
+try{
+
+const profile=await getDoc(doc(db,"users",user.uid));
+
+if(!profile.exists()){
+
+$("status").textContent=
+"Administrator profile not found. Check the users document ID in Firestore.";
+
+console.error("ADMIN ERROR: Administrator profile does not exist.");
+
+return;
+
+}
+
+const data=profile.data();
+
+if(
+
+String(data.role||"").toUpperCase()!=="ADMIN" ||
+
+data.active!==true ||
+
+String(data.email||"").trim().toLowerCase()!==
+(user.email||"").trim().toLowerCase()
+
+){
+
+await signOut(auth);
+
+$("status").textContent=
+"Access denied. This account is not an active administrator or the profile email does not match.";
+
+return;
+
+}
+
+// Administrator verified successfully.
+
+$("adminEmail").textContent=user.email||"Administrator";
+
+$("status").style.display="none";
+
+$("dashboard").style.display="flex";
+
+await loadProfile();
+
+await loadOverview();
+
+}catch(error){
+
+console.error("ADMIN PROFILE VERIFICATION ERROR:",error);
+
+$("status").style.display="block";
+
+$("status").textContent=
+"Unable to verify administrator access: "+error.message;
+
+}
+
 });
 
+}catch(error){
+
+console.error("FIREBASE SESSION ERROR:",error);
+
+$("status").style.display="block";
+
+$("status").textContent=
+"Unable to initialise Firebase login persistence: "+error.message;
+
+}
+
+}
+
+startAdminDashboard();
+
+
+/* LOGOUT */
+
 $("logoutBtn").addEventListener("click",async()=>{
-try{await signOut(auth);window.location.replace("/login.html");}
-catch(e){alert(e.message);}
+
+try{
+
+await signOut(auth);
+
+window.location.replace("/login.html");
+
+}catch(e){
+
+alert(e.message);
+
+}
+
 });
+
 </script>
+
 </body>
 </html>
