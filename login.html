@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ADMIN Login | Nakami Friends School</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -15,37 +14,28 @@ min-height:100vh;
 display:flex;
 align-items:center;
 justify-content:center;
-padding:20px;
+padding:20px
 }
 .login-box{
-background:white;
+background:#fff;
 width:100%;
 max-width:420px;
 padding:35px;
 border-radius:14px;
-box-shadow:0 15px 45px rgba(0,0,0,.2);
+box-shadow:0 15px 45px rgba(0,0,0,.2)
 }
-h1{color:#092b52;text-align:center;margin-bottom:8px}
-.subtitle{text-align:center;color:#666;margin-bottom:25px}
+h1{text-align:center;color:#092b52;margin-bottom:8px}
+.subtitle{text-align:center;color:#777;margin-bottom:25px}
 label{display:block;font-weight:bold;margin:15px 0 7px;color:#092b52}
 input{
-width:100%;
-padding:13px;
-border:1px solid #ccc;
-border-radius:7px;
-font-size:15px;
+width:100%;padding:13px;border:1px solid #ccc;
+border-radius:7px;font-size:15px
 }
 button{
-width:100%;
-padding:14px;
-margin-top:22px;
-background:#092b52;
-color:white;
-border:0;
-border-radius:7px;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
+width:100%;padding:14px;margin-top:22px;
+background:#092b52;color:#fff;border:0;
+border-radius:7px;font-size:16px;font-weight:bold;
+cursor:pointer
 }
 button:disabled{opacity:.6;cursor:not-allowed}
 #message{margin-top:17px;text-align:center;font-size:14px;line-height:1.5}
@@ -53,12 +43,11 @@ button:disabled{opacity:.6;cursor:not-allowed}
 a{color:#174a78}
 </style>
 </head>
-
 <body>
 
 <div class="login-box">
 <h1>NAKAMI FRIENDS</h1>
-<p class="subtitle">ADMINISTRATOR LOGIN</p>
+<p class="subtitle">Administrator Secure Login</p>
 
 <form id="loginForm">
 <label for="email">Email Address</label>
@@ -67,11 +56,10 @@ a{color:#174a78}
 <label for="password">Password</label>
 <input type="password" id="password" required autocomplete="current-password">
 
-<button type="submit" id="loginButton">LOGIN TO DASHBOARD</button>
+<button type="submit" id="loginButton">ADMIN LOGIN</button>
 </form>
 
 <div id="message" role="status"></div>
-
 <p class="back"><a href="/index.html">Back to School Website</a></p>
 </div>
 
@@ -105,66 +93,62 @@ appId: "1:643103836630:web:3db8c49d3912b1600e3c77",
 measurementId: "G-TZNVT0EFQ0"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const form = document.getElementById("loginForm");
-const message = document.getElementById("message");
-const button = document.getElementById("loginButton");
+const form=document.getElementById("loginForm");
+const message=document.getElementById("message");
+const button=document.getElementById("loginButton");
 
-form.addEventListener("submit", async function(event){
+form.addEventListener("submit",async(event)=>{
 event.preventDefault();
 
-const email = document.getElementById("email").value.trim();
-const password = document.getElementById("password").value;
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
 
-button.disabled = true;
-button.textContent = "VERIFYING...";
-message.style.color = "#174a78";
-message.textContent = "Checking your administrator account...";
+button.disabled=true;
+button.textContent="VERIFYING...";
+message.style.color="#174a78";
+message.textContent="Checking administrator account...";
 
-try {
+try{
 await setPersistence(auth,browserLocalPersistence);
 
-const result = await signInWithEmailAndPassword(auth,email,password);
-const user = result.user;
+const result=await signInWithEmailAndPassword(auth,email,password);
+const user=result.user;
 
-const profileRef = doc(db,"users",user.uid);
-const profile = await getDoc(profileRef);
+const profile=await getDoc(doc(db,"users",user.uid));
 
 if(!profile.exists()){
 await signOut(auth);
-throw new Error("No school profile found for this account. Check that the Firestore document ID matches the user's Firebase UID.");
+throw new Error("No school profile found. Check that the Firestore users document ID matches the Firebase Authentication UID.");
 }
 
-const data = profile.data();
+const data=profile.data();
 
 if(
-data.role !== "ADMIN" ||
-data.active !== true ||
-data.email !== user.email
+data.role!=="ADMIN" ||
+data.active!==true ||
+data.email!==user.email
 ){
 await signOut(auth);
 throw new Error("Access denied. This account is not an active ADMIN account.");
 }
 
-message.style.color = "green";
-message.textContent = "ADMIN verified. Opening dashboard...";
+message.style.color="green";
+message.textContent="ADMIN verified. Opening dashboard...";
 
 window.location.replace("/admin.html");
 
-} catch(error) {
+}catch(error){
 console.error("ADMIN LOGIN ERROR:",error);
-
-message.style.color = "#b00020";
-message.textContent = error.message;
-
-button.disabled = false;
-button.textContent = "LOGIN TO DASHBOARD";
+message.style.color="#b00020";
+message.textContent=error.message;
+button.disabled=false;
+button.textContent="ADMIN LOGIN";
 }
 });
 </script>
-
 </body>
 </html>
