@@ -5,8 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ADMIN Login | Nakami Friends School</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+box-sizing:border-box;
+margin:0;
+padding:0
+}
+
 body{
 font-family:Arial,sans-serif;
 background:linear-gradient(135deg,#092b52,#174a78);
@@ -16,6 +22,7 @@ align-items:center;
 justify-content:center;
 padding:20px
 }
+
 .login-box{
 background:#fff;
 width:100%;
@@ -24,64 +31,169 @@ padding:35px;
 border-radius:14px;
 box-shadow:0 15px 45px rgba(0,0,0,.2)
 }
-h1{text-align:center;color:#092b52;margin-bottom:8px}
-.subtitle{text-align:center;color:#777;margin-bottom:25px}
-label{display:block;font-weight:bold;margin:15px 0 7px;color:#092b52}
-input{
-width:100%;padding:13px;border:1px solid #ccc;
-border-radius:7px;font-size:15px
+
+h1{
+text-align:center;
+color:#092b52;
+margin-bottom:8px
 }
+
+.subtitle{
+text-align:center;
+color:#777;
+margin-bottom:25px
+}
+
+label{
+display:block;
+font-weight:bold;
+margin:15px 0 7px;
+color:#092b52
+}
+
+input{
+width:100%;
+padding:13px;
+border:1px solid #ccc;
+border-radius:7px;
+font-size:15px
+}
+
 button{
-width:100%;padding:14px;margin-top:22px;
-background:#092b52;color:#fff;border:0;
-border-radius:7px;font-size:16px;font-weight:bold;
+width:100%;
+padding:14px;
+margin-top:22px;
+background:#092b52;
+color:#fff;
+border:0;
+border-radius:7px;
+font-size:16px;
+font-weight:bold;
 cursor:pointer
 }
-button:disabled{opacity:.6;cursor:not-allowed}
-#message{margin-top:17px;text-align:center;font-size:14px;line-height:1.5}
-.back{text-align:center;margin-top:20px}
-a{color:#174a78}
+
+button:disabled{
+opacity:.6;
+cursor:not-allowed
+}
+
+#message{
+margin-top:17px;
+text-align:center;
+font-size:14px;
+line-height:1.5
+}
+
+.forgot{
+text-align:right;
+margin-top:13px
+}
+
+.forgot a{
+color:#174a78;
+font-size:14px;
+font-weight:bold;
+text-decoration:none
+}
+
+.forgot a:hover{
+text-decoration:underline
+}
+
+.back{
+text-align:center;
+margin-top:22px
+}
+
+a{
+color:#174a78
+}
+
+.footer{
+text-align:center;
+font-size:12px;
+color:#888;
+margin-top:25px
+}
 </style>
 </head>
+
 <body>
 
 <div class="login-box">
+
 <h1>NAKAMI FRIENDS</h1>
+
 <p class="subtitle">Administrator Secure Login</p>
 
 <form id="loginForm">
+
 <label for="email">Email Address</label>
-<input type="email" id="email" required autocomplete="username">
+
+<input
+type="email"
+id="email"
+required
+autocomplete="username"
+placeholder="Enter administrator email"
+>
 
 <label for="password">Password</label>
-<input type="password" id="password" required autocomplete="current-password">
 
-<button type="submit" id="loginButton">ADMIN LOGIN</button>
+<input
+type="password"
+id="password"
+required
+autocomplete="current-password"
+placeholder="Enter your password"
+>
+
+<div class="forgot">
+<a href="#" id="forgotPassword">Forgot Password?</a>
+</div>
+
+<button type="submit" id="loginButton">
+ADMIN LOGIN
+</button>
+
 </form>
 
-<div id="message" role="status"></div>
-<p class="back"><a href="/index.html">Back to School Website</a></p>
+<div id="message" role="status" aria-live="polite"></div>
+
+<p class="back">
+<a href="/index.html">Back to School Website</a>
+</p>
+
+<p class="footer">
+NAKAMI FRIENDS SENIOUR SCHOOL<br>
+HADI KILELE
+</p>
+
 </div>
 
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
 getAuth,
 signInWithEmailAndPassword,
 signOut,
 setPersistence,
-browserLocalPersistence
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+browserLocalPersistence,
+sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
 getFirestore,
 doc,
 getDoc
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
 apiKey: "AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
@@ -93,62 +205,203 @@ appId: "1:643103836630:web:3db8c49d3912b1600e3c77",
 measurementId: "G-TZNVT0EFQ0"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
 
-const form=document.getElementById("loginForm");
-const message=document.getElementById("message");
-const button=document.getElementById("loginButton");
+/* INITIALIZE FIREBASE */
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+
+/* PAGE ELEMENTS */
+
+const form = document.getElementById("loginForm");
+
+const emailInput = document.getElementById("email");
+
+const passwordInput = document.getElementById("password");
+
+const message = document.getElementById("message");
+
+const button = document.getElementById("loginButton");
+
+const forgotLink = document.getElementById("forgotPassword");
+
+
+/* DISPLAY MESSAGE */
+
+function showMessage(text,color="#174a78"){
+
+message.style.color=color;
+
+message.textContent=text;
+
+}
+
+
+/* ADMIN LOGIN */
 
 form.addEventListener("submit",async(event)=>{
+
 event.preventDefault();
 
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
+const email=emailInput.value.trim();
+
+const password=passwordInput.value;
 
 button.disabled=true;
+
 button.textContent="VERIFYING...";
-message.style.color="#174a78";
-message.textContent="Checking administrator account...";
+
+showMessage("Checking administrator account...");
 
 try{
+
 await setPersistence(auth,browserLocalPersistence);
 
-const result=await signInWithEmailAndPassword(auth,email,password);
+const result=await signInWithEmailAndPassword(
+auth,
+email,
+password
+);
+
 const user=result.user;
 
-const profile=await getDoc(doc(db,"users",user.uid));
+
+/* VERIFY FIRESTORE ADMIN PROFILE */
+
+const profile=await getDoc(
+doc(db,"users",user.uid)
+);
 
 if(!profile.exists()){
+
 await signOut(auth);
-throw new Error("No school profile found. Check that the Firestore users document ID matches the Firebase Authentication UID.");
+
+throw new Error(
+"No school profile found. Check that the Firestore users document ID matches the Firebase Authentication UID."
+);
+
 }
 
 const data=profile.data();
+
+
+/* VERIFY ADMIN ROLE AND STATUS */
 
 if(
 data.role!=="ADMIN" ||
 data.active!==true ||
 data.email!==user.email
 ){
+
 await signOut(auth);
-throw new Error("Access denied. This account is not an active ADMIN account.");
+
+throw new Error(
+"Access denied. This account is not an active ADMIN account."
+);
+
 }
 
-message.style.color="green";
-message.textContent="ADMIN verified. Opening dashboard...";
+
+/* SUCCESS */
+
+showMessage(
+"ADMIN verified. Opening dashboard...",
+"green"
+);
 
 window.location.replace("/admin.html");
 
 }catch(error){
+
 console.error("ADMIN LOGIN ERROR:",error);
-message.style.color="#b00020";
-message.textContent=error.message;
+
+showMessage(
+error.message || "Login failed. Please try again.",
+"#b00020"
+);
+
 button.disabled=false;
+
 button.textContent="ADMIN LOGIN";
+
 }
+
 });
+
+
+/* FORGOT PASSWORD */
+
+forgotLink.addEventListener("click",async(event)=>{
+
+event.preventDefault();
+
+const email=emailInput.value.trim();
+
+if(!email){
+
+showMessage(
+"Please enter your email address first.",
+"#b00020"
+);
+
+emailInput.focus();
+
+return;
+
+}
+
+forgotLink.style.pointerEvents="none";
+
+forgotLink.textContent="SENDING...";
+
+showMessage("Sending password reset email...");
+
+try{
+
+await sendPasswordResetEmail(auth,email);
+
+showMessage(
+"If an account exists for this email, Firebase will send a password reset link. Check your inbox and spam folder.",
+"green"
+);
+
+}catch(error){
+
+console.error("PASSWORD RESET ERROR:",error);
+
+let errorMessage="Unable to send password reset email. Please try again.";
+
+if(error.code==="auth/invalid-email"){
+
+errorMessage="Please enter a valid email address.";
+
+}else if(error.code==="auth/too-many-requests"){
+
+errorMessage="Too many attempts. Please wait before trying again.";
+
+}else if(error.code==="auth/network-request-failed"){
+
+errorMessage="Network error. Check your internet connection.";
+
+}
+
+showMessage(errorMessage,"#b00020");
+
+}finally{
+
+forgotLink.style.pointerEvents="auto";
+
+forgotLink.textContent="Forgot Password?";
+
+}
+
+});
+
 </script>
+
 </body>
 </html>
