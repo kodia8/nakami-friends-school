@@ -1,106 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Nakami Friends Senior School | Hadi Kilele</title>
-<meta name="description" content="Welcome to Nakami Friends Senior School, Kitale. Hadi Kilele.">
-
+<meta name="theme-color" content="#092b52">
+<title>Nakami Friends Senior School | Hadi Kilele | Kitale</title>
+<meta name="description" content="Nakami Friends Senior School, Kitale–Kisawai Road. Apply online, track your admission and read school news. Hadi Kilele.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nakami Friends Senior School | Hadi Kilele">
+<meta property="og:description" content="Apply online, track your admission and read the latest school news.">
+<meta property="og:image" content="school-background.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23092b52'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Georgia' font-weight='700' text-anchor='middle' fill='%23e8b94f'%3ENF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"School","name":"Nakami Friends Senior School","slogan":"Hadi Kilele","email":"nakamifriends@gmail.com",
+"address":{"@type":"PostalAddress","streetAddress":"Kitale–Kisawai Road, P.O. Box 3870–30200","addressLocality":"Kitale","addressCountry":"KE"}}
+</script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-:root{
- --navy:#092b52;
- --blue:#1268b3;
- --gold:#e8b94f;
- --white:#fff;
- --light:#f4f7fb;
- --dark:#18283c;
- --muted:#64748b;
- --border:#e1e7ef;
-}
-
+:root{--navy:#092b52;--blue:#1268b3;--gold:#e8b94f;--light:#f4f7fb;--dark:#18283c;--muted:#5b6b80;--border:#e1e7ef}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{font-family:'DM Sans',Arial,sans-serif;background:white;color:var(--dark);line-height:1.7}
+body{font-family:'DM Sans',Arial,sans-serif;background:#fff;color:var(--dark);line-height:1.7}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #6aaee6;outline-offset:2px}
 .container{width:90%;max-width:1200px;margin:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--navy);padding:10px 14px;z-index:20000;font-weight:700}
+.skip:focus{left:8px}
 
-/* LOADING */
-
-#loadingScreen{
- position:fixed;inset:0;background:var(--navy);z-index:9999;
- display:flex;align-items:center;justify-content:center;
- text-align:center;color:white;transition:opacity .5s
-}
+#loadingScreen{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;transition:opacity .5s}
 .loading-content h1{font-family:'Playfair Display',serif;font-size:30px}
 .loading-content p{color:var(--gold);letter-spacing:4px;font-weight:700;margin-top:8px}
 .loading-line{width:150px;height:3px;background:#ffffff35;margin:25px auto 0;overflow:hidden}
-.loading-line span{display:block;width:40%;height:100%;background:var(--gold);animation:loading 1.2s infinite}
-@keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.loading-line span{display:block;width:40%;height:100%;background:var(--gold);animation:ld 1.2s infinite}
+@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 
-/* TOP BAR */
-
-.topbar{background:var(--navy);color:white;padding:8px 0;font-size:12px}
+.topbar{background:var(--navy);color:#fff;padding:8px 0;font-size:12px}
 .topbar-content{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-
-/* HEADER */
-
-header{background:white;position:sticky;top:0;z-index:1000;box-shadow:0 3px 15px #00000012}
+header{background:#fff;position:sticky;top:0;z-index:1000;transition:box-shadow .2s}
+header.scrolled{box-shadow:0 3px 15px #00000018}
 .header-content{display:flex;justify-content:space-between;align-items:center;min-height:82px;gap:20px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-logo{
- width:52px;height:52px;background:var(--navy);color:var(--gold);
- display:flex;align-items:center;justify-content:center;
- font-family:'Playfair Display',serif;font-size:22px;font-weight:800;border-radius:4px
-}
-.brand-text h1{color:var(--navy);font-family:'Playfair Display',serif;font-size:18px;line-height:1.3}
-.brand-text p{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px}
+.brand-logo{width:52px;height:52px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;font-weight:800;border-radius:4px;flex:none}
+.brand-name{color:var(--navy);font-family:'Playfair Display',serif;font-size:18px;line-height:1.3;font-weight:700}
+.brand-motto{color:#a77a0a;font-size:11px;font-weight:800;letter-spacing:3px}
 nav{display:flex;align-items:center;gap:18px}
-nav a{font-size:12px;font-weight:700;color:var(--navy);transition:.2s}
-nav a:hover{color:var(--blue)}
-nav .admin-link{background:var(--navy);color:white;padding:11px 15px;border-radius:4px}
-.menu-toggle{display:none;background:var(--navy);color:white;border:0;padding:10px 13px;border-radius:4px}
+nav a{font-size:12px;font-weight:700;color:var(--navy);transition:color .2s}
+nav a:hover,nav a.active{color:var(--blue)}
+nav .admin-link{background:var(--navy);color:#fff;padding:11px 15px;border-radius:4px}
+.menu-toggle{display:none;background:var(--navy);color:#fff;border:0;padding:10px 13px;border-radius:4px}
 
-/* HERO */
-
-.hero{
- min-height:590px;display:flex;align-items:center;
- background:linear-gradient(90deg,#051c36f0,#051c36a6),url('school-background.jpg') center/cover no-repeat;
- color:white
-}
+.hero{min-height:590px;display:flex;align-items:center;background:linear-gradient(90deg,#051c36f0,#051c36a6),url('school-background.jpg') center/cover no-repeat #092b52;color:#fff}
 .hero-content{max-width:760px;padding:90px 0}
 .hero-label{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:4px;margin-bottom:18px}
-.hero h2{font-family:'Playfair Display',serif;font-size:55px;line-height:1.15;margin-bottom:20px}
-.hero h2 span{color:var(--gold)}
+.hero h1{font-family:'Playfair Display',serif;font-size:55px;line-height:1.15;margin-bottom:20px}
+.hero h1 span{color:var(--gold)}
 .hero p{font-size:17px;color:#e3eaf2;max-width:650px;margin-bottom:28px}
 .hero-buttons{display:flex;flex-wrap:wrap;gap:13px}
-.btn{display:inline-block;border:0;padding:13px 22px;font-size:12px;font-weight:800;letter-spacing:.5px;border-radius:4px;transition:.2s}
+.btn{display:inline-block;border:0;padding:13px 22px;font-size:12px;font-weight:800;letter-spacing:.5px;border-radius:4px;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn-gold{background:var(--gold);color:var(--navy)}
-.btn-white{background:white;color:var(--navy)}
-.btn-navy{background:var(--navy);color:white}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-white{background:#fff;color:var(--navy)}.btn-navy{background:var(--navy);color:#fff}
 
-/* SECTIONS */
-
-.section{padding:75px 0}
-.section-light{background:var(--light)}
+.section{padding:75px 0}.section-light{background:var(--light)}
 .section-heading{text-align:center;max-width:720px;margin:0 auto 42px}
-.eyebrow{color:#a77a0a;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.eyebrow{color:#8a6408;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
 .section-heading h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:35px;margin:10px 0}
 .section-heading p{color:var(--muted);font-size:14px}
 .gold-line{width:60px;height:3px;background:var(--gold);margin:15px auto}
 
-/* ABOUT AND TRACKING */
-
-.about-tracking-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
-.about-panel,.tracking-panel{background:white;border:1px solid var(--border);border-radius:6px;padding:28px}
+.about-tracking-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.about-panel,.tracking-panel{background:#fff;border:1px solid var(--border);border-radius:6px;padding:28px}
 .about-image{height:220px;margin-bottom:22px;overflow:hidden;background:var(--light)}
 .about-image img{width:100%;height:100%;object-fit:cover}
 .about-panel h2,.tracking-panel h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:28px;line-height:1.3;margin:12px 0 16px}
@@ -108,216 +82,149 @@ nav .admin-link{background:var(--navy);color:white;padding:11px 15px;border-radi
 .about-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .tracking-panel{border-top:4px solid var(--gold)}
 .tracking-panel label{display:block;color:var(--navy);font-weight:800;font-size:12px;margin:15px 0 7px}
-.tracking-panel input{width:100%;padding:13px;border:1px solid #ccd5e0;border-radius:4px;font-size:15px;text-transform:uppercase;margin-bottom:14px}
+.tracking-panel input{width:100%;padding:13px;border:1px solid #ccd5e0;border-radius:4px;font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
 .tracking-panel button{width:100%}
 .tracking-result{display:none;margin-top:20px;padding:18px;border:1px solid var(--border);border-radius:5px;background:var(--light)}
 .tracking-result h3{color:var(--navy);margin-bottom:12px}
-.tracking-result p{margin-bottom:8px;overflow-wrap:anywhere}
+.tracking-result p{margin-bottom:8px;overflow-wrap:anywhere;color:var(--dark)}
 .tracking-status{display:inline-block;padding:4px 10px;background:#e4ebf4;color:var(--navy);font-weight:800;border-radius:4px}
-.tracking-error{color:#a32626;font-size:13px;margin-top:12px}
-
-/* CARDS */
+.tracking-status.ACCEPTED{background:#d9f5e5;color:#12683a}.tracking-status.DENIED{background:#fde2e2;color:#a12626}.tracking-status.PENDING{background:#fff2cc;color:#8a5a00}
+.tracking-error{color:#a32626;font-size:13px;margin-top:4px;min-height:18px}
 
 .features-grid,.facility-grid,.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.feature-card{padding:27px;background:white;border:1px solid var(--border);border-bottom:3px solid var(--gold)}
+.feature-card{padding:27px;background:#fff;border:1px solid var(--border);border-bottom:3px solid var(--gold)}
 .feature-card h3,.facility-card h3{color:var(--navy);font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px}
 .feature-card p,.facility-card p{color:var(--muted);font-size:13px}
-.facility-card{background:white;border:1px solid var(--border);padding:25px}
+.facility-card{background:#fff;border:1px solid var(--border);padding:25px}
 
-/* ACHIEVEMENTS */
-
-.achievement-band{background:var(--navy);color:white;padding:55px 0}
+.achievement-band{background:var(--navy);color:#fff;padding:55px 0}
 .achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;text-align:center}
-.achievement-item{padding:15px}
 .achievement-item h3{font-family:'Playfair Display',serif;color:var(--gold);font-size:24px;margin-bottom:8px}
 .achievement-item p{color:#d9e4ef;font-size:13px}
 
-/* GALLERY */
-
-.gallery-card{background:white;border:1px solid var(--border);overflow:hidden}
-.gallery-card img{width:100%;height:250px;object-fit:cover;display:block;transition:.4s}
+.gallery-card{background:#fff;border:1px solid var(--border);overflow:hidden}
+.gallery-card img{width:100%;height:250px;object-fit:cover;display:block;transition:transform .4s;background:var(--light)}
 .gallery-card:hover img{transform:scale(1.04)}
-.gallery-caption{padding:16px}
-.gallery-caption h3{color:var(--navy);font-size:15px}
-.gallery-caption p{color:var(--muted);font-size:12px}
-
-/* ANNOUNCEMENTS */
+.gallery-caption{padding:16px}.gallery-caption h3{color:var(--navy);font-size:15px}.gallery-caption p{color:var(--muted);font-size:12px}
 
 .announcement-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.announcement-card{background:white;border:1px solid var(--border);border-left:4px solid var(--gold);padding:22px}
+.announcement-card{background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);padding:22px}
 .announcement-card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
 .announcement-card p{color:var(--muted);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.announcement-date{color:#a77a0a;font-size:11px;font-weight:800;margin-bottom:8px}
+.announcement-date{color:#8a6408;font-size:11px;font-weight:800;margin-bottom:8px}
 .announcement-category{font-size:10px;color:var(--blue);font-weight:800;text-transform:uppercase;margin-bottom:5px}
-.empty-message{text-align:center;color:var(--muted);padding:25px;background:white;border:1px solid var(--border);grid-column:1/-1}
+.empty-message{text-align:center;color:var(--muted);padding:25px;background:#fff;border:1px solid var(--border);grid-column:1/-1}
 
-/* EVENTS AND OTHER SECTIONS */
-
-.events-box{background:white;border:1px solid var(--border);border-top:4px solid var(--gold);padding:30px;max-width:850px;margin:auto;text-align:center}
+.events-box{background:#fff;border:1px solid var(--border);border-top:4px solid var(--gold);padding:30px;max-width:850px;margin:auto;text-align:center}
 .events-box h3{color:var(--navy);font-family:'Playfair Display',serif;font-size:23px;margin-bottom:10px}
 .events-box p{color:var(--muted);font-size:14px}
-.admissions-banner{
- background:linear-gradient(90deg,#092b52f5,#092b52d4),url('school-background.jpg') center/cover;
- padding:65px 20px;color:white;text-align:center
-}
-.admissions-banner h2{font-family:'Playfair Display',serif;font-size:35px;margin-bottom:12px}
+.admissions-banner{background:linear-gradient(90deg,#092b52f5,#092b52d4),url('school-background.jpg') center/cover #092b52;padding:65px 20px;color:#fff;text-align:center}
+.admissions-banner .eyebrow{color:var(--gold)}
+.admissions-banner h2{font-family:'Playfair Display',serif;font-size:35px;margin:8px 0 12px}
 .admissions-banner p{max-width:650px;margin:0 auto 22px;color:#e1e9f2;font-size:14px}
-.download-box{background:white;border:1px solid var(--border);padding:25px;text-align:center}
-.download-box h3{color:var(--navy);margin-bottom:8px}
-.download-box p{color:var(--muted);font-size:13px}
+.admissions-banner .btn{margin:4px}
+.download-box{background:#fff;border:1px solid var(--border);padding:25px;text-align:center}
+.download-box h3{color:var(--navy);margin-bottom:8px}.download-box p{color:var(--muted);font-size:13px}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.contact-card{background:white;padding:28px;border:1px solid var(--border)}
+.contact-card{background:#fff;padding:28px;border:1px solid var(--border)}
 .contact-card h3{color:var(--navy);font-family:'Playfair Display',serif;font-size:23px;margin-bottom:16px}
 .contact-card p{color:var(--muted);font-size:14px;margin-bottom:12px}
-.contact-card strong{color:var(--navy)}
-.contact-card a{color:var(--blue);font-weight:700}
+.contact-card strong{color:var(--navy)}.contact-card a:not(.btn){color:var(--blue);font-weight:700}
 
-/* FOOTER */
-
-footer{background:#061d38;color:white;padding:45px 0 20px}
+footer{background:#061d38;color:#fff;padding:45px 0 20px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;margin-bottom:35px}
 .footer-column h3{color:var(--gold);font-family:'Playfair Display',serif;margin-bottom:15px;font-size:19px}
 .footer-column p,.footer-column a{display:block;color:#c6d2df;font-size:13px;margin-bottom:9px}
 .footer-column a:hover{color:var(--gold)}
 .footer-bottom{border-top:1px solid #ffffff25;padding-top:18px;text-align:center;color:#aebdce;font-size:12px}
+#toTop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:18px;display:none;z-index:900;box-shadow:0 4px 14px #0003}
+#toTop.show{display:block}
+noscript .ns{background:#fff7e0;color:#7a5200;text-align:center;padding:10px;font-size:13px}
 
-/* MOBILE */
-
-@media(max-width:1050px){
- nav{gap:11px}
- nav a{font-size:11px}
-}
-
+@media(max-width:1050px){nav{gap:11px}nav a{font-size:11px}}
 @media(max-width:850px){
  .menu-toggle{display:block}
- nav{
-  display:none;position:absolute;top:82px;left:0;right:0;background:white;
-  padding:20px 5%;box-shadow:0 8px 15px #0000001a;
-  flex-direction:column;align-items:stretch;gap:0
- }
+ nav{display:none;position:absolute;top:82px;left:0;right:0;background:#fff;padding:20px 5%;box-shadow:0 8px 15px #0000001a;flex-direction:column;align-items:stretch;gap:0}
  nav.show{display:flex}
  nav a{padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
  nav .admin-link{margin-top:10px;text-align:center}
  .about-tracking-grid,.contact-grid{grid-template-columns:1fr}
  .features-grid,.facility-grid,.gallery-grid{grid-template-columns:repeat(2,1fr)}
- .hero h2{font-size:43px}
- .footer-grid{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:43px}.footer-grid{grid-template-columns:1fr 1fr}
 }
-
 @media(max-width:550px){
- .container{width:92%}
- .topbar-content{justify-content:center;text-align:center}
- .brand-text h1{font-size:14px}
- .brand-logo{width:43px;height:43px}
- .hero{min-height:510px}
- .hero h2{font-size:36px}
- .hero p{font-size:14px}
- .section{padding:55px 0}
- .section-heading h2{font-size:28px}
+ .container{width:92%}.topbar-content{justify-content:center;text-align:center}
+ .brand-name{font-size:14px}.brand-logo{width:43px;height:43px}
+ .hero{min-height:510px}.hero h1{font-size:36px}.hero p{font-size:14px}
+ .section{padding:55px 0}.section-heading h2{font-size:28px}
  .features-grid,.facility-grid,.gallery-grid,.announcement-list,.achievement-grid,.footer-grid{grid-template-columns:1fr}
- .about-panel,.tracking-panel{padding:20px}
- .admissions-banner h2{font-size:28px}
- .gallery-card img{height:230px}
+ .about-panel,.tracking-panel{padding:20px}.admissions-banner h2{font-size:28px}.gallery-card img{height:230px}
 }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media print{.topbar,header,#toTop,#loadingScreen{display:none}}
 </style>
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to main content</a>
+<noscript><div class="ns">Please turn on JavaScript to use admission tracking and see school announcements.</div></noscript>
 
-<div id="loadingScreen">
- <div class="loading-content">
-  <h1>NAKAMI FRIENDS</h1>
-  <p>HADI KILELE</p>
-  <div class="loading-line"><span></span></div>
- </div>
-</div>
+<div id="loadingScreen"><div class="loading-content"><h1>NAKAMI FRIENDS</h1><p>HADI KILELE</p><div class="loading-line"><span></span></div></div></div>
 
-<div class="topbar">
- <div class="container topbar-content">
-  <span>KITALE–KISAWAI ROAD</span>
-  <span>P.O. BOX 3870–30200, KITALE</span>
- </div>
-</div>
+<div class="topbar"><div class="container topbar-content"><span>KITALE–KISAWAI ROAD</span><span>P.O. BOX 3870–30200, KITALE</span></div></div>
 
-<header>
+<header id="siteHeader">
  <div class="container header-content">
-  <a href="index.html" class="brand">
-   <div class="brand-logo">NF</div>
-   <div class="brand-text">
-    <h1>NAKAMI FRIENDS SENIOR SCHOOL</h1>
-    <p>HADI KILELE</p>
-   </div>
+  <a href="index.html" class="brand" aria-label="Nakami Friends Senior School home">
+   <div class="brand-logo" aria-hidden="true">NF</div>
+   <div><div class="brand-name">NAKAMI FRIENDS SENIOR SCHOOL</div><div class="brand-motto">HADI KILELE</div></div>
   </a>
-
-  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">MENU</button>
-
-  <nav id="navigation">
-   <a href="#home">Home</a>
-   <a href="#about">About</a>
-   <a href="#tracking">Admission Tracking</a>
-   <a href="#facilities">Facilities</a>
-   <a href="#gallery">Gallery</a>
-   <a href="#announcements">News</a>
-   <a href="#admissions">Admissions</a>
-   <a href="#contact">Contact</a>
-   <a href="login.html" class="admin-link">ADMIN LOGIN</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">MENU</button>
+  <nav id="navigation" aria-label="Main">
+   <a href="#home">Home</a><a href="#about">About</a><a href="#tracking">Admission Tracking</a><a href="#facilities">Facilities</a>
+   <a href="#gallery">Gallery</a><a href="#announcements">News</a><a href="#admissions">Admissions</a><a href="#contact">Contact</a>
+   <a href="login.html" class="admin-link" rel="nofollow">ADMIN LOGIN</a>
   </nav>
  </div>
 </header>
 
+<main id="main">
 <section class="hero" id="home">
- <div class="container">
-  <div class="hero-content">
-   <div class="hero-label">WELCOME TO NAKAMI FRIENDS SENIOR SCHOOL</div>
-   <h2>Education for Excellence. <span>Building Tomorrow.</span></h2>
-   <p>We are committed to creating a supportive learning environment where learners develop knowledge, discipline, confidence and responsibility for a better future.</p>
-   <div class="hero-buttons">
-    <a href="application.html" class="btn btn-gold">APPLY FOR ADMISSION</a>
-    <a href="#about" class="btn btn-white">DISCOVER OUR SCHOOL</a>
-   </div>
-  </div>
- </div>
+ <div class="container"><div class="hero-content">
+  <div class="hero-label">WELCOME TO NAKAMI FRIENDS SENIOR SCHOOL</div>
+  <h1>Education for Excellence. <span>Building Tomorrow.</span></h1>
+  <p>We are committed to creating a supportive learning environment where learners develop knowledge, discipline, confidence and responsibility for a better future.</p>
+  <div class="hero-buttons"><a href="application.html" class="btn btn-gold">APPLY FOR ADMISSION</a><a href="#about" class="btn btn-white">DISCOVER OUR SCHOOL</a></div>
+ </div></div>
 </section>
 
 <section class="section section-light">
  <div class="container section-heading">
-  <span class="eyebrow">OUR SCHOOL MOTTO</span>
-  <h2>HADI KILELE</h2>
-  <div class="gold-line"></div>
+  <span class="eyebrow">OUR SCHOOL MOTTO</span><h2>HADI KILELE</h2><div class="gold-line"></div>
   <p>Striving for excellence through education, discipline, commitment and personal development.</p>
  </div>
 </section>
 
 <section class="section" id="about">
  <div class="container about-tracking-grid">
-
   <div class="about-panel">
-   <div class="about-image">
-    <img src="school-background.jpg" alt="Nakami Friends Senior School" onerror="this.style.display='none'">
-   </div>
+   <div class="about-image"><img src="school-background.jpg" alt="Nakami Friends Senior School" onerror="this.style.display='none'"></div>
    <span class="eyebrow">ABOUT OUR SCHOOL</span>
    <h2>Building a Strong Foundation for the Future</h2>
    <p>Nakami Friends Senior School is committed to providing quality education in a supportive and organised learning environment.</p>
    <p>We encourage learners to develop knowledge, discipline, confidence, responsibility and positive values that prepare them for the future.</p>
-   <div class="about-links">
-    <a href="#facilities" class="btn btn-navy">OUR FACILITIES</a>
-    <a href="#gallery" class="btn btn-gold">VIEW GALLERY</a>
-   </div>
+   <div class="about-links"><a href="#facilities" class="btn btn-navy">OUR FACILITIES</a><a href="#gallery" class="btn btn-gold">VIEW GALLERY</a></div>
   </div>
 
   <div class="tracking-panel" id="tracking">
    <span class="eyebrow">ADMISSIONS SERVICES</span>
    <h2>Admission Tracking</h2>
-   <p>Already submitted an application? Enter your eight-character reference number below to check its progress.</p>
-
-   <form id="trackingForm">
+   <p>Already submitted an application? Enter your eight-character reference number to check its progress.</p>
+   <form id="trackingForm" novalidate>
     <label for="trackingReference">Application Reference Number</label>
-    <input type="text" id="trackingReference" maxlength="8" minlength="8" placeholder="ENTER YOUR REFERENCE" autocomplete="off" required>
+    <input type="text" id="trackingReference" maxlength="8" placeholder="e.g. K7M2QX9A" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
     <button type="submit" class="btn btn-navy" id="trackingButton">CHECK APPLICATION</button>
    </form>
-
    <div id="trackingError" class="tracking-error" role="alert"></div>
-
    <div id="trackingResult" class="tracking-result" aria-live="polite">
     <h3>Application Information</h3>
     <p><strong>Reference:</strong> <span id="resultReference"></span></p>
@@ -325,500 +232,233 @@ footer{background:#061d38;color:white;padding:45px 0 20px}
     <p><strong>School Message:</strong> <span id="resultMessage"></span></p>
     <p><strong>Reporting Date:</strong> <span id="resultDate"></span></p>
    </div>
-
-   <p>Keep your application reference number safe. Contact the school administration if you need assistance.</p>
+   <p style="margin-top:14px">Keep your reference number safe. Contact the school administration if you need assistance.</p>
   </div>
-
  </div>
 </section>
 
 <section class="section section-light" id="why-us">
  <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">WHY CHOOSE US</span>
-   <h2>Learning Beyond the Classroom</h2>
-   <div class="gold-line"></div>
-   <p>We aim to provide an environment that supports learning, character development and personal growth.</p>
-  </div>
+  <div class="section-heading"><span class="eyebrow">WHY CHOOSE US</span><h2>Learning Beyond the Classroom</h2><div class="gold-line"></div><p>We aim to provide an environment that supports learning, character development and personal growth.</p></div>
   <div class="features-grid">
-   <div class="feature-card">
-    <h3>Quality Learning</h3>
-    <p>Supporting learners through organised teaching and meaningful learning experiences.</p>
-   </div>
-   <div class="feature-card">
-    <h3>Discipline and Values</h3>
-    <p>Encouraging responsibility, respect, integrity and positive behaviour.</p>
-   </div>
-   <div class="feature-card">
-    <h3>Student Development</h3>
-    <p>Promoting confidence, creativity, teamwork and personal responsibility.</p>
-   </div>
+   <div class="feature-card"><h3>Quality Learning</h3><p>Supporting learners through organised teaching and meaningful learning experiences.</p></div>
+   <div class="feature-card"><h3>Discipline and Values</h3><p>Encouraging responsibility, respect, integrity and positive behaviour.</p></div>
+   <div class="feature-card"><h3>Student Development</h3><p>Promoting confidence, creativity, teamwork and personal responsibility.</p></div>
   </div>
  </div>
 </section>
 
 <section class="section" id="facilities">
  <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">OUR FACILITIES</span>
-   <h2>Our Learning Environment</h2>
-   <div class="gold-line"></div>
-   <p>Our school continues to focus on providing an environment that supports learning and student development.</p>
-  </div>
+  <div class="section-heading"><span class="eyebrow">OUR FACILITIES</span><h2>Our Learning Environment</h2><div class="gold-line"></div><p>Our school continues to focus on providing an environment that supports learning and student development.</p></div>
   <div class="facility-grid">
-   <div class="facility-card">
-    <h3>Learning Classrooms</h3>
-    <p>A learning environment designed to support classroom teaching and student participation.</p>
-   </div>
-   <div class="facility-card">
-    <h3>Computer Studies</h3>
-    <p>Opportunities for learners to develop computer knowledge and digital skills.</p>
-   </div>
-   <div class="facility-card">
-    <h3>School Environment</h3>
-    <p>A school setting that encourages responsibility, organisation and positive learning habits.</p>
-   </div>
+   <div class="facility-card"><h3>Learning Classrooms</h3><p>A learning environment designed to support classroom teaching and student participation.</p></div>
+   <div class="facility-card"><h3>Computer Studies</h3><p>Opportunities for learners to develop computer knowledge and digital skills.</p></div>
+   <div class="facility-card"><h3>School Environment</h3><p>A school setting that encourages responsibility, organisation and positive learning habits.</p></div>
   </div>
  </div>
 </section>
 
 <section class="achievement-band" id="achievements">
  <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">OUR COMMITMENT</span>
-   <h2 style="color:white">Working Towards Excellence</h2>
-   <div class="gold-line"></div>
-   <p style="color:#d9e4ef">We value progress, commitment and continuous improvement.</p>
-  </div>
+  <div class="section-heading"><span class="eyebrow" style="color:var(--gold)">OUR COMMITMENT</span><h2 style="color:#fff">Working Towards Excellence</h2><div class="gold-line"></div><p style="color:#d9e4ef">We value progress, commitment and continuous improvement.</p></div>
   <div class="achievement-grid">
-   <div class="achievement-item">
-    <h3>Academic Growth</h3>
-    <p>Encouraging consistent learning and academic progress.</p>
-   </div>
-   <div class="achievement-item">
-    <h3>Student Talent</h3>
-    <p>Supporting learners to discover and develop their abilities.</p>
-   </div>
-   <div class="achievement-item">
-    <h3>Future Focus</h3>
-    <p>Preparing learners for future opportunities and responsibilities.</p>
-   </div>
+   <div class="achievement-item"><h3>Academic Growth</h3><p>Encouraging consistent learning and academic progress.</p></div>
+   <div class="achievement-item"><h3>Student Talent</h3><p>Supporting learners to discover and develop their abilities.</p></div>
+   <div class="achievement-item"><h3>Future Focus</h3><p>Preparing learners for future opportunities and responsibilities.</p></div>
   </div>
  </div>
 </section>
 
 <section class="section section-light" id="gallery">
  <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">SCHOOL GALLERY</span>
-   <h2>Life at Nakami Friends</h2>
-   <div class="gold-line"></div>
-   <p>A collection of school activities, learning experiences and important moments.</p>
-  </div>
+  <div class="section-heading"><span class="eyebrow">SCHOOL GALLERY</span><h2>Life at Nakami Friends</h2><div class="gold-line"></div><p>A collection of school activities, learning experiences and important moments.</p></div>
+  <!-- Tip: save these three photos into an "images" folder in your site so they load from your own site.
+       Each image falls back to the GitHub copy if the local file is missing. -->
   <div class="gallery-grid">
-   <div class="gallery-card">
-    <img src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/principal.jpg.jpeg" alt="Mr Samuel Oriyo" loading="lazy">
-    <div class="gallery-caption">
-     <h3>Mr Samuel Oriyo</h3>
-     <p>School Principal</p>
-    </div>
-   </div>
-   <div class="gallery-card">
-    <img src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/class%20of%202026.jpg.jpeg" alt="Class of 2026" loading="lazy">
-    <div class="gallery-caption">
-     <h3>Class of 2026</h3>
-     <p>School community</p>
-    </div>
-   </div>
-   <div class="gallery-card">
-    <img src="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/computer%20studies%20class%20of%202025.jpg.jpeg" alt="Computer Studies Class of 2025" loading="lazy">
-    <div class="gallery-caption">
-     <h3>Computer Studies Class of 2025</h3>
-     <p>Computer studies learners</p>
-    </div>
-   </div>
+   <div class="gallery-card"><img src="images/principal.jpg" data-fallback="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/principal.jpg.jpeg" alt="Mr Samuel Oriyo, School Principal" loading="lazy"><div class="gallery-caption"><h3>Mr Samuel Oriyo</h3><p>School Principal</p></div></div>
+   <div class="gallery-card"><img src="images/class-of-2026.jpg" data-fallback="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/class%20of%202026.jpg.jpeg" alt="Class of 2026" loading="lazy"><div class="gallery-caption"><h3>Class of 2026</h3><p>School community</p></div></div>
+   <div class="gallery-card"><img src="images/computer-studies-2025.jpg" data-fallback="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/computer%20studies%20class%20of%202025.jpg.jpeg" alt="Computer Studies Class of 2025" loading="lazy"><div class="gallery-caption"><h3>Computer Studies Class of 2025</h3><p>Computer studies learners</p></div></div>
   </div>
  </div>
 </section>
 
 <section class="section" id="announcements">
  <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">LATEST UPDATES</span>
-   <h2>News and Announcements</h2>
-   <div class="gold-line"></div>
-   <p>Official school announcements and important information published by the administration.</p>
-  </div>
-  <div class="announcement-list" id="publicAnnouncements">
-   <div class="empty-message">Loading school announcements...</div>
-  </div>
+  <div class="section-heading"><span class="eyebrow">LATEST UPDATES</span><h2>News and Announcements</h2><div class="gold-line"></div><p>Official school announcements and important information published by the administration.</p></div>
+  <div class="announcement-list" id="publicAnnouncements"><div class="empty-message">Loading school announcements...</div></div>
  </div>
 </section>
 
 <section class="section section-light" id="events">
  <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">SCHOOL CALENDAR</span>
-   <h2>Events and Activities</h2>
-   <div class="gold-line"></div>
-   <p>Stay informed about school activities and important dates.</p>
-  </div>
-  <div class="events-box">
-   <h3>School Events and Activities</h3>
-   <p>Information about upcoming school events and activities will be communicated through official school announcements. Please check this page regularly for updates.</p>
-  </div>
+  <div class="section-heading"><span class="eyebrow">SCHOOL CALENDAR</span><h2>Events and Activities</h2><div class="gold-line"></div><p>Stay informed about school activities and important dates.</p></div>
+  <div class="events-box"><h3>School Events and Activities</h3><p>Information about upcoming school events and activities will be communicated through official school announcements. Please check this page regularly for updates.</p></div>
  </div>
 </section>
 
 <section class="admissions-banner" id="admissions">
  <div class="container">
-  <span class="eyebrow">JOIN OUR SCHOOL</span>
-  <h2>Admissions Are Welcome</h2>
+  <span class="eyebrow">JOIN OUR SCHOOL</span><h2>Admissions Are Welcome</h2>
   <p>Take the next step in your educational journey. Submit an online admission application through our admissions page.</p>
-  <a href="application.html" class="btn btn-gold">APPLY FOR ADMISSION</a>
-  <a href="#tracking" class="btn btn-white">TRACK APPLICATION</a>
+  <a href="application.html" class="btn btn-gold">APPLY FOR ADMISSION</a><a href="#tracking" class="btn btn-white">TRACK APPLICATION</a>
  </div>
 </section>
 
 <section class="section section-light" id="downloads">
  <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">SCHOOL RESOURCES</span>
-   <h2>Download Centre</h2>
-   <div class="gold-line"></div>
-   <p>School documents and resources will be made available here when published by the administration.</p>
-  </div>
-  <div class="download-box">
-   <h3>School Documents</h3>
-   <p>Please contact the school administration for official school documents and information.</p>
-  </div>
+  <div class="section-heading"><span class="eyebrow">SCHOOL RESOURCES</span><h2>Download Centre</h2><div class="gold-line"></div><p>School documents and resources will be made available here when published by the administration.</p></div>
+  <div class="download-box"><h3>School Documents</h3><p>Please contact the school administration for official school documents and information.</p></div>
  </div>
 </section>
 
 <section class="section" id="enquiries">
  <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">GET IN TOUCH</span>
-   <h2>Enquiries</h2>
-   <div class="gold-line"></div>
-   <p>For admission questions, school information and other enquiries, contact the school administration.</p>
-  </div>
+  <div class="section-heading"><span class="eyebrow">GET IN TOUCH</span><h2>Enquiries</h2><div class="gold-line"></div><p>For admission questions, school information and other enquiries, contact the school administration.</p></div>
   <div class="contact-grid">
-   <div class="contact-card">
-    <h3>Admissions Enquiries</h3>
-    <p>For questions about applications, admission requirements and application progress, use the admission application and tracking services on this website.</p>
-    <a href="application.html" class="btn btn-navy">OPEN ADMISSION FORM</a>
-   </div>
-   <div class="contact-card">
-    <h3>General Enquiries</h3>
-    <p>Visit or write to the school using the official location and postal address below.</p>
-    <p><strong>Location:</strong><br>KITALE–KISAWAI ROAD</p>
-    <p><strong>Postal Address:</strong><br>P.O. BOX 3870–30200, KITALE</p>
-    <p><strong>Email:</strong><br><a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a></p>
-   </div>
+   <div class="contact-card"><h3>Admissions Enquiries</h3><p>For questions about applications, admission requirements and application progress, use the admission application and tracking services on this website.</p><a href="application.html" class="btn btn-navy">OPEN ADMISSION FORM</a></div>
+   <div class="contact-card"><h3>General Enquiries</h3><p>Visit or write to the school using the official location and postal address below.</p>
+    <p><strong>Location:</strong><br>KITALE–KISAWAI ROAD</p><p><strong>Postal Address:</strong><br>P.O. BOX 3870–30200, KITALE</p>
+    <p><strong>Email:</strong><br><a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a></p></div>
   </div>
  </div>
 </section>
 
 <section class="section section-light" id="contact">
  <div class="container">
-  <div class="section-heading">
-   <span class="eyebrow">CONTACT INFORMATION</span>
-   <h2>Find Our School</h2>
-   <div class="gold-line"></div>
-   <p>We welcome enquiries from parents, guardians and visitors.</p>
-  </div>
+  <div class="section-heading"><span class="eyebrow">CONTACT INFORMATION</span><h2>Find Our School</h2><div class="gold-line"></div><p>We welcome enquiries from parents, guardians and visitors.</p></div>
   <div class="contact-grid">
-   <div class="contact-card">
-    <h3>School Address</h3>
-    <p><strong>School:</strong><br>NAKAMI FRIENDS SENIOR SCHOOL</p>
-    <p><strong>Location:</strong><br>KITALE–KISAWAI ROAD</p>
-    <p><strong>Postal Address:</strong><br>P.O. BOX 3870–30200, KITALE</p>
-    <a href="https://www.google.com/maps/search/?api=1&query=Kitale-Kisawai+Road+Kenya" target="_blank" rel="noopener" class="btn btn-navy">VIEW LOCATION</a>
-   </div>
-   <div class="contact-card">
-    <h3>School Administration</h3>
-    <p>For official enquiries, admission assistance and school information, please contact or visit the school administration.</p>
-    <p><strong>School Principal:</strong><br>Mr Samuel Oriyo</p>
-    <p><strong>Email:</strong><br><a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a></p>
-    <p><strong>School Motto:</strong><br>HADI KILELE</p>
-   </div>
+   <div class="contact-card"><h3>School Address</h3><p><strong>School:</strong><br>NAKAMI FRIENDS SENIOR SCHOOL</p><p><strong>Location:</strong><br>KITALE–KISAWAI ROAD</p><p><strong>Postal Address:</strong><br>P.O. BOX 3870–30200, KITALE</p>
+    <a href="https://www.google.com/maps/search/?api=1&query=Kitale-Kisawai+Road+Kenya" target="_blank" rel="noopener noreferrer" class="btn btn-navy">VIEW LOCATION</a></div>
+   <div class="contact-card"><h3>School Administration</h3><p>For official enquiries, admission assistance and school information, please contact or visit the school administration.</p>
+    <p><strong>School Principal:</strong><br>Mr Samuel Oriyo</p><p><strong>Email:</strong><br><a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a></p><p><strong>School Motto:</strong><br>HADI KILELE</p></div>
   </div>
  </div>
 </section>
+</main>
 
 <footer>
  <div class="container">
   <div class="footer-grid">
-   <div class="footer-column">
-    <h3>NAKAMI FRIENDS SENIOR SCHOOL</h3>
-    <p>Committed to learning, discipline, responsibility and excellence.</p>
-    <p><strong>HADI KILELE</strong></p>
-    <a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a>
-   </div>
-   <div class="footer-column">
-    <h3>Quick Links</h3>
-    <a href="#home">Home</a>
-    <a href="#about">About Our School</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#announcements">Announcements</a>
-    <a href="#contact">Contact</a>
-   </div>
-   <div class="footer-column">
-    <h3>School Services</h3>
-    <a href="application.html">Online Admissions</a>
-    <a href="#tracking">Admission Tracking</a>
-    <a href="#downloads">Download Centre</a>
-    <a href="login.html">Administrator Login</a>
-   </div>
+   <div class="footer-column"><h3>NAKAMI FRIENDS SENIOR SCHOOL</h3><p>Committed to learning, discipline, responsibility and excellence.</p><p><strong>HADI KILELE</strong></p><a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a></div>
+   <div class="footer-column"><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">About Our School</a><a href="#gallery">Gallery</a><a href="#announcements">Announcements</a><a href="#contact">Contact</a></div>
+   <div class="footer-column"><h3>School Services</h3><a href="application.html">Online Admissions</a><a href="#tracking">Admission Tracking</a><a href="#downloads">Download Centre</a><a href="privacy.html">Privacy Notice</a></div>
   </div>
-  <div class="footer-bottom">
-   <p>&copy; <span id="currentYear"></span> Nakami Friends Senior School. All Rights Reserved.</p>
-  </div>
+  <div class="footer-bottom"><p>&copy; <span id="currentYear"></span> Nakami Friends Senior School. All Rights Reserved.</p></div>
  </div>
 </footer>
+<button id="toTop" aria-label="Back to top">&#8593;</button>
 
 <script>
-const menuToggle=document.getElementById("menuToggle");
-const navigation=document.getElementById("navigation");
+const $=id=>document.getElementById(id);
+const nav=$("navigation"),tog=$("menuToggle");
+function closeNav(){nav.classList.remove("show");tog.setAttribute("aria-expanded","false")}
+tog.addEventListener("click",()=>{const o=nav.classList.toggle("show");tog.setAttribute("aria-expanded",o)});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeNav));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNav()});
+$("currentYear").textContent=new Date().getFullYear();
 
-menuToggle.addEventListener("click",()=>{
- navigation.classList.toggle("show");
+/* Gallery: use own-site image first, fall back to GitHub copy once */
+document.querySelectorAll("img[data-fallback]").forEach(img=>{
+ img.addEventListener("error",()=>{const f=img.dataset.fallback;if(f&&img.src!==f){img.src=f;img.removeAttribute("data-fallback")}});
 });
 
-document.querySelectorAll("#navigation a").forEach(link=>{
- link.addEventListener("click",()=>{
-  navigation.classList.remove("show");
- });
-});
+/* Header shadow, back-to-top, active nav link */
+const header=$("siteHeader"),top=$("toTop");
+addEventListener("scroll",()=>{header.classList.toggle("scrolled",scrollY>10);top.classList.toggle("show",scrollY>600)},{passive:true});
+top.addEventListener("click",()=>scrollTo({top:0}));
+const links=[...nav.querySelectorAll("a[href^='#']")];
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
+ links.forEach(l=>{const s=document.querySelector(l.getAttribute("href"));if(s)io.observe(s)});
+}
 
-document.getElementById("currentYear").textContent=new Date().getFullYear();
-
-window.addEventListener("load",()=>{
- setTimeout(()=>{
-  const loader=document.getElementById("loadingScreen");
-  loader.style.opacity="0";
-  setTimeout(()=>loader.style.display="none",500);
- },500);
-});
+/* Loader: hide when ready, with a failsafe */
+function hideLoader(){const l=$("loadingScreen");l.style.opacity="0";setTimeout(()=>l.style.display="none",500)}
+addEventListener("load",()=>setTimeout(hideLoader,400));
+setTimeout(hideLoader,4000);
 </script>
 
 <script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,getDoc,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 
-import {initializeApp} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
- getFirestore,
- doc,
- getDoc,
- collection,
- query,
- where,
- onSnapshot
-} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-
-/* FIREBASE CONFIGURATION */
-
-const firebaseConfig={
- apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
- authDomain:"nakami-friends-school.firebaseapp.com",
- projectId:"nakami-friends-school",
- storageBucket:"nakami-friends-school.firebasestorage.app",
- messagingSenderId:"643103836630",
- appId:"1:643103836630:web:3db8c49d3912b1600e3c77",
- measurementId:"G-TZNVT0EFQ0"
-};
+const firebaseConfig={apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",authDomain:"nakami-friends-school.firebaseapp.com",projectId:"nakami-friends-school",storageBucket:"nakami-friends-school.firebasestorage.app",messagingSenderId:"643103836630",appId:"1:643103836630:web:3db8c49d3912b1600e3c77",measurementId:"G-TZNVT0EFQ0"};
+/* Paste your reCAPTCHA v3 SITE key (public). Leave as is to skip App Check for now. */
+const RECAPTCHA_SITE_KEY="PASTE_RECAPTCHA_V3_SITE_KEY";
 
 const app=initializeApp(firebaseConfig,"nakamiPublicWebsite");
+if(!RECAPTCHA_SITE_KEY.startsWith("PASTE_")){initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true})}
 const db=getFirestore(app);
+const $=id=>document.getElementById(id);
 
+/* ---------- Admission tracking ---------- */
+const form=$("trackingForm"),input=$("trackingReference"),btn=$("trackingButton"),err=$("trackingError"),res=$("trackingResult");
+let misses=0,blockedUntil=0,lastTry=0;
 
-/* ADMISSION TRACKING */
+input.addEventListener("input",function(){this.value=this.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,"")});
 
-const trackingForm=document.getElementById("trackingForm");
-const trackingInput=document.getElementById("trackingReference");
-const trackingButton=document.getElementById("trackingButton");
-const trackingError=document.getElementById("trackingError");
-const trackingResult=document.getElementById("trackingResult");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ err.textContent="";res.style.display="none";
+ const now=Date.now();
+ if(now<blockedUntil){err.textContent="Too many attempts. Please wait "+Math.ceil((blockedUntil-now)/1000)+" seconds.";return}
+ if(now-lastTry<2000)return;
+ lastTry=now;
 
-trackingForm.addEventListener("submit",async(event)=>{
- event.preventDefault();
+ const ref=input.value.trim().toUpperCase();
+ if(!/^[A-HJ-NP-Z2-9]{8}$/.test(ref)){err.textContent="Enter a valid eight-character reference number.";return}
 
- const reference=trackingInput.value.trim().toUpperCase();
-
- trackingError.textContent="";
- trackingResult.style.display="none";
-
- if(!/^[A-HJ-NP-Z2-9]{8}$/.test(reference)){
-  trackingError.textContent="Enter a valid eight-character application reference number.";
-  return;
- }
-
- trackingButton.disabled=true;
- trackingButton.textContent="CHECKING...";
-
+ btn.disabled=true;btn.textContent="CHECKING...";
  try{
-  const snapshot=await getDoc(doc(db,"admissionTracking",reference));
-
-  if(!snapshot.exists()){
-   trackingError.textContent="No application was found with that reference number.";
+  const snap=await getDoc(doc(db,"admissionTracking",ref));
+  if(!snap.exists()){
+   misses++;
+   if(misses>=3){blockedUntil=Date.now()+30000;misses=0}
+   err.textContent="No application was found with that reference number. Check it and try again.";
    return;
   }
-
-  const data=snapshot.data();
-
-  document.getElementById("resultReference").textContent=data.referenceNumber||reference;
-  document.getElementById("resultStatus").textContent=data.status||"PENDING";
-  document.getElementById("resultMessage").textContent=data.adminMessage||"No additional message from the school yet.";
-  document.getElementById("resultDate").textContent=data.reportingDate||"Not yet provided";
-
-  trackingResult.style.display="block";
-
- }catch(error){
-  console.error("Tracking error:",error);
-  trackingError.textContent="Unable to check the application right now. Please try again later.";
- }finally{
-  trackingButton.disabled=false;
-  trackingButton.textContent="CHECK APPLICATION";
- }
+  misses=0;
+  const d=snap.data(),status=["PENDING","ACCEPTED","DENIED"].includes(d.status)?d.status:"PENDING";
+  $("resultReference").textContent=d.referenceNumber||ref;
+  const st=$("resultStatus");st.textContent=status;st.className="tracking-status "+status;
+  $("resultMessage").textContent=d.adminMessage||"No additional message from the school yet.";
+  $("resultDate").textContent=d.reportingDate?fmt(d.reportingDate):"Not yet provided";
+  res.style.display="block";
+ }catch(ex){
+  console.error("Tracking error:",ex.code||ex.message);
+  err.textContent="Unable to check the application right now. Please try again later.";
+ }finally{btn.disabled=false;btn.textContent="CHECK APPLICATION"}
 });
 
-trackingInput.addEventListener("input",function(){
- this.value=this.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,"");
-});
+/* ---------- Dates ---------- */
+const toDate=v=>{if(!v)return null;if(typeof v.toDate==="function")return v.toDate();const d=new Date(v);return isNaN(d)?null:d};
+const fmt=v=>{const d=toDate(v);return d?d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"School Announcement"};
 
+/* ---------- Announcements (live) ---------- */
+const area=$("publicAnnouncements");
+function note(text){area.replaceChildren();const d=document.createElement("div");d.className="empty-message";d.textContent=text;area.appendChild(d)}
 
-/* ANNOUNCEMENT HELPERS */
-
-function toDate(value){
- if(!value)return null;
-
- if(typeof value.toDate==="function"){
-  return value.toDate();
- }
-
- const date=new Date(value);
- return Number.isNaN(date.getTime())?null:date;
-}
-
-function formatDate(value){
- const date=toDate(value);
-
- if(!date)return "School Announcement";
-
- return date.toLocaleDateString("en-GB",{
-  day:"numeric",
-  month:"long",
-  year:"numeric"
- });
-}
-
-
-/* DISPLAY ANNOUNCEMENTS */
-
-const announcementArea=document.getElementById("publicAnnouncements");
-
-function renderAnnouncements(documents){
-
+function render(docs){
  const now=new Date();
+ const items=docs.map(x=>({id:x.id,...x.data()})).filter(i=>{
+  if(i.status!=="PUBLISHED")return false;
+  const p=toDate(i.publishAt),x=toDate(i.expiresAt);
+  return !(p&&p>now)&&!(x&&x<=now);
+ }).sort((a,b)=>(toDate(b.publishAt||b.createdAt)?.getTime()||0)-(toDate(a.publishAt||a.createdAt)?.getTime()||0));
 
- const published=documents.map(item=>({
-  id:item.id,
-  ...item.data()
- })).filter(item=>{
-
-  if(item.status!=="PUBLISHED")return false;
-
-  const publishDate=toDate(item.publishAt);
-  const expiryDate=toDate(item.expiresAt);
-
-  if(publishDate&&publishDate>now)return false;
-  if(expiryDate&&expiryDate<=now)return false;
-
-  return true;
-
- }).sort((a,b)=>{
-
-  const dateA=toDate(a.createdAt)?.getTime()||0;
-  const dateB=toDate(b.createdAt)?.getTime()||0;
-
-  return dateB-dateA;
-
+ if(!items.length)return note("There are currently no published announcements.");
+ area.replaceChildren();
+ items.forEach(i=>{
+  const c=document.createElement("article");c.className="announcement-card";
+  const mk=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=txt;return n};
+  c.append(mk("div","announcement-date",fmt(i.publishAt||i.createdAt)),mk("div","announcement-category",i.category||"School News"),mk("h3","",i.title||"School Announcement"),mk("p","",i.body||""));
+  area.appendChild(c);
  });
-
- announcementArea.replaceChildren();
-
- if(published.length===0){
-  const empty=document.createElement("div");
-  empty.className="empty-message";
-  empty.textContent="There are currently no published announcements.";
-  announcementArea.appendChild(empty);
-  return;
- }
-
- published.forEach(item=>{
-
-  const card=document.createElement("article");
-  card.className="announcement-card";
-
-  const date=document.createElement("div");
-  date.className="announcement-date";
-  date.textContent=formatDate(item.createdAt);
-
-  const category=document.createElement("div");
-  category.className="announcement-category";
-  category.textContent=item.category||"School News";
-
-  const title=document.createElement("h3");
-  title.textContent=item.title||"School Announcement";
-
-  const body=document.createElement("p");
-
-  /* ADMIN DASHBOARD SAVES ANNOUNCEMENT TEXT IN body */
-
-  body.textContent=item.body||"";
-
-  card.appendChild(date);
-  card.appendChild(category);
-  card.appendChild(title);
-  card.appendChild(body);
-
-  announcementArea.appendChild(card);
-
- });
-
 }
 
-
-/* REAL-TIME FIRESTORE LISTENER */
-
-const announcementsQuery=query(
- collection(db,"announcements"),
- where("status","==","PUBLISHED")
-);
-
-onSnapshot(announcementsQuery,(snapshot)=>{
-
- renderAnnouncements(snapshot.docs);
-
-},(error)=>{
-
- console.error("Public announcements error:",error);
-
- announcementArea.replaceChildren();
-
- const errorBox=document.createElement("div");
- errorBox.className="empty-message";
- errorBox.textContent="School announcements are temporarily unavailable.";
-
- announcementArea.appendChild(errorBox);
-
-});
-
+onSnapshot(query(collection(db,"announcements"),where("status","==","PUBLISHED")),s=>render(s.docs),e=>{console.error("Announcements error:",e.code||e.message);note("School announcements are temporarily unavailable.")});
 </script>
-
 </body>
 </html>
