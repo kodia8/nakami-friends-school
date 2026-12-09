@@ -32,7 +32,9 @@ button{font-family:inherit;cursor:pointer}
 .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--navy);padding:10px 14px;z-index:20000;font-weight:700}
 .skip:focus{left:8px}
 
-#loadingScreen{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;transition:opacity .5s}
+/* Loading screen. The CSS animation at the end hides it after 5 seconds even if JavaScript fails. */
+#loadingScreen{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;transition:opacity .5s;animation:autohide .4s ease 5s forwards}
+@keyframes autohide{to{opacity:0;visibility:hidden}}
 .loading-content h1{font-family:'Playfair Display',serif;font-size:30px}
 .loading-content p{color:var(--gold);letter-spacing:4px;font-weight:700;margin-top:8px}
 .loading-line{width:150px;height:3px;background:#ffffff35;margin:25px auto 0;overflow:hidden}
@@ -160,7 +162,7 @@ noscript .ns{background:#fff7e0;color:#7a5200;text-align:center;padding:10px;fon
  .features-grid,.facility-grid,.gallery-grid,.announcement-list,.achievement-grid,.footer-grid{grid-template-columns:1fr}
  .about-panel,.tracking-panel{padding:20px}.admissions-banner h2{font-size:28px}.gallery-card img{height:230px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.loading-line span{animation:none}}
 @media print{.topbar,header,#toTop,#loadingScreen{display:none}}
 </style>
 </head>
@@ -273,8 +275,7 @@ noscript .ns{background:#fff7e0;color:#7a5200;text-align:center;padding:10px;fon
 <section class="section section-light" id="gallery">
  <div class="container">
   <div class="section-heading"><span class="eyebrow">SCHOOL GALLERY</span><h2>Life at Nakami Friends</h2><div class="gold-line"></div><p>A collection of school activities, learning experiences and important moments.</p></div>
-  <!-- Tip: save these three photos into an "images" folder in your site so they load from your own site.
-       Each image falls back to the GitHub copy if the local file is missing. -->
+  <!-- Tip: save these photos in an "images" folder in your site. Each image falls back to the GitHub copy if the local file is missing. -->
   <div class="gallery-grid">
    <div class="gallery-card"><img src="images/principal.jpg" data-fallback="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/principal.jpg.jpeg" alt="Mr Samuel Oriyo, School Principal" loading="lazy"><div class="gallery-caption"><h3>Mr Samuel Oriyo</h3><p>School Principal</p></div></div>
    <div class="gallery-card"><img src="images/class-of-2026.jpg" data-fallback="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/class%20of%202026.jpg.jpeg" alt="Class of 2026" loading="lazy"><div class="gallery-caption"><h3>Class of 2026</h3><p>School community</p></div></div>
@@ -349,49 +350,78 @@ noscript .ns{background:#fff7e0;color:#7a5200;text-align:center;padding:10px;fon
 </footer>
 <button id="toTop" aria-label="Back to top">&#8593;</button>
 
+<!-- Page behaviour (menu, loader, gallery fallback). Kept separate from the Firebase script so it always runs. -->
 <script>
-const $=id=>document.getElementById(id);
-const nav=$("navigation"),tog=$("menuToggle");
-function closeNav(){nav.classList.remove("show");tog.setAttribute("aria-expanded","false")}
-tog.addEventListener("click",()=>{const o=nav.classList.toggle("show");tog.setAttribute("aria-expanded",o)});
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeNav));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNav()});
-$("currentYear").textContent=new Date().getFullYear();
+(function(){
+ var byId=function(id){return document.getElementById(id)};
+ var nav=byId("navigation"),tog=byId("menuToggle");
 
-/* Gallery: use own-site image first, fall back to GitHub copy once */
-document.querySelectorAll("img[data-fallback]").forEach(img=>{
- img.addEventListener("error",()=>{const f=img.dataset.fallback;if(f&&img.src!==f){img.src=f;img.removeAttribute("data-fallback")}});
-});
+ function closeNav(){nav.classList.remove("show");tog.setAttribute("aria-expanded","false")}
+ tog.addEventListener("click",function(){var open=nav.classList.toggle("show");tog.setAttribute("aria-expanded",String(open))});
+ nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeNav)});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeNav()});
 
-/* Header shadow, back-to-top, active nav link */
-const header=$("siteHeader"),top=$("toTop");
-addEventListener("scroll",()=>{header.classList.toggle("scrolled",scrollY>10);top.classList.toggle("show",scrollY>600)},{passive:true});
-top.addEventListener("click",()=>scrollTo({top:0}));
-const links=[...nav.querySelectorAll("a[href^='#']")];
-if("IntersectionObserver" in window){
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
- links.forEach(l=>{const s=document.querySelector(l.getAttribute("href"));if(s)io.observe(s)});
-}
+ byId("currentYear").textContent=new Date().getFullYear();
 
-/* Loader: hide when ready, with a failsafe */
-function hideLoader(){const l=$("loadingScreen");l.style.opacity="0";setTimeout(()=>l.style.display="none",500)}
-addEventListener("load",()=>setTimeout(hideLoader,400));
-setTimeout(hideLoader,4000);
+ /* Gallery: try the image on this site first, then fall back to the GitHub copy once */
+ document.querySelectorAll("img[data-fallback]").forEach(function(img){
+  img.addEventListener("error",function(){
+   var f=img.getAttribute("data-fallback");
+   if(f){img.removeAttribute("data-fallback");img.src=f}
+  });
+ });
+
+ /* Header shadow and back-to-top button */
+ var siteHeader=byId("siteHeader"),backTop=byId("toTop");
+ window.addEventListener("scroll",function(){
+  siteHeader.classList.toggle("scrolled",window.scrollY>10);
+  backTop.classList.toggle("show",window.scrollY>600);
+ },{passive:true});
+ backTop.addEventListener("click",function(){window.scrollTo({top:0})});
+
+ /* Highlight the menu link for the section on screen */
+ var links=Array.prototype.slice.call(nav.querySelectorAll("a[href^='#']"));
+ if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){
+   entries.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id)})}
+   });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  links.forEach(function(l){var s=document.querySelector(l.getAttribute("href"));if(s)io.observe(s)});
+ }
+
+ /* Loading screen: hide when the page is ready, with a failsafe */
+ function hideLoader(){
+  var l=byId("loadingScreen");
+  l.style.opacity="0";
+  setTimeout(function(){l.style.display="none"},500);
+ }
+ window.addEventListener("load",function(){setTimeout(hideLoader,400)});
+ setTimeout(hideLoader,3500);
+})();
 </script>
 
+<!-- Firebase: admission tracking and live announcements -->
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,doc,getDoc,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 
 const firebaseConfig={apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",authDomain:"nakami-friends-school.firebaseapp.com",projectId:"nakami-friends-school",storageBucket:"nakami-friends-school.firebasestorage.app",messagingSenderId:"643103836630",appId:"1:643103836630:web:3db8c49d3912b1600e3c77",measurementId:"G-TZNVT0EFQ0"};
+
 /* Paste your reCAPTCHA v3 SITE key (public). Leave as is to skip App Check for now. */
 const RECAPTCHA_SITE_KEY="PASTE_RECAPTCHA_V3_SITE_KEY";
 
 const app=initializeApp(firebaseConfig,"nakamiPublicWebsite");
-if(!RECAPTCHA_SITE_KEY.startsWith("PASTE_")){initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true})}
+if(!RECAPTCHA_SITE_KEY.startsWith("PASTE_")){
+ initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});
+}
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
+
+/* ---------- Dates ---------- */
+const toDate=v=>{if(!v)return null;if(typeof v.toDate==="function")return v.toDate();const d=new Date(v);return isNaN(d)?null:d};
+const fmt=v=>{const d=toDate(v);return d?d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"School Announcement"};
 
 /* ---------- Admission tracking ---------- */
 const form=$("trackingForm"),input=$("trackingReference"),btn=$("trackingButton"),err=$("trackingError"),res=$("trackingResult");
@@ -402,6 +432,7 @@ input.addEventListener("input",function(){this.value=this.value.toUpperCase().re
 form.addEventListener("submit",async e=>{
  e.preventDefault();
  err.textContent="";res.style.display="none";
+
  const now=Date.now();
  if(now<blockedUntil){err.textContent="Too many attempts. Please wait "+Math.ceil((blockedUntil-now)/1000)+" seconds.";return}
  if(now-lastTry<2000)return;
@@ -420,7 +451,8 @@ form.addEventListener("submit",async e=>{
    return;
   }
   misses=0;
-  const d=snap.data(),status=["PENDING","ACCEPTED","DENIED"].includes(d.status)?d.status:"PENDING";
+  const d=snap.data();
+  const status=["PENDING","ACCEPTED","DENIED"].includes(d.status)?d.status:"PENDING";
   $("resultReference").textContent=d.referenceNumber||ref;
   const st=$("resultStatus");st.textContent=status;st.className="tracking-status "+status;
   $("resultMessage").textContent=d.adminMessage||"No additional message from the school yet.";
@@ -429,16 +461,27 @@ form.addEventListener("submit",async e=>{
  }catch(ex){
   console.error("Tracking error:",ex.code||ex.message);
   err.textContent="Unable to check the application right now. Please try again later.";
- }finally{btn.disabled=false;btn.textContent="CHECK APPLICATION"}
+ }finally{
+  btn.disabled=false;btn.textContent="CHECK APPLICATION";
+ }
 });
-
-/* ---------- Dates ---------- */
-const toDate=v=>{if(!v)return null;if(typeof v.toDate==="function")return v.toDate();const d=new Date(v);return isNaN(d)?null:d};
-const fmt=v=>{const d=toDate(v);return d?d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"School Announcement"};
 
 /* ---------- Announcements (live) ---------- */
 const area=$("publicAnnouncements");
-function note(text){area.replaceChildren();const d=document.createElement("div");d.className="empty-message";d.textContent=text;area.appendChild(d)}
+
+function note(text){
+ area.replaceChildren();
+ const d=document.createElement("div");
+ d.className="empty-message";d.textContent=text;
+ area.appendChild(d);
+}
+
+function make(tag,cls,text){
+ const n=document.createElement(tag);
+ if(cls)n.className=cls;
+ n.textContent=text;
+ return n;
+}
 
 function render(docs){
  const now=new Date();
@@ -448,17 +491,27 @@ function render(docs){
   return !(p&&p>now)&&!(x&&x<=now);
  }).sort((a,b)=>(toDate(b.publishAt||b.createdAt)?.getTime()||0)-(toDate(a.publishAt||a.createdAt)?.getTime()||0));
 
- if(!items.length)return note("There are currently no published announcements.");
+ if(!items.length){note("There are currently no published announcements.");return}
+
  area.replaceChildren();
  items.forEach(i=>{
-  const c=document.createElement("article");c.className="announcement-card";
-  const mk=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=txt;return n};
-  c.append(mk("div","announcement-date",fmt(i.publishAt||i.createdAt)),mk("div","announcement-category",i.category||"School News"),mk("h3","",i.title||"School Announcement"),mk("p","",i.body||""));
-  area.appendChild(c);
+  const card=document.createElement("article");
+  card.className="announcement-card";
+  card.append(
+   make("div","announcement-date",fmt(i.publishAt||i.createdAt)),
+   make("div","announcement-category",i.category||"School News"),
+   make("h3","",i.title||"School Announcement"),
+   make("p","",i.body||"")
+  );
+  area.appendChild(card);
  });
 }
 
-onSnapshot(query(collection(db,"announcements"),where("status","==","PUBLISHED")),s=>render(s.docs),e=>{console.error("Announcements error:",e.code||e.message);note("School announcements are temporarily unavailable.")});
+onSnapshot(
+ query(collection(db,"announcements"),where("status","==","PUBLISHED")),
+ snapshot=>render(snapshot.docs),
+ error=>{console.error("Announcements error:",error.code||error.message);note("School announcements are temporarily unavailable.")}
+);
 </script>
 </body>
 </html>
