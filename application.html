@@ -1,81 +1,76 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apply for Admission | Nakami Friends Seniour School</title>
-
+<title>Apply for Admission | Nakami Friends Senior School</title>
+<meta name="description" content="Apply online for admission to Nakami Friends Senior School, Kitale.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#092b52;--blue:#1268b3;--gold:#e8b94f}
-body{font-family:Arial,sans-serif;background:#f3f6fa;color:#263448;line-height:1.6}
-header{background:var(--navy);color:white;padding:24px 16px;text-align:center}
+:root{--navy:#092b52;--blue:#1268b3;--gold:#e8b94f;--ink:#263448;--muted:#5b6b80}
+body{font-family:Arial,sans-serif;background:#f3f6fa;color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 16px;text-align:center}
 header h1{font-size:25px;margin-bottom:5px}
-header p{color:#e8b94f;font-size:13px;letter-spacing:1px}
+header p{color:var(--gold);font-size:13px;letter-spacing:1px}
 .container{max-width:850px;margin:35px auto;padding:0 15px}
-.card{background:white;border-radius:10px;padding:28px;box-shadow:0 5px 22px rgba(0,0,0,.07)}
+.card{background:#fff;border-radius:10px;padding:28px;box-shadow:0 5px 22px rgba(0,0,0,.07)}
 .card h2{color:var(--navy);font-size:23px;margin-bottom:8px}
-.intro{color:#66758a;margin-bottom:24px}
+.intro{color:var(--muted);margin-bottom:24px}
 .section-title{color:var(--navy);font-size:17px;border-bottom:2px solid var(--gold);padding-bottom:7px;margin:25px 0 15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{margin-bottom:15px}
 .field.full{grid-column:1/-1}
 label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px;color:#35445a}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5e0;border-radius:6px;font-size:14px;background:white}
-input:focus,select:focus,textarea:focus{outline:2px solid #b9d8f4;border-color:var(--blue)}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5e0;border-radius:6px;font-size:14px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #b9d8f4;border-color:var(--blue)}
 textarea{min-height:100px;resize:vertical}
-button{border:0;border-radius:6px;background:var(--navy);color:white;padding:13px 22px;font-size:15px;font-weight:bold;cursor:pointer}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.consent{display:flex;gap:10px;align-items:flex-start;background:#f6f8fb;border:1px solid #dfe6ef;border-radius:6px;padding:14px}
+.consent input{width:20px;height:20px;margin-top:2px;flex:none}
+.consent label{font-weight:normal;margin:0;font-size:13px}
+.consent a{color:var(--blue)}
+button{border:0;border-radius:6px;background:var(--navy);color:#fff;padding:13px 22px;font-size:15px;font-weight:bold;cursor:pointer}
 button:hover{background:var(--blue)}
 button:disabled{opacity:.6;cursor:not-allowed}
 .submit-area{margin-top:20px}
-.notice{font-size:13px;color:#64748b;margin-top:12px}
+.notice{font-size:13px;color:var(--muted);margin-top:12px}
 #successBox{display:none;margin-top:22px;padding:22px;border:1px solid #b9d9c4;background:#f0faf3;border-radius:8px}
 #successBox h3{color:#176b36;margin-bottom:8px}
-.reference{font-size:25px;font-weight:bold;letter-spacing:3px;color:var(--navy);margin:12px 0}
-.copy-btn{background:#176b36;margin-top:8px}
+.reference{font-size:25px;font-weight:bold;letter-spacing:3px;color:var(--navy);margin:12px 0;user-select:all}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.copy-btn{background:#176b36}
+.print-btn{background:#64748b}
 #errorBox{display:none;color:#a32626;background:#fff0f0;padding:12px;border-radius:6px;margin-top:15px}
-footer{text-align:center;padding:25px 12px;color:#718096;font-size:13px}
-@media(max-width:600px){
- .grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .card{padding:20px}
- header h1{font-size:21px}
-}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:20px}header h1{font-size:21px}}
+@media print{header,footer,.btn-row,.notice{display:none}.card{box-shadow:none}}
 </style>
 </head>
-
 <body>
 
 <header>
- <h1>NAKAMI FRIENDS SENIOUR SCHOOL</h1>
+ <h1>NAKAMI FRIENDS SENIOR SCHOOL</h1>
  <p>HADI KILELE</p>
 </header>
 
 <main class="container">
  <section class="card">
   <h2>Online Admission Application</h2>
-  <p class="intro">
-   Complete the form below to apply for admission. Please provide accurate
-   information. Your application reference number will be displayed after
-   successful submission.
-  </p>
+  <p class="intro">Complete the form to apply for admission. Fields marked * are required. Your reference number is shown after you submit.</p>
 
-  <form id="applicationForm">
+  <form id="applicationForm" novalidate>
 
    <h3 class="section-title">Student Information</h3>
-
    <div class="grid">
     <div class="field full">
      <label for="studentName">Student Full Name *</label>
-     <input id="studentName" name="studentName" required maxlength="100">
+     <input id="studentName" name="studentName" required minlength="2" maxlength="100" autocomplete="off">
     </div>
-
     <div class="field">
      <label for="dob">Date of Birth *</label>
      <input type="date" id="dob" name="dob" required>
     </div>
-
     <div class="field">
      <label for="gender">Gender *</label>
      <select id="gender" name="gender" required>
@@ -84,17 +79,14 @@ footer{text-align:center;padding:25px 12px;color:#718096;font-size:13px}
       <option value="Female">Female</option>
      </select>
     </div>
-
     <div class="field">
      <label for="previousSchool">Previous School *</label>
      <input id="previousSchool" name="previousSchool" required maxlength="150">
     </div>
-
     <div class="field">
      <label for="lastClass">Last Class Attended *</label>
      <input id="lastClass" name="lastClass" required maxlength="50">
     </div>
-
     <div class="field">
      <label for="applyingGrade">Grade Applying For *</label>
      <select id="applyingGrade" name="applyingGrade" required>
@@ -107,74 +99,74 @@ footer{text-align:center;padding:25px 12px;color:#718096;font-size:13px}
    </div>
 
    <h3 class="section-title">Parent or Guardian Information</h3>
-
    <div class="grid">
     <div class="field full">
      <label for="parentName">Parent/Guardian Full Name *</label>
-     <input id="parentName" name="parentName" required maxlength="100">
+     <input id="parentName" name="parentName" required minlength="2" maxlength="100" autocomplete="name">
     </div>
-
     <div class="field">
      <label for="phone">Phone Number *</label>
-     <input id="phone" name="phone" type="tel" required maxlength="25">
+     <input id="phone" name="phone" type="tel" required maxlength="25" autocomplete="tel" placeholder="e.g. 0712 345 678">
+     <p class="hint">Digits, spaces, + ( ) and - only.</p>
     </div>
-
     <div class="field">
-     <label for="email">Email Address</label>
-     <input id="email" name="email" type="email" maxlength="120">
+     <label for="email">Email Address (optional)</label>
+     <input id="email" name="email" type="email" maxlength="120" autocomplete="email">
     </div>
-
     <div class="field full">
      <label for="location">Home Location *</label>
      <input id="location" name="location" required maxlength="150">
     </div>
-
     <div class="field full">
-     <label for="message">Additional Information</label>
-     <textarea id="message" name="message" maxlength="1000"
-      placeholder="Enter any additional information (optional)"></textarea>
+     <label for="message">Additional Information (optional)</label>
+     <textarea id="message" name="message" maxlength="1000"></textarea>
     </div>
+   </div>
+
+   <!-- Honeypot: real people never see or fill this -->
+   <div class="hp" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input id="website" name="website" tabindex="-1" autocomplete="off">
+   </div>
+
+   <div class="consent">
+    <input type="checkbox" id="consent" required>
+    <label for="consent">I am the parent or guardian of this applicant. I consent to the school collecting and using this information to process the admission application. <a href="privacy.html" target="_blank" rel="noopener">Read the privacy notice</a>.</label>
    </div>
 
    <div class="submit-area">
     <button type="submit" id="submitBtn">Submit Application</button>
-    <p class="notice">
-     Please keep your reference number safe. You will need it to check your
-     application status.
-    </p>
+    <p class="notice">Keep your reference number safe. You need it to check your application status.</p>
    </div>
 
    <div id="errorBox" role="alert"></div>
   </form>
 
-  <div id="successBox" aria-live="polite">
+  <div id="successBox" aria-live="polite" tabindex="-1">
    <h3>Application Submitted Successfully</h3>
    <p>Your application has been received. Keep this reference number safe:</p>
    <div class="reference" id="referenceNumber"></div>
-   <button type="button" class="copy-btn" id="copyBtn">Copy Reference Number</button>
-   <p class="notice">Use this reference number on the school's admission tracking page.</p>
+   <div class="btn-row">
+    <button type="button" class="copy-btn" id="copyBtn">Copy Reference Number</button>
+    <button type="button" class="print-btn" onclick="window.print()">Print</button>
+   </div>
+   <p class="notice">Use this number on the admission tracking section of the school website.</p>
   </div>
  </section>
 </main>
 
 <footer>
- P.O. BOX 3870–30200, KITALE | KITALE–KISAWAI ROAD
- <br>NAKAMI FRIENDS SENIOUR SCHOOL
+ P.O. BOX 3870–30200, KITALE | KITALE–KISAWAI ROAD<br>NAKAMI FRIENDS SENIOR SCHOOL
 </footer>
 
 <script type="module">
-import { initializeApp } from
- "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
- getFirestore,
- collection,
- doc,
- getDoc,
- writeBatch,
- serverTimestamp
-} from
- "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+ getFirestore, collection, doc, getDoc, writeBatch, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+ initializeAppCheck, ReCaptchaV3Provider
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 
 const firebaseConfig = {
  apiKey: "AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
@@ -186,88 +178,133 @@ const firebaseConfig = {
  measurementId: "G-TZNVT0EFQ0"
 };
 
+/* Paste your reCAPTCHA v3 SITE key here (public). Leave as is to skip App Check for now. */
+const RECAPTCHA_SITE_KEY = "PASTE_RECAPTCHA_V3_SITE_KEY";
+
 const app = initializeApp(firebaseConfig);
+if (RECAPTCHA_SITE_KEY && !RECAPTCHA_SITE_KEY.startsWith("PASTE_")) {
+ initializeAppCheck(app, {
+  provider: new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),
+  isTokenAutoRefreshEnabled: true
+ });
+}
 const db = getFirestore(app);
 
-const form = document.getElementById("applicationForm");
-const submitBtn = document.getElementById("submitBtn");
-const errorBox = document.getElementById("errorBox");
-const successBox = document.getElementById("successBox");
-const referenceDisplay = document.getElementById("referenceNumber");
+const $ = id => document.getElementById(id);
+const form = $("applicationForm");
+const submitBtn = $("submitBtn");
+const errorBox = $("errorBox");
+const successBox = $("successBox");
+const referenceDisplay = $("referenceNumber");
 
-const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+/* Date of birth: realistic secondary-school range */
+const year = new Date().getFullYear();
+$("dob").min = (year - 25) + "-01-01";
+$("dob").max = (year - 10) + "-12-31";
+
+/* Reference numbers: 8 characters, cryptographically random, no ambiguous letters */
+const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 characters
 
 function generateReference(){
- const randomValues = new Uint8Array(8);
- crypto.getRandomValues(randomValues);
-
- return Array.from(randomValues)
-  .map(value => characters[value % characters.length])
-  .join("");
+ const values = new Uint8Array(8);
+ crypto.getRandomValues(values);
+ return Array.from(values, v => characters[v % 32]).join("");
 }
 
 async function createUniqueReference(){
  for(let attempt = 0; attempt < 5; attempt++){
   const reference = generateReference();
-  const trackingRef = doc(db, "admissionTracking", reference);
-  const existing = await getDoc(trackingRef);
-
-  if(!existing.exists()){
+  try{
+   const existing = await getDoc(doc(db, "admissionTracking", reference));
+   if(!existing.exists()) return reference;
+  }catch(e){
+   // If lookups are restricted, a random 8-character reference is still effectively unique.
    return reference;
   }
  }
- throw new Error("Could not generate a reference number. Please try again.");
+ throw new Error("REFERENCE_FAILED");
 }
 
 function showError(message){
  errorBox.textContent = message;
  errorBox.style.display = "block";
+ errorBox.scrollIntoView({behavior:"smooth", block:"center"});
 }
 
-form.addEventListener("submit", async function(event){
- event.preventDefault();
+const PHONE_RE = /^[+0-9 ()-]{7,25}$/;
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
+function validate(d){
+ if(!d.studentName || d.studentName.length < 2 || !d.dob || !d.gender ||
+    !d.previousSchool || !d.lastClass || !d.applyingGrade ||
+    !d.parentName || d.parentName.length < 2 || !d.phone || !d.location){
+  return "Please complete all required fields.";
+ }
+ if(!DATE_RE.test(d.dob) || d.dob < $("dob").min || d.dob > $("dob").max){
+  return "Please enter a valid date of birth.";
+ }
+ if(!PHONE_RE.test(d.phone)){
+  return "Enter a valid phone number using digits, spaces, + ( ) or -.";
+ }
+ if(d.email && (d.email.length > 120 || !EMAIL_RE.test(d.email))){
+  return "Enter a valid email address or leave it empty.";
+ }
+ if(!$("consent").checked){
+  return "Please tick the consent box to continue.";
+ }
+ return "";
+}
+
+/* Stop accidental double submissions after a refresh */
+if(sessionStorage.getItem("nf_submitted") === "1"){
+ const note = document.createElement("div");
+ note.className = "notice";
+ note.textContent = "You submitted an application in this session. Submit another only for a different student.";
+ form.prepend(note);
+}
+
+let lastSubmit = 0;
+
+form.addEventListener("submit", async event => {
+ event.preventDefault();
  errorBox.style.display = "none";
+
+ // Honeypot filled: pretend success, send nothing
+ if($("website").value){ return; }
+
+ // Basic client-side throttle
+ if(Date.now() - lastSubmit < 5000){ return; }
+ lastSubmit = Date.now();
+
+ const fd = new FormData(form);
+ const data = {
+  studentName: String(fd.get("studentName")).trim(),
+  dob: String(fd.get("dob")),
+  gender: String(fd.get("gender")),
+  previousSchool: String(fd.get("previousSchool")).trim(),
+  lastClass: String(fd.get("lastClass")).trim(),
+  applyingGrade: String(fd.get("applyingGrade")),
+  parentName: String(fd.get("parentName")).trim(),
+  phone: String(fd.get("phone")).trim(),
+  email: String(fd.get("email")).trim(),
+  location: String(fd.get("location")).trim(),
+  message: String(fd.get("message")).trim()
+ };
+
+ const problem = validate(data);
+ if(problem){ showError(problem); return; }
+
  submitBtn.disabled = true;
  submitBtn.textContent = "Submitting...";
 
  try{
-  const formData = new FormData(form);
-
-  const studentData = {
-   studentName: formData.get("studentName").trim(),
-   dob: formData.get("dob"),
-   gender: formData.get("gender"),
-   previousSchool: formData.get("previousSchool").trim(),
-   lastClass: formData.get("lastClass").trim(),
-   applyingGrade: formData.get("applyingGrade"),
-   parentName: formData.get("parentName").trim(),
-   phone: formData.get("phone").trim(),
-   email: formData.get("email").trim(),
-   location: formData.get("location").trim(),
-   message: formData.get("message").trim()
-  };
-
-  if(!studentData.studentName || !studentData.dob ||
-     !studentData.gender || !studentData.previousSchool ||
-     !studentData.lastClass || !studentData.applyingGrade ||
-     !studentData.parentName || !studentData.phone ||
-     !studentData.location){
-   throw new Error("Please complete all required fields.");
-  }
-
   const reference = await createUniqueReference();
-
-  // Private application record. Applicant information is stored here.
-  const privateApplicationRef = doc(collection(db, "admissions"));
-
-  // Public tracking record. It contains no student or parent contact details.
-  const publicTrackingRef = doc(db, "admissionTracking", reference);
-
   const batch = writeBatch(db);
 
-  batch.set(privateApplicationRef, {
-   ...studentData,
+  // Private record: full applicant details (admins only)
+  batch.set(doc(collection(db, "admissions")), {
+   ...data,
    referenceNumber: reference,
    status: "PENDING",
    adminMessage: "",
@@ -276,7 +313,8 @@ form.addEventListener("submit", async function(event){
    submittedAt: serverTimestamp()
   });
 
-  batch.set(publicTrackingRef, {
+  // Public tracking record: no personal details
+  batch.set(doc(db, "admissionTracking", reference), {
    referenceNumber: reference,
    status: "PENDING",
    adminMessage: "",
@@ -287,30 +325,28 @@ form.addEventListener("submit", async function(event){
 
   await batch.commit();
 
+  sessionStorage.setItem("nf_submitted", "1");
   form.style.display = "none";
   referenceDisplay.textContent = reference;
   successBox.style.display = "block";
-
+  successBox.focus();
  }catch(error){
-  console.error("Application submission error:", error);
-  showError(error.message || "Application could not be submitted. Please try again.");
+  console.error("Application submission error:", error.code || error.message);
+  showError("We could not submit your application. Check your connection and try again. If the problem continues, contact the school office.");
  }finally{
   submitBtn.disabled = false;
   submitBtn.textContent = "Submit Application";
  }
 });
 
-document.getElementById("copyBtn").addEventListener("click", async function(){
- const reference = referenceDisplay.textContent;
-
+$("copyBtn").addEventListener("click", async function(){
  try{
-  await navigator.clipboard.writeText(reference);
+  await navigator.clipboard.writeText(referenceDisplay.textContent);
   this.textContent = "Copied";
- }catch(error){
-  this.textContent = "Please copy: " + reference;
+ }catch(e){
+  this.textContent = "Select and copy the number above";
  }
 });
 </script>
-
 </body>
 </html>
