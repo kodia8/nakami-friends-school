@@ -1,1363 +1,393 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADMIN Dashboard | Nakami Friends School</title>
-
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Admin Dashboard | Nakami Friends Senior School</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
- --navy:#092b52;
- --blue:#174a78;
- --gold:#edc65b;
- --bg:#f3f6fa;
- --white:#fff;
- --text:#263445;
- --muted:#718096;
- --border:#e2e8f0;
- --green:#16834a;
- --red:#c0392b;
-}
+:root{--navy:#092b52;--blue:#174a78;--gold:#edc65b;--bg:#f3f6fa;--card:#fff;--text:#263445;--muted:#5b6b80;--border:#e2e8f0;--green:#16834a;--red:#c0392b;--soft:#f6f8fb}
+[data-theme=dark]{--bg:#0f1b2b;--card:#16263a;--text:#e6edf5;--muted:#9fb0c4;--border:#27405c;--soft:#1c3049}
 body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-#loadingScreen{
- position:fixed;inset:0;background:var(--navy);color:white;
- display:flex;align-items:center;justify-content:center;
- z-index:9999;text-align:center
-}
-.loader{width:38px;height:38px;border:4px solid #ffffff55;
- border-top-color:var(--gold);border-radius:50%;
- animation:spin 1s linear infinite;margin:20px auto}
+:focus-visible{outline:3px solid #6aaee6;outline-offset:1px}
+#loading{position:fixed;inset:0;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;text-align:center}
+.loader{width:38px;height:38px;border:4px solid #fff5;border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:20px auto}
 @keyframes spin{to{transform:rotate(360deg)}}
-#loginError{display:none;max-width:500px;margin:100px auto;
- background:white;padding:30px;border-radius:12px;text-align:center}
-#dashboard{display:none}
-.sidebar{
- position:fixed;left:0;top:0;bottom:0;width:250px;
- background:var(--navy);color:white;overflow-y:auto;padding:22px 14px
-}
-.brand{padding:10px 12px 25px;border-bottom:1px solid #ffffff25}
-.brand h2{font-size:18px;color:white;line-height:1.5}
-.brand p{font-size:11px;color:var(--gold);margin-top:5px}
-.nav-title{font-size:10px;color:#a9bfd4;margin:24px 12px 9px}
-.nav-btn{
- display:block;width:100%;border:0;background:transparent;
- color:#dce7f1;text-align:left;padding:12px;border-radius:7px;
- margin:3px 0;font-size:14px
-}
-.nav-btn:hover,.nav-btn.active{background:var(--blue);color:white}
-.main{margin-left:250px;min-height:100vh}
-.topbar{
- background:white;padding:17px 28px;display:flex;
- justify-content:space-between;align-items:center;
- border-bottom:1px solid var(--border);gap:12px
-}
-.topbar h2{font-size:19px;color:var(--navy)}
-.topbar small{color:var(--muted)}
-.content{padding:26px;max-width:1500px;margin:auto}
-.section{display:none}
-.section.active{display:block}
-.section-heading{margin-bottom:20px}
-.section-heading h1{font-size:24px;color:var(--navy);margin-bottom:7px}
-.section-heading p{color:var(--muted);font-size:14px}
-.stats{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:15px;margin-bottom:22px
-}
-.stat,.panel{
- background:white;border:1px solid var(--border);
- border-radius:10px;padding:19px
-}
-.stat small{color:var(--muted)}
-.stat h2{font-size:28px;color:var(--navy);margin-top:10px}
-.panel{margin-bottom:20px}
-.panel h3{font-size:17px;color:var(--navy);margin-bottom:16px}
-.form-grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:13px
-}
-.field{display:flex;flex-direction:column;gap:7px}
-.field label{font-size:13px;font-weight:bold;color:#42536a}
-.field input,.field select,.field textarea,
-.search-input{
- width:100%;padding:11px;border:1px solid #cbd5e1;
- border-radius:6px;background:white;outline:none
-}
-.field textarea{min-height:90px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{
- border-color:var(--blue)
-}
-.btn{
- border:0;border-radius:6px;padding:10px 15px;
- background:var(--blue);color:white;font-weight:bold
-}
-.btn:hover{opacity:.9}
-.btn.gold{background:var(--gold);color:var(--navy)}
-.btn.red{background:var(--red)}
-.btn.green{background:var(--green)}
-.btn.gray{background:#64748b}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid var(--border);font-size:13px}
-th{background:#f6f8fb;color:var(--navy)}
-td button{margin:2px}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;
- background:#edf2f7;font-size:11px;font-weight:bold}
-.status.PENDING{background:#fff2cc;color:#8a5a00}
-.status.ACCEPTED,.status.PUBLISHED{background:#d9f5e5;color:#12683a}
-.status.DENIED{background:#fde2e2;color:#a12626}
-.notice{padding:12px;border-radius:6px;margin-bottom:14px;
- background:#edf5ff;color:#174a78;font-size:13px}
-.empty{padding:20px;text-align:center;color:var(--muted)}
-.mobile-menu{display:none}
-.user-info{font-size:12px;color:var(--muted);text-align:right}
-@media(max-width:800px){
- .sidebar{width:250px;transform:translateX(-100%);z-index:100;
- transition:transform .2s}
- .sidebar.open{transform:translateX(0)}
- .main{margin-left:0}
- .mobile-menu{display:inline-block}
- .content{padding:16px}
- .topbar{padding:14px 16px}
-}
+@media(prefers-reduced-motion:reduce){.loader{animation:none}}
+#denied{display:none;max-width:480px;margin:100px auto;background:var(--card);padding:30px;border-radius:12px;text-align:center}
+#app{display:none}
+.side{position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--navy);color:#fff;overflow-y:auto;padding:20px 12px;z-index:100;transition:transform .2s}
+.brand{padding:8px 10px 20px;border-bottom:1px solid #fff3}
+.brand h2{font-size:16px;line-height:1.4}.brand p{font-size:11px;color:var(--gold);margin-top:4px}
+.nav{display:block;width:100%;border:0;background:none;color:#dce7f1;text-align:left;padding:11px 12px;border-radius:7px;margin:2px 0;font-size:14px}
+.nav:hover,.nav.on{background:var(--blue);color:#fff}
+.main{margin-left:240px;min-height:100vh}
+.top{background:var(--card);padding:14px 26px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);gap:12px;position:sticky;top:0;z-index:50}
+.top h2{font-size:19px;color:var(--navy)}[data-theme=dark] .top h2,[data-theme=dark] h1,[data-theme=dark] h3,[data-theme=dark] .stat h2,[data-theme=dark] th{color:#fff}
+.who{font-size:12px;color:var(--muted);text-align:right}
+.content{padding:24px;max-width:1500px;margin:auto}
+.sec{display:none}.sec.on{display:block}
+h1{font-size:23px;color:var(--navy);margin-bottom:6px}.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.stat,.panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px}
+.stat small{color:var(--muted)}.stat h2{font-size:28px;color:var(--navy);margin-top:8px}
+.panel{margin-bottom:18px}.panel h3{font-size:16px;color:var(--navy);margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.f{display:flex;flex-direction:column;gap:6px}.f label{font-size:13px;font-weight:bold;color:var(--muted)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--card)}
+textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:6px;padding:9px 14px;background:var(--blue);color:#fff;font-weight:bold}
+.btn:hover{opacity:.9}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:var(--navy)}.btn.red{background:var(--red)}.btn.green{background:var(--green)}.btn.gray{background:#64748b}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid var(--border);font-size:13px}th{background:var(--soft);color:var(--navy)}
+td .btn{margin:2px}
+.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf2f7;color:#334;font-size:11px;font-weight:bold}
+.tag.PENDING,.tag.SCHEDULED{background:#fff2cc;color:#8a5a00}.tag.ACCEPTED,.tag.PUBLISHED{background:#d9f5e5;color:#12683a}
+.tag.DENIED,.tag.INACTIVE{background:#fde2e2;color:#a12626}.tag.DRAFT{background:#e2e8f0}
+.note{padding:11px;border-radius:6px;margin:12px 0;background:#edf5ff;color:#174a78;font-size:13px}.note.w{background:#fff7e0;color:#7a5200}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+.bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}.bar b{width:90px;font-weight:normal;color:var(--muted)}
+.bar i{display:block;height:14px;background:var(--blue);border-radius:4px;min-width:2px}.bar span{font-weight:bold}
+.burger{display:none}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;z-index:12000;display:none;max-width:90%;font-size:14px}
+#toast.err{background:var(--red)}
+#modal{position:fixed;inset:0;background:#092b5290;display:none;align-items:center;justify-content:center;z-index:11000;padding:16px}
+#mbox{background:var(--card);border-radius:12px;padding:22px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
+#mbox h3{margin-bottom:10px}#mbox p{font-size:14px;margin-bottom:12px}#mbox .f{margin-bottom:12px}
+@media(max-width:800px){.side{transform:translateX(-100%)}.side.open{transform:none}.main{margin-left:0}.burger{display:inline-block}.content{padding:14px}.two{grid-template-columns:1fr}}
+@media print{.side,.top,.row,#toast{display:none}.main{margin-left:0}}
 </style>
 </head>
-
 <body>
+<div id="loading"><div><h2>NAKAMI FRIENDS SENIOR SCHOOL</h2><div class="loader"></div><p>Loading administration dashboard...</p></div></div>
+<div id="denied"><h2 style="margin-bottom:12px">ADMIN ACCESS</h2><p id="deniedMsg">Your session could not be verified.</p><div class="row" style="justify-content:center"><button class="btn" onclick="location.href='login.html'">Go to Login</button></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal" role="dialog" aria-modal="true"><div id="mbox"></div></div>
 
-<div id="loadingScreen">
- <div>
-  <h2>NAKAMI FRIENDS SENIOUR SCHOOL</h2>
-  <div class="loader"></div>
-  <p>Loading administration dashboard...</p>
- </div>
-</div>
-
-<div id="loginError">
- <h2 style="color:#092b52;margin-bottom:12px">ADMIN ACCESS</h2>
- <p id="errorMessage">Your login session could not be verified.</p>
- <div class="actions" style="justify-content:center">
-  <button class="btn" onclick="location.href='login.html'">Go to Login</button>
- </div>
-</div>
-
-<div id="dashboard">
-
-<aside class="sidebar" id="sidebar">
- <div class="brand">
-  <h2>NAKAMI FRIENDS SENIOUR SCHOOL</h2>
-  <p>ADMINISTRATION PORTAL</p>
- </div>
-
- <p class="nav-title">MAIN MENU</p>
- <button class="nav-btn active" data-section="overview">Overview</button>
- <button class="nav-btn" data-section="admissions">Admissions</button>
- <button class="nav-btn" data-section="students">Students</button>
- <button class="nav-btn" data-section="teachers">Teachers</button>
- <button class="nav-btn" data-section="academic">Academic</button>
- <button class="nav-btn" data-section="departments">Departments</button>
- <button class="nav-btn" data-section="announcements">Announcements</button>
- <button class="nav-btn" data-section="reports">Reports</button>
- <button class="nav-btn" data-section="settings">Settings</button>
-
- <p class="nav-title">ACCOUNT</p>
- <button class="nav-btn" id="logoutButton">Sign Out</button>
+<div id="app">
+<aside class="side" id="side">
+ <div class="brand"><h2>NAKAMI FRIENDS SENIOR SCHOOL</h2><p>ADMINISTRATION PORTAL</p></div>
+ <div id="nav" style="margin-top:14px"></div>
+ <button class="nav" id="theme">Dark mode</button>
+ <button class="nav" id="logout">Sign Out</button>
 </aside>
-
 <main class="main">
- <header class="topbar">
-  <div style="display:flex;align-items:center;gap:12px">
-   <button class="btn mobile-menu" id="menuButton">Menu</button>
-   <div>
-    <h2 id="pageTitle">Overview</h2>
-    <small>School Administration System</small>
-   </div>
-  </div>
-  <div class="user-info">
-   <strong id="adminName">Administrator</strong><br>
-   <span id="adminEmail"></span>
-  </div>
+ <header class="top">
+  <div style="display:flex;align-items:center;gap:12px"><button class="btn burger" id="burger">Menu</button><h2 id="title">Overview</h2></div>
+  <div class="who"><strong id="uName">Administrator</strong><br><span id="uMail"></span></div>
  </header>
-
- <div class="content">
-
- <!-- OVERVIEW -->
- <section class="section active" id="overview">
-  <div class="section-heading">
-   <h1>Administration Overview</h1>
-   <p>Monitor the main activities of Nakami Friends Seniour School.</p>
-  </div>
-
-  <div class="stats">
-   <div class="stat"><small>Total Students</small><h2 id="totalStudents">0</h2></div>
-   <div class="stat"><small>Total Teachers</small><h2 id="totalTeachers">0</h2></div>
-   <div class="stat"><small>Pending Admissions</small><h2 id="pendingAdmissions">0</h2></div>
-   <div class="stat"><small>Accepted Admissions</small><h2 id="acceptedAdmissions">0</h2></div>
-   <div class="stat"><small>Departments</small><h2 id="totalDepartments">0</h2></div>
-   <div class="stat"><small>Published Announcements</small><h2 id="publishedAnnouncements">0</h2></div>
-  </div>
-
-  <div class="panel">
-   <h3>Recent School Activities</h3>
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Activity</th><th>User</th><th>Date</th></tr></thead>
-     <tbody id="activityTable"><tr><td colspan="3" class="empty">No activities available.</td></tr></tbody>
-    </table>
-   </div>
-  </div>
-  <div class="actions">
-   <button class="btn" onclick="showSection('admissions')">Manage Admissions</button>
-   <button class="btn gold" onclick="showSection('announcements')">Create Announcement</button>
-  </div>
- </section>
-
- <!-- ADMISSIONS -->
- <section class="section" id="admissions">
-  <div class="section-heading">
-   <h1>Admissions Management</h1>
-   <p>Review applications and manage admission decisions.</p>
-  </div>
-
-  <div class="panel">
-   <div class="form-grid">
-    <div class="field">
-     <label>Search applicant</label>
-     <input id="admissionSearch" placeholder="Name or reference number">
-    </div>
-    <div class="field">
-     <label>Filter by grade</label>
-     <select id="admissionGrade">
-      <option value="">All Grades</option>
-      <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
-     </select>
-    </div>
-    <div class="field">
-     <label>Filter by status</label>
-     <select id="admissionStatus">
-      <option value="">All Statuses</option>
-      <option>PENDING</option><option>ACCEPTED</option><option>DENIED</option>
-     </select>
-    </div>
-   </div>
-   <div class="actions">
-    <button class="btn" id="refreshAdmissions">Refresh Applications</button>
-    <button class="btn green" id="downloadAdmissions">Download CSV</button>
-   </div>
-  </div>
-
-  <div class="panel">
-   <h3>Applicant Records</h3>
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Applicant</th><th>Reference</th><th>Grade</th><th>Parent</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
-     <tbody id="admissionTable"><tr><td colspan="7" class="empty">Loading applications...</td></tr></tbody>
-    </table>
-   </div>
-  </div>
-
-  <div class="panel" id="admissionDetails" style="display:none">
-   <h3>Application Details</h3>
-   <div id="applicantInformation"></div>
-   <input type="hidden" id="selectedAdmissionId">
-   <div class="form-grid" style="margin-top:15px">
-    <div class="field">
-     <label>Admission decision</label>
-     <select id="decisionStatus">
-      <option value="PENDING">Pending</option>
-      <option value="ACCEPTED">Accepted</option>
-      <option value="DENIED">Denied</option>
-     </select>
-    </div>
-    <div class="field">
-     <label>Reporting date (if accepted)</label>
-     <input type="date" id="reportingDate">
-    </div>
-   </div>
-   <div class="field" style="margin-top:13px">
-    <label>Message to applicant/parent</label>
-    <textarea id="adminMessage" placeholder="Enter the message to be shown when tracking the application"></textarea>
-   </div>
-   <div class="field" style="margin-top:13px">
-    <label>Private administrator notes</label>
-    <textarea id="adminNotes" placeholder="Private notes for school administration"></textarea>
-   </div>
-   <div class="actions">
-    <button class="btn green" id="saveAdmission">Save Decision</button>
-    <button class="btn" id="registerAccepted">Register as Student</button>
-    <button class="btn gray" onclick="window.print()">Print</button>
-    <button class="btn red" id="closeAdmission">Close</button>
-   </div>
-  </div>
- </section>
-
- <!-- STUDENTS -->
- <section class="section" id="students">
-  <div class="section-heading">
-   <h1>Student Management</h1>
-   <p>Register, search and manage student records.</p>
-  </div>
-
-  <div class="panel">
-   <h3>Register Student</h3>
-   <form id="studentForm">
-    <div class="form-grid">
-     <div class="field"><label>Full name</label><input id="studentName" required></div>
-     <div class="field"><label>Admission number</label><input id="studentAdmissionNo" required></div>
-     <div class="field"><label>Grade</label>
-      <select id="studentGrade" required>
-       <option value="">Select grade</option>
-       <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
-      </select>
-     </div>
-     <div class="field"><label>Stream</label><input id="studentStream"></div>
-     <div class="field"><label>Parent/Guardian name</label><input id="studentParent"></div>
-     <div class="field"><label>Parent phone</label><input id="studentPhone"></div>
-     <div class="field"><label>Email</label><input type="email" id="studentEmail"></div>
-     <div class="field"><label>Date of birth</label><input type="date" id="studentDob"></div>
-    </div>
-    <div class="actions"><button class="btn" type="submit">Register Student</button></div>
-   </form>
-  </div>
-
-  <div class="panel">
-   <h3>Student Register</h3>
-   <input class="search-input" id="studentSearch" placeholder="Search student name or admission number">
-   <div class="table-wrap" style="margin-top:15px">
-    <table>
-     <thead><tr><th>Name</th><th>Admission No.</th><th>Grade</th><th>Stream</th><th>Parent</th><th>Phone</th><th>Action</th></tr></thead>
-     <tbody id="studentTable"><tr><td colspan="7" class="empty">Loading students...</td></tr></tbody>
-    </table>
-   </div>
-  </div>
- </section>
-
- <!-- TEACHERS -->
- <section class="section" id="teachers">
-  <div class="section-heading">
-   <h1>Teacher Management</h1>
-   <p>Register and manage the school's teacher records.</p>
-  </div>
-
-  <div class="panel">
-   <h3>Register Teacher</h3>
-   <form id="teacherForm">
-    <div class="form-grid">
-     <div class="field"><label>Full name</label><input id="teacherName" required></div>
-     <div class="field"><label>Staff number</label><input id="teacherStaffNo" required></div>
-     <div class="field"><label>Email</label><input type="email" id="teacherEmail"></div>
-     <div class="field"><label>Phone</label><input id="teacherPhone"></div>
-     <div class="field"><label>Teaching subjects</label><input id="teacherSubjects" placeholder="e.g. Mathematics, Physics"></div>
-     <div class="field"><label>Department</label><input id="teacherDepartment"></div>
-    </div>
-    <div class="actions"><button class="btn" type="submit">Register Teacher</button></div>
-   </form>
-  </div>
-
-  <div class="panel">
-   <h3>Teacher Register</h3>
-   <input class="search-input" id="teacherSearch" placeholder="Search teacher">
-   <div class="table-wrap" style="margin-top:15px">
-    <table>
-     <thead><tr><th>Name</th><th>Staff No.</th><th>Email</th><th>Phone</th><th>Subjects</th><th>Action</th></tr></thead>
-     <tbody id="teacherTable"><tr><td colspan="6" class="empty">Loading teachers...</td></tr></tbody>
-    </table>
-   </div>
-  </div>
- </section>
-
- <!-- ACADEMIC -->
- <section class="section" id="academic">
-  <div class="section-heading">
-   <h1>Academic Administration</h1>
-   <p>Manage classes, streams and class teacher assignments.</p>
-  </div>
-
-  <div class="panel">
-   <h3>Create Class or Stream</h3>
-   <form id="classForm">
-    <div class="form-grid">
-     <div class="field"><label>Grade</label>
-      <select id="classGrade" required>
-       <option value="">Select grade</option>
-       <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
-      </select>
-     </div>
-     <div class="field"><label>Stream name</label><input id="streamName" required></div>
-     <div class="field"><label>Class teacher</label><select id="classTeacher"><option value="">Select teacher</option></select></div>
-    </div>
-    <div class="actions"><button class="btn" type="submit">Create Class</button></div>
-   </form>
-  </div>
-
-  <div class="panel">
-   <h3>Class Register</h3>
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Grade</th><th>Stream</th><th>Class Teacher</th><th>Action</th></tr></thead>
-     <tbody id="classTable"><tr><td colspan="4" class="empty">Loading classes...</td></tr></tbody>
-    </table>
-   </div>
-  </div>
-
-  <div class="notice">
-   Examination setup, marks entry, results approval and report-card generation are managed through the ACADEMIC dashboard.
-  </div>
- </section>
-
- <!-- DEPARTMENTS -->
- <section class="section" id="departments">
-  <div class="section-heading">
-   <h1>Departments</h1>
-   <p>Create and manage school departments.</p>
-  </div>
-
-  <div class="panel">
-   <h3>Add Department</h3>
-   <form id="departmentForm">
-    <div class="form-grid">
-     <div class="field"><label>Department name</label><input id="departmentName" required></div>
-     <div class="field"><label>Head of department</label><input id="departmentHead"></div>
-     <div class="field"><label>Description</label><input id="departmentDescription"></div>
-    </div>
-    <div class="actions"><button class="btn" type="submit">Save Department</button></div>
-   </form>
-  </div>
-
-  <div class="panel">
-   <h3>Department Register</h3>
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Department</th><th>Head</th><th>Description</th><th>Action</th></tr></thead>
-     <tbody id="departmentTable"><tr><td colspan="4" class="empty">Loading departments...</td></tr></tbody>
-    </table>
-   </div>
-  </div>
- </section>
-
- <!-- ANNOUNCEMENTS -->
- <section class="section" id="announcements">
-  <div class="section-heading">
-   <h1>News and Announcements</h1>
-   <p>Publish school announcements on the public website.</p>
-  </div>
-
-  <div class="panel">
-   <h3>Create Announcement</h3>
-   <form id="announcementForm">
-    <div class="form-grid">
-     <div class="field"><label>Announcement title</label><input id="announcementTitle" required></div>
-     <div class="field"><label>Category</label>
-      <select id="announcementCategory">
-       <option>General</option><option>Admissions</option><option>Academic</option><option>Events</option><option>Notice</option>
-      </select>
-     </div>
-    </div>
-    <div class="field" style="margin-top:13px">
-     <label>Announcement details</label>
-     <textarea id="announcementBody" required></textarea>
-    </div>
-    <div class="form-grid" style="margin-top:13px">
-     <div class="field"><label>Publish date</label><input type="date" id="announcementPublishDate"></div>
-     <div class="field"><label>Expiry date (optional)</label><input type="date" id="announcementExpiryDate"></div>
-    </div>
-    <div class="actions">
-     <button class="btn green" type="submit">Publish Announcement</button>
-    </div>
-   </form>
-  </div>
-
-  <div class="panel">
-   <h3>Announcement Records</h3>
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
-     <tbody id="announcementTable"><tr><td colspan="5" class="empty">Loading announcements...</td></tr></tbody>
-    </table>
-   </div>
-  </div>
- </section>
-
- <!-- REPORTS -->
- <section class="section" id="reports">
-  <div class="section-heading">
-   <h1>School Reports</h1>
-   <p>Download school records in CSV format.</p>
-  </div>
-  <div class="panel">
-   <h3>Download Reports</h3>
-   <div class="actions">
-    <button class="btn" onclick="downloadCollection('students')">Students Report</button>
-    <button class="btn" onclick="downloadCollection('teachers')">Teachers Report</button>
-    <button class="btn" onclick="downloadCollection('admissions')">Admissions Report</button>
-    <button class="btn" onclick="downloadCollection('departments')">Departments Report</button>
-    <button class="btn" onclick="downloadCollection('announcements')">Announcements Report</button>
-   </div>
-  </div>
- </section>
-
- <!-- SETTINGS -->
- <section class="section" id="settings">
-  <div class="section-heading">
-   <h1>School Settings</h1>
-   <p>Manage your administrator profile and school information.</p>
-  </div>
-
-  <div class="panel">
-   <h3>Administrator Profile</h3>
-   <form id="profileForm">
-    <div class="form-grid">
-     <div class="field"><label>Username</label><input id="profileUsername"></div>
-     <div class="field"><label>Email</label><input id="profileEmail" disabled></div>
-    </div>
-    <div class="actions"><button class="btn" type="submit">Update Username</button></div>
-   </form>
-  </div>
-
-  <div class="panel">
-   <h3>School Information</h3>
-   <form id="schoolForm">
-    <div class="form-grid">
-     <div class="field"><label>School name</label><input id="schoolName" value="NAKAMI FRIENDS SENIOUR SCHOOL"></div>
-     <div class="field"><label>Motto</label><input id="schoolMotto" value="HADI KILELE"></div>
-     <div class="field"><label>Location</label><input id="schoolLocation" value="KITALE–KISAWAI ROAD"></div>
-     <div class="field"><label>Postal address</label><input id="schoolAddress" value="P.O. BOX 3870–30200, KITALE"></div>
-     <div class="field"><label>Principal</label><input id="schoolPrincipal" value="Mr Samuel Oriyo"></div>
-     <div class="field"><label>Contact email</label><input id="schoolEmail"></div>
-     <div class="field"><label>Contact phone</label><input id="schoolPhone"></div>
-    </div>
-    <div class="actions"><button class="btn" type="submit">Save School Information</button></div>
-   </form>
-  </div>
-
-  <div class="panel">
-   <h3>Account Security</h3>
-   <p style="font-size:13px;color:#718096">You can change your Firebase account password using the password reset process.</p>
-   <div class="actions"><button class="btn" id="passwordReset">Send Password Reset Email</button></div>
-  </div>
-
-  <div class="panel">
-   <h3>Administration Activity Log</h3>
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Activity</th><th>User</th><th>Date</th></tr></thead>
-     <tbody id="settingsActivityTable"><tr><td colspan="3" class="empty">Loading...</td></tr></tbody>
-    </table>
-   </div>
-  </div>
- </section>
-
- </div>
+ <div class="content" id="content"></div>
 </main>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
+import { getAuth, onAuthStateChanged, setPersistence, browserSessionPersistence, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, collection, addDoc, updateDoc, setDoc, deleteDoc, query, where, limit, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-import {
- getAuth,
- onAuthStateChanged,
- setPersistence,
- browserLocalPersistence,
- signOut,
- sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const cfg = {apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",authDomain:"nakami-friends-school.firebaseapp.com",projectId:"nakami-friends-school",storageBucket:"nakami-friends-school.firebasestorage.app",messagingSenderId:"643103836630",appId:"1:643103836630:web:3db8c49d3912b1600e3c77",measurementId:"G-TZNVT0EFQ0"};
+const RECAPTCHA_SITE_KEY = "PASTE_RECAPTCHA_V3_SITE_KEY"; // public key; leave as is to skip App Check
+const IDLE_MIN = 15;
 
-import {
- getFirestore,
- doc,
- getDoc,
- getDocs,
- collection,
- addDoc,
- updateDoc,
- deleteDoc,
- setDoc,
- query,
- orderBy,
- serverTimestamp,
- Timestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",
- authDomain: "nakami-friends-school.firebaseapp.com",
- projectId: "nakami-friends-school",
- storageBucket: "nakami-friends-school.firebasestorage.app",
- messagingSenderId: "643103836630",
- appId: "1:643103836630:web:3db8c49d3912b1600e3c77",
- measurementId: "G-TZNVT0EFQ0"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-let currentUser = null;
-let admissionRecords = [];
-let studentRecords = [];
-let teacherRecords = [];
-let departmentRecords = [];
-let classRecords = [];
-let announcementRecords = [];
-let selectedAdmission = null;
-
+const app = initializeApp(cfg);
+if(!RECAPTCHA_SITE_KEY.startsWith("PASTE_")) initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});
+const auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
+const GRADES = ["Grade 10","Grade 11","Grade 12"], PHONE = /^[+0-9 ()-]{7,25}$/, EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+let me = null, started = false, sel = null; const R = {};
 
-function showMessage(message){
- alert(message);
+/* ---------- helpers ---------- */
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+const dt = v => !v ? "" : v.toDate ? v.toDate().toLocaleString() : (isNaN(new Date(v)) ? String(v) : new Date(v).toLocaleDateString());
+let tt; function toast(m, e){ const t=$("toast"); t.textContent=m; t.className=e?"err":""; t.style.display="block"; clearTimeout(tt); tt=setTimeout(()=>t.style.display="none",4500); }
+const fail = (e, m) => { console.error(e.code || e); toast(m || "Something went wrong. Please try again.", true); };
+const getAll = async n => (await getDocs(collection(db,n))).docs.map(d => ({id:d.id,...d.data()}));
+const active = x => x.active !== false;
+const log = async a => { try{ await addDoc(collection(db,"activityLogs"),{activity:a,user:me?.email||"",userId:me?.uid||"",createdAt:serverTimestamp()}); }catch(e){ console.error(e.code); } };
+
+function fieldHTML(f, id, v){
+ const req = f.req ? " required" : "", val = esc(v);
+ if(f.t === "select"){ const o = typeof f.o === "function" ? f.o() : f.o;
+  return `<select id="${id}"${req}><option value="">Select</option>${o.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}</select>`; }
+ if(f.t === "area") return `<textarea id="${id}" maxlength="${f.max||1000}"${req}>${val}</textarea>`;
+ return `<input id="${id}" type="${f.t||"text"}" value="${val}" maxlength="${f.max||150}"${req}>`;
+}
+const fieldsHTML = (fs, p, d={}) => fs.map(f => `<div class="f"><label for="${p}${f.k}">${esc(f.l)}${f.req?" *":""}</label>${fieldHTML(f,p+f.k,d[f.k])}</div>`).join("");
+function check(fs, p){
+ const o = {};
+ for(const f of fs){ const v = $(p+f.k).value.trim(); o[f.k] = v;
+  if(f.req && !v) return {err:`${f.l} is required.`};
+  if(f.k==="phone" && v && !PHONE.test(v)) return {err:"Enter a valid phone number."};
+  if(f.t==="email" && v && !EMAIL.test(v)) return {err:"Enter a valid email address."}; }
+ return {o};
 }
 
-function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g, char => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- }[char]));
+/* modal: confirm or form dialog; resolves to true / values / null */
+function ask({title, message="", fields=[], data={}, ok="OK", danger}){
+ return new Promise(res => {
+  $("mbox").innerHTML = `<h3>${esc(title)}</h3>${message?`<p>${esc(message)}</p>`:""}<form id="mf">${fieldsHTML(fields,"m_",data)}<div class="row"><button class="btn ${danger?"red":"green"}">${esc(ok)}</button><button type="button" class="btn gray" id="mc">Cancel</button></div></form>`;
+  const done = v => { $("modal").style.display="none"; res(v); };
+  $("mf").onsubmit = e => { e.preventDefault(); if(!fields.length) return done(true); const r = check(fields,"m_"); r.err ? toast(r.err,true) : done(r.o); };
+  $("mc").onclick = () => done(null);
+  $("modal").style.display = "flex"; ($("mbox").querySelector("input,select,textarea,button")).focus();
+ });
 }
 
-function dateText(value){
- if(!value) return "";
- if(value.toDate) return value.toDate().toLocaleString();
- const date = new Date(value);
- return isNaN(date) ? String(value) : date.toLocaleDateString();
+const csvCell = v => { v = v && v.toDate ? v.toDate().toISOString() : v; v = String(v ?? ""); if(/^[=+\-@\t\r]/.test(v)) v = "'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
+function csv(name, rows){
+ if(!rows.length) return toast("There are no records to download.", true);
+ const k = [...new Set(rows.flatMap(r=>Object.keys(r)))];
+ const b = new Blob(["\ufeff"+[k.map(csvCell).join(","),...rows.map(r=>k.map(x=>csvCell(r[x])).join(","))].join("\n")],{type:"text/csv;charset=utf-8;"});
+ const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+ log("Downloaded report "+name);
 }
 
-function csvDownload(filename, records){
- if(!records.length){
-  showMessage("There are no records to download.");
-  return;
- }
- const keys = [...new Set(records.flatMap(item => Object.keys(item)))];
- const quote = value => `"${String(value ?? "").replace(/"/g,'""')}"`;
- const rows = [
-  keys.map(quote).join(","),
-  ...records.map(record => keys.map(key => {
-   const value = record[key];
-   return quote(value && value.toDate ? value.toDate().toISOString() : value);
-  }).join(","))
- ];
- const blob = new Blob([rows.join("\n")],{type:"text/csv;charset=utf-8;"});
- const url = URL.createObjectURL(blob);
- const link = document.createElement("a");
- link.href = url;
- link.download = filename;
- link.click();
- URL.revokeObjectURL(url);
-}
-
-async function logActivity(activity){
- try{
-  await addDoc(collection(db,"activityLogs"),{
-   activity,
-   user:currentUser?.email || "",
-   userId:currentUser?.uid || "",
-   createdAt:serverTimestamp()
-  });
- }catch(error){
-  console.error("Activity log error:",error);
- }
-}
-
-function showSection(sectionId){
- document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
- document.querySelectorAll(".nav-btn[data-section]").forEach(button => button.classList.remove("active"));
- const section = $(sectionId);
- if(section) section.classList.add("active");
- const button = document.querySelector(`[data-section="${sectionId}"]`);
- if(button) button.classList.add("active");
- const title = button ? button.textContent.trim() : "Overview";
- $("pageTitle").textContent = title;
- $("sidebar").classList.remove("open");
-}
-
-window.showSection = showSection;
-window.downloadCollection = async function(name){
- try{
-  const snapshot = await getDocs(collection(db,name));
-  const records = snapshot.docs.map(item => ({id:item.id,...item.data()}));
-  csvDownload(name + "-report.csv",records);
- }catch(error){
-  showMessage("Could not download report: " + error.message);
- }
+/* ---------- entity config (students, teachers, classes, departments) ---------- */
+const teacherNames = () => (R.teachers||[]).filter(active).map(t=>t.name);
+const ENT = {
+ students:{label:"Students",one:"Student",soft:1,uniq:"admissionNo",find:["name","admissionNo"],
+  cols:["name","admissionNo","grade","stream","parentName","phone"],head:["Name","Admission No.","Grade","Stream","Parent","Phone"],
+  fields:[{k:"name",l:"Full name",req:1,max:100},{k:"admissionNo",l:"Admission number",req:1,max:30},{k:"grade",l:"Grade",t:"select",o:GRADES,req:1},{k:"stream",l:"Stream",max:40},{k:"parentName",l:"Parent/Guardian",max:100},{k:"phone",l:"Parent phone",max:25},{k:"email",l:"Email",t:"email",max:120},{k:"dob",l:"Date of birth",t:"date"}]},
+ teachers:{label:"Teachers",one:"Teacher",soft:1,uniq:"staffNo",find:["name","staffNo"],
+  cols:["name","staffNo","email","phone","subjects"],head:["Name","Staff No.","Email","Phone","Subjects"],
+  fields:[{k:"name",l:"Full name",req:1,max:100},{k:"staffNo",l:"Staff number",req:1,max:30},{k:"email",l:"Email",t:"email",max:120},{k:"phone",l:"Phone",max:25},{k:"subjects",l:"Teaching subjects",max:150},{k:"department",l:"Department",max:80}]},
+ classes:{label:"Classes",one:"Class",soft:1,find:["grade","stream"],
+  cols:["grade","stream","classTeacher"],head:["Grade","Stream","Class teacher"],
+  fields:[{k:"grade",l:"Grade",t:"select",o:GRADES,req:1},{k:"stream",l:"Stream name",req:1,max:40},{k:"classTeacher",l:"Class teacher",t:"select",o:teacherNames}]},
+ departments:{label:"Departments",one:"Department",soft:1,find:["name","head"],
+  cols:["name","head","description"],head:["Department","Head","Description"],
+  fields:[{k:"name",l:"Department name",req:1,max:80},{k:"head",l:"Head of department",max:100},{k:"description",l:"Description",max:200}]}
 };
 
-document.querySelectorAll(".nav-btn[data-section]").forEach(button => {
- button.addEventListener("click",()=>showSection(button.dataset.section));
-});
+const SECTIONS = [["overview","Overview"],["admissions","Admissions"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["departments","Departments"],["announcements","Announcements"],["reports","Reports"],["settings","Settings"]];
 
-$("menuButton").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
-
-async function getCollection(name){
- const snapshot = await getDocs(collection(db,name));
- return snapshot.docs.map(item=>({id:item.id,...item.data()}));
+function buildUI(){
+ $("nav").innerHTML = SECTIONS.map(([id,l],i)=>`<button class="nav${i?"":" on"}" data-s="${id}">${l}</button>`).join("");
+ const ent = Object.entries(ENT).map(([k,e])=>`
+ <section class="sec" id="${k}"><h1>${e.label}</h1><p class="sub">Register, search and manage ${e.label.toLowerCase()}.</p>
+  <div class="panel"><h3>Add ${e.one.toLowerCase()}</h3><form id="f_${k}"><div class="grid">${fieldsHTML(e.fields,k+"_")}</div><div class="row"><button class="btn">Save ${e.one.toLowerCase()}</button></div></form></div>
+  <div class="panel"><div class="grid"><div class="f"><label for="q_${k}">Search</label><input id="q_${k}" placeholder="Search ${e.label.toLowerCase()}"></div>
+   <div class="f"><label for="i_${k}">Show</label><select id="i_${k}"><option value="">Active only</option><option value="1">Include inactive</option></select></div></div>
+   <div class="tw" style="margin-top:14px"><table><thead><tr>${e.head.map(h=>`<th>${h}</th>`).join("")}<th>Status</th><th>Action</th></tr></thead><tbody id="t_${k}"></tbody></table></div>
+   <div class="row"><button class="btn green" data-csv="${k}">Download CSV</button><span id="n_${k}" class="sub" style="margin:0"></span></div></div></section>`).join("");
+ $("content").innerHTML = `
+ <section class="sec on" id="overview"><h1>Administration Overview</h1><p class="sub">Monitor the main activities of the school.</p>
+  <div class="stats" id="stats"></div>
+  <div class="two"><div class="panel"><h3>Admissions by status</h3><div id="chA"></div></div><div class="panel"><h3>Students per grade</h3><div id="chS"></div></div></div>
+  <div class="panel"><h3>Recent activity</h3><div class="tw"><table><thead><tr><th>Activity</th><th>User</th><th>Date</th></tr></thead><tbody id="act"></tbody></table></div></div></section>
+ <section class="sec" id="admissions"><h1>Admissions Management</h1><p class="sub">Review applications and manage decisions.</p>
+  <div class="panel"><div class="grid"><div class="f"><label for="aq">Search applicant</label><input id="aq" placeholder="Name or reference"></div>
+   <div class="f"><label for="ag">Grade</label><select id="ag"><option value="">All grades</option>${GRADES.map(g=>`<option>${g}</option>`).join("")}</select></div>
+   <div class="f"><label for="as">Status</label><select id="as"><option value="">All statuses</option><option>PENDING</option><option>ACCEPTED</option><option>DENIED</option></select></div></div>
+   <div class="row"><button class="btn" id="aRefresh">Refresh</button><button class="btn green" data-csv="admissions">Download CSV</button></div></div>
+  <div class="panel"><div class="tw"><table><thead><tr><th>Applicant</th><th>Reference</th><th>Grade</th><th>Parent</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead><tbody id="aT"></tbody></table></div></div>
+  <div class="panel" id="aD" style="display:none"><h3>Application details</h3><div id="aI"></div>
+   <div class="grid" style="margin-top:14px"><div class="f"><label for="dS">Decision</label><select id="dS"><option>PENDING</option><option>ACCEPTED</option><option>DENIED</option></select></div>
+   <div class="f"><label for="dR">Reporting date (if accepted)</label><input type="date" id="dR"></div></div>
+   <div class="note w">The message below is public. Anyone with the reference number can read it on the tracking page. Do not include names, marks or fees.</div>
+   <div class="f"><label for="dM">Public message</label><textarea id="dM" maxlength="500"></textarea></div>
+   <div class="f" style="margin-top:12px"><label for="dN">Private notes</label><textarea id="dN" maxlength="1000"></textarea></div>
+   <div class="row"><button class="btn green" id="aSave">Save decision</button><button class="btn" id="aReg">Register as student</button><button class="btn gray" onclick="print()">Print</button><button class="btn red" id="aClose">Close</button></div></div></section>
+ ${ent}
+ <section class="sec" id="announcements"><h1>News and Announcements</h1><p class="sub">Publish announcements on the public website. Future-dated items stay hidden until their date.</p>
+  <div class="panel"><form id="nF"><div class="grid"><div class="f"><label for="nT">Title *</label><input id="nT" required maxlength="120"></div>
+   <div class="f"><label for="nC">Category</label><select id="nC"><option>General</option><option>Admissions</option><option>Academic</option><option>Events</option><option>Notice</option></select></div>
+   <div class="f"><label for="nP">Publish date (empty = now)</label><input type="date" id="nP"></div><div class="f"><label for="nE">Expiry date (optional)</label><input type="date" id="nE"></div></div>
+   <div class="f" style="margin-top:12px"><label for="nB">Details *</label><textarea id="nB" required maxlength="3000"></textarea></div>
+   <div class="row"><button class="btn green">Save announcement</button></div></form></div>
+  <div class="panel"><div class="tw"><table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Publish date</th><th>Action</th></tr></thead><tbody id="nT2"></tbody></table></div></div></section>
+ <section class="sec" id="reports"><h1>School Reports</h1><p class="sub">CSV files contain personal data. Store them securely and delete them when no longer needed.</p>
+  <div class="panel"><div class="row" style="margin:0">${["students","teachers","admissions","classes","departments","announcements","activityLogs"].map(n=>`<button class="btn" data-csv="${n}">${n}</button>`).join("")}</div></div></section>
+ <section class="sec" id="settings"><h1>Settings</h1><p class="sub">Administrator profile and school information.</p>
+  <div class="panel"><h3>Profile</h3><form id="pF"><div class="grid"><div class="f"><label for="pU">Username</label><input id="pU" minlength="3" maxlength="30"></div><div class="f"><label for="pE">Email</label><input id="pE" disabled></div></div><div class="row"><button class="btn">Update username</button></div></form></div>
+  <div class="panel"><h3>School information</h3><form id="sF"><div class="grid">${[["sN","School name","NAKAMI FRIENDS SENIOR SCHOOL"],["sM","Motto","HADI KILELE"],["sL","Location","KITALE–KISAWAI ROAD"],["sA","Postal address","P.O. BOX 3870–30200, KITALE"],["sP","Principal","Mr Samuel Oriyo"],["sE","Contact email",""],["sT","Contact phone",""]].map(([i,l,v])=>`<div class="f"><label for="${i}">${l}</label><input id="${i}" value="${esc(v)}" maxlength="120"></div>`).join("")}</div><div class="row"><button class="btn">Save school information</button></div></form></div>
+  <div class="panel"><h3>Account security</h3><p class="sub">Use a password of at least 12 characters you use nowhere else. You are signed out after ${IDLE_MIN} minutes of inactivity.</p><button class="btn" id="pw">Send password reset email</button></div></section>`;
 }
 
-async function loadOverview(){
- try{
-  const [students,teachers,admissions,departments,announcements,activities] =
-   await Promise.all([
-    getCollection("students"),
-    getCollection("teachers"),
-    getCollection("admissions"),
-    getCollection("departments"),
-    getCollection("announcements"),
-    getCollection("activityLogs")
-   ]);
-
-  $("totalStudents").textContent = students.length;
-  $("totalTeachers").textContent = teachers.length;
-  $("pendingAdmissions").textContent = admissions.filter(x=>x.status==="PENDING").length;
-  $("acceptedAdmissions").textContent = admissions.filter(x=>x.status==="ACCEPTED").length;
-  $("totalDepartments").textContent = departments.length;
-  $("publishedAnnouncements").textContent = announcements.filter(x=>x.status==="PUBLISHED").length;
-
-  activities.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  const html = activities.slice(0,10).map(item=>`
-   <tr>
-    <td>${escapeHTML(item.activity)}</td>
-    <td>${escapeHTML(item.user)}</td>
-    <td>${escapeHTML(dateText(item.createdAt))}</td>
-   </tr>`).join("");
-  $("activityTable").innerHTML = html || '<tr><td colspan="3" class="empty">No activities available.</td></tr>';
-  $("settingsActivityTable").innerHTML = html || '<tr><td colspan="3" class="empty">No activities available.</td></tr>';
- }catch(error){
-  console.error(error);
- }
+function show(id){
+ document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id===id));
+ document.querySelectorAll(".nav[data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===id));
+ $("title").textContent = SECTIONS.find(s=>s[0]===id)[1]; $("side").classList.remove("open");
 }
 
-async function loadAdmissions(){
- try{
-  admissionRecords = await getCollection("admissions");
-  renderAdmissions();
- }catch(error){
-  $("admissionTable").innerHTML =
-   `<tr><td colspan="7" class="empty">Could not load applications: ${escapeHTML(error.message)}</td></tr>`;
- }
+/* ---------- generic entity logic ---------- */
+function render(k){
+ const e = ENT[k], q = $("q_"+k).value.toLowerCase(), all = $("i_"+k).value === "1";
+ const rows = (R[k]||[]).filter(r => (all || active(r)) && e.find.some(f => String(r[f]||"").toLowerCase().includes(q)));
+ $("t_"+k).innerHTML = rows.map(r => `<tr>${e.cols.map(c=>`<td>${esc(r[c])}</td>`).join("")}<td><span class="tag ${active(r)?"PUBLISHED":"INACTIVE"}">${active(r)?"ACTIVE":"INACTIVE"}</span></td>
+  <td><button class="btn gray" data-e="${k}" data-id="${esc(r.id)}">Edit</button><button class="btn ${active(r)?"red":"green"}" data-t="${k}" data-id="${esc(r.id)}">${active(r)?"Deactivate":"Restore"}</button></td></tr>`).join("")
+  || `<tr><td colspan="${e.cols.length+2}" class="empty">No ${e.label.toLowerCase()} found.</td></tr>`;
+ $("n_"+k).textContent = rows.length + " shown";
 }
+async function load(k){ try{ R[k] = await getAll(k); render(k); }catch(e){ fail(e,"Could not load "+k+"."); } }
 
-function renderAdmissions(){
- const search = $("admissionSearch").value.toLowerCase();
- const grade = $("admissionGrade").value;
- const status = $("admissionStatus").value;
-
- const filtered = admissionRecords.filter(item=>{
-  const matchesSearch =
-   (item.studentName||"").toLowerCase().includes(search) ||
-   (item.referenceNumber||"").toLowerCase().includes(search);
-  return matchesSearch &&
-   (!grade || item.applyingGrade===grade) &&
-   (!status || item.status===status);
- });
-
- $("admissionTable").innerHTML = filtered.map(item=>`
-  <tr>
-   <td>${escapeHTML(item.studentName)}</td>
-   <td>${escapeHTML(item.referenceNumber)}</td>
-   <td>${escapeHTML(item.applyingGrade)}</td>
-   <td>${escapeHTML(item.parentName)}</td>
-   <td>${escapeHTML(item.phone)}</td>
-   <td><span class="status ${escapeHTML(item.status)}">${escapeHTML(item.status)}</span></td>
-   <td><button class="btn" data-view-admission="${escapeHTML(item.id)}">View</button></td>
-  </tr>`).join("") ||
-  '<tr><td colspan="7" class="empty">No applications found.</td></tr>';
-}
-
-$("admissionSearch").addEventListener("input",renderAdmissions);
-$("admissionGrade").addEventListener("change",renderAdmissions);
-$("admissionStatus").addEventListener("change",renderAdmissions);
-$("refreshAdmissions").addEventListener("click",loadAdmissions);
-$("downloadAdmissions").addEventListener("click",()=>csvDownload("admissions.csv",admissionRecords));
-
-$("admissionTable").addEventListener("click",event=>{
- const button = event.target.closest("[data-view-admission]");
- if(!button) return;
- const item = admissionRecords.find(x=>x.id===button.dataset.viewAdmission);
- if(!item) return;
- selectedAdmission = item;
- $("selectedAdmissionId").value = item.id;
- $("applicantInformation").innerHTML = `
-  <p><strong>Student:</strong> ${escapeHTML(item.studentName)}</p>
-  <p><strong>Reference:</strong> ${escapeHTML(item.referenceNumber)}</p>
-  <p><strong>Date of birth:</strong> ${escapeHTML(item.dob)}</p>
-  <p><strong>Gender:</strong> ${escapeHTML(item.gender)}</p>
-  <p><strong>Previous school:</strong> ${escapeHTML(item.previousSchool)}</p>
-  <p><strong>Last class:</strong> ${escapeHTML(item.lastClass)}</p>
-  <p><strong>Applying grade:</strong> ${escapeHTML(item.applyingGrade)}</p>
-  <p><strong>Parent:</strong> ${escapeHTML(item.parentName)}</p>
-  <p><strong>Phone:</strong> ${escapeHTML(item.phone)}</p>
-  <p><strong>Email:</strong> ${escapeHTML(item.email)}</p>
-  <p><strong>Location:</strong> ${escapeHTML(item.location)}</p>
-  <p><strong>Submitted:</strong> ${escapeHTML(dateText(item.submittedAt))}</p>
-  <p><strong>Parent message:</strong> ${escapeHTML(item.message)}</p>
- `;
- $("decisionStatus").value = item.status || "PENDING";
- $("reportingDate").value = item.reportingDate || "";
- $("adminMessage").value = item.adminMessage || "";
- $("adminNotes").value = item.adminNotes || "";
- $("admissionDetails").style.display = "block";
- $("admissionDetails").scrollIntoView({behavior:"smooth"});
-});
-
-$("closeAdmission").addEventListener("click",()=>{
- $("admissionDetails").style.display="none";
- selectedAdmission=null;
-});
-
-$("saveAdmission").addEventListener("click",async()=>{
- if(!selectedAdmission) return;
- const status = $("decisionStatus").value;
- const reportingDate = status==="ACCEPTED" ? $("reportingDate").value : "";
- try{
-  await updateDoc(doc(db,"admissions",selectedAdmission.id),{
-   status,
-   reportingDate,
-   adminMessage:$("adminMessage").value.trim(),
-   adminNotes:$("adminNotes").value.trim()
-  });
-
-  const trackingRef = selectedAdmission.referenceNumber;
-  if(trackingRef){
-   await setDoc(doc(db,"admissionTracking",trackingRef),{
-    referenceNumber:trackingRef,
-    status,
-    adminMessage:$("adminMessage").value.trim(),
-    reportingDate,
-    updatedAt:serverTimestamp()
-   },{merge:true});
-  }
-
-  await logActivity("Updated admission decision for "+selectedAdmission.studentName);
-  showMessage("Admission decision saved.");
-  $("admissionDetails").style.display="none";
-  selectedAdmission=null;
-  await loadAdmissions();
-  await loadOverview();
- }catch(error){
-  showMessage("Could not save admission decision: "+error.message);
- }
-});
-
-$("registerAccepted").addEventListener("click",async()=>{
- if(!selectedAdmission) return;
- if(selectedAdmission.status!=="ACCEPTED" && $("decisionStatus").value!=="ACCEPTED"){
-  showMessage("First select ACCEPTED and save the admission decision.");
-  return;
- }
- const item=selectedAdmission;
- try{
-  const existing=await getCollection("students");
-  if(existing.some(s=>s.admissionNo===item.referenceNumber)){
-   showMessage("This applicant may already be registered.");
-   return;
-  }
-  await addDoc(collection(db,"students"),{
-   name:item.studentName,
-   admissionNo:item.referenceNumber,
-   grade:item.applyingGrade,
-   stream:"",
-   parentName:item.parentName,
-   phone:item.phone,
-   email:item.email,
-   dob:item.dob,
-   active:true,
-   createdAt:serverTimestamp()
-  });
-  await logActivity("Registered admitted student "+item.studentName);
-  showMessage("Student registered successfully.");
-  await loadStudents();
-  await loadOverview();
- }catch(error){
-  showMessage("Student registration failed: "+error.message);
- }
-});
-
-async function loadStudents(){
- try{
-  studentRecords=await getCollection("students");
-  renderStudents();
- }catch(error){
-  $("studentTable").innerHTML=`<tr><td colspan="7" class="empty">${escapeHTML(error.message)}</td></tr>`;
- }
-}
-
-function renderStudents(){
- const search=$("studentSearch").value.toLowerCase();
- const filtered=studentRecords.filter(item=>
-  (item.name||"").toLowerCase().includes(search) ||
-  (item.admissionNo||"").toLowerCase().includes(search)
- );
- $("studentTable").innerHTML=filtered.map(item=>`
-  <tr>
-   <td>${escapeHTML(item.name)}</td>
-   <td>${escapeHTML(item.admissionNo)}</td>
-   <td>${escapeHTML(item.grade)}</td>
-   <td>${escapeHTML(item.stream)}</td>
-   <td>${escapeHTML(item.parentName)}</td>
-   <td>${escapeHTML(item.phone)}</td>
-   <td>
-    <button class="btn gray" data-edit-student="${escapeHTML(item.id)}">Edit</button>
-    <button class="btn red" data-delete-student="${escapeHTML(item.id)}">Deactivate</button>
-   </td>
-  </tr>`).join("") || '<tr><td colspan="7" class="empty">No students found.</td></tr>';
-}
-
-$("studentSearch").addEventListener("input",renderStudents);
-
-$("studentForm").addEventListener("submit",async event=>{
- event.preventDefault();
- try{
-  await addDoc(collection(db,"students"),{
-   name:$("studentName").value.trim(),
-   admissionNo:$("studentAdmissionNo").value.trim(),
-   grade:$("studentGrade").value,
-   stream:$("studentStream").value.trim(),
-   parentName:$("studentParent").value.trim(),
-   phone:$("studentPhone").value.trim(),
-   email:$("studentEmail").value.trim(),
-   dob:$("studentDob").value,
-   active:true,
-   createdAt:serverTimestamp()
-  });
-  event.target.reset();
-  await logActivity("Registered a student");
-  showMessage("Student registered successfully.");
-  await loadStudents();
-  await loadOverview();
- }catch(error){
-  showMessage("Could not register student: "+error.message);
- }
-});
-
-$("studentTable").addEventListener("click",async event=>{
- const edit=event.target.closest("[data-edit-student]");
- const remove=event.target.closest("[data-delete-student]");
- if(edit){
-  const item=studentRecords.find(x=>x.id===edit.dataset.editStudent);
-  if(!item) return;
-  const name=prompt("Student full name:",item.name||"");
-  if(name===null) return;
-  const grade=prompt("Student grade:",item.grade||"");
-  if(grade===null) return;
+function wire(k){
+ const e = ENT[k];
+ $("q_"+k).oninput = $("i_"+k).onchange = () => render(k);
+ $("f_"+k).onsubmit = async ev => {
+  ev.preventDefault(); const r = check(e.fields, k+"_"); if(r.err) return toast(r.err,true);
   try{
-   await updateDoc(doc(db,"students",item.id),{name:name.trim(),grade:grade.trim()});
-   await logActivity("Edited student "+name);
-   await loadStudents();
-   showMessage("Student updated.");
-  }catch(error){showMessage(error.message)}
- }
- if(remove){
-  if(!confirm("Deactivate this student record?")) return;
+   if(e.uniq){ const d = await getDocs(query(collection(db,k),where(e.uniq,"==",r.o[e.uniq]),limit(1))); if(!d.empty) return toast(`That ${e.uniq} already exists.`,true); }
+   await addDoc(collection(db,k),{...r.o,active:true,createdAt:serverTimestamp(),createdBy:me.email});
+   ev.target.reset(); await log(`Added ${e.one.toLowerCase()}`); toast(e.one+" saved."); await load(k); if(k==="teachers"){ rebuildClassForm(); } overview();
+  }catch(er){ fail(er,"Could not save the record."); }
+ };
+ $("t_"+k).onclick = async ev => {
+  const b = ev.target.closest("button"); if(!b) return; const rec = (R[k]||[]).find(x=>x.id===b.dataset.id); if(!rec) return;
   try{
-   await updateDoc(doc(db,"students",remove.dataset.deleteStudent),{active:false});
-   await logActivity("Deactivated a student record");
-   await loadStudents();
-  }catch(error){showMessage(error.message)}
- }
-});
+   if(b.dataset.e){ const v = await ask({title:"Edit "+e.one.toLowerCase(),fields:e.fields,data:rec,ok:"Save changes"}); if(!v) return;
+    await updateDoc(doc(db,k,rec.id),{...v,updatedAt:serverTimestamp()}); await log(`Edited ${e.one.toLowerCase()} ${v.name||""}`); toast("Updated."); }
+   else if(b.dataset.t){ const on = active(rec); if(on && !await ask({title:"Deactivate this record?",message:"It will be hidden but not deleted. You can restore it later.",ok:"Deactivate",danger:1})) return;
+    await updateDoc(doc(db,k,rec.id),{active:!on}); await log((on?"Deactivated ":"Restored ")+e.one.toLowerCase()); toast(on?"Deactivated.":"Restored."); }
+   await load(k); overview();
+  }catch(er){ fail(er,"Could not update the record."); }
+ };
+}
+function rebuildClassForm(){ const s = $("classes_classTeacher"); if(s) s.innerHTML = `<option value="">Select</option>`+teacherNames().map(n=>`<option>${esc(n)}</option>`).join(""); }
 
-async function loadTeachers(){
+/* ---------- overview ---------- */
+const bars = o => { const m = Math.max(1,...Object.values(o)); return Object.entries(o).map(([k,v])=>`<div class="bar"><b>${esc(k)}</b><i style="width:${v/m*60}%"></i><span>${v}</span></div>`).join(""); };
+async function overview(){
  try{
-  teacherRecords=await getCollection("teachers");
-  renderTeachers();
-  $("classTeacher").innerHTML='<option value="">Select teacher</option>'+
-   teacherRecords.map(t=>`<option value="${escapeHTML(t.name)}">${escapeHTML(t.name)}</option>`).join("");
- }catch(error){
-  $("teacherTable").innerHTML=`<tr><td colspan="6" class="empty">${escapeHTML(error.message)}</td></tr>`;
- }
+  const [ad, an, ac] = await Promise.all([getAll("admissions"),getAll("announcements"),getAll("activityLogs")]);
+  R.admissions = ad; R.announcements = an;
+  const st = (R.students||[]).filter(active), c = s => ad.filter(x=>x.status===s).length;
+  $("stats").innerHTML = [["Students",st.length],["Teachers",(R.teachers||[]).filter(active).length],["Pending admissions",c("PENDING")],["Accepted",c("ACCEPTED")],["Classes",(R.classes||[]).filter(active).length],["Departments",(R.departments||[]).filter(active).length],["Published news",an.filter(x=>x.status==="PUBLISHED").length]]
+   .map(([l,v])=>`<div class="stat"><small>${l}</small><h2>${v}</h2></div>`).join("");
+  $("chA").innerHTML = bars({Pending:c("PENDING"),Accepted:c("ACCEPTED"),Denied:c("DENIED")});
+  $("chS").innerHTML = bars(Object.fromEntries(GRADES.map(g=>[g,st.filter(s=>s.grade===g).length])));
+  ac.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  $("act").innerHTML = ac.slice(0,12).map(i=>`<tr><td>${esc(i.activity)}</td><td>${esc(i.user)}</td><td>${esc(dt(i.createdAt))}</td></tr>`).join("") || '<tr><td colspan="3" class="empty">No activity yet.</td></tr>';
+ }catch(e){ console.error(e.code); }
 }
 
-function renderTeachers(){
- const search=$("teacherSearch").value.toLowerCase();
- const filtered=teacherRecords.filter(item=>
-  (item.name||"").toLowerCase().includes(search) ||
-  (item.staffNo||"").toLowerCase().includes(search)
- );
- $("teacherTable").innerHTML=filtered.map(item=>`
-  <tr>
-   <td>${escapeHTML(item.name)}</td>
-   <td>${escapeHTML(item.staffNo)}</td>
-   <td>${escapeHTML(item.email)}</td>
-   <td>${escapeHTML(item.phone)}</td>
-   <td>${escapeHTML(item.subjects)}</td>
-   <td>
-    <button class="btn gray" data-edit-teacher="${escapeHTML(item.id)}">Edit</button>
-    <button class="btn red" data-delete-teacher="${escapeHTML(item.id)}">Delete</button>
-   </td>
-  </tr>`).join("") || '<tr><td colspan="6" class="empty">No teachers found.</td></tr>';
+/* ---------- admissions ---------- */
+function aRender(){
+ const q = $("aq").value.toLowerCase(), g = $("ag").value, s = $("as").value;
+ const rows = (R.admissions||[]).filter(i => ((i.studentName||"").toLowerCase().includes(q)||(i.referenceNumber||"").toLowerCase().includes(q)) && (!g||i.applyingGrade===g) && (!s||i.status===s));
+ $("aT").innerHTML = rows.map(i=>`<tr><td>${esc(i.studentName)}</td><td>${esc(i.referenceNumber)}</td><td>${esc(i.applyingGrade)}</td><td>${esc(i.parentName)}</td><td>${esc(i.phone)}</td><td><span class="tag ${esc(i.status)}">${esc(i.status)}</span></td><td><button class="btn" data-v="${esc(i.id)}">View</button></td></tr>`).join("") || '<tr><td colspan="7" class="empty">No applications found.</td></tr>';
 }
+async function aLoad(){ try{ R.admissions = await getAll("admissions"); aRender(); }catch(e){ fail(e,"Could not load applications."); } }
+function aClose(){ $("aD").style.display="none"; sel=null; }
 
-$("teacherSearch").addEventListener("input",renderTeachers);
-
-$("teacherForm").addEventListener("submit",async event=>{
- event.preventDefault();
- try{
-  await addDoc(collection(db,"teachers"),{
-   name:$("teacherName").value.trim(),
-   staffNo:$("teacherStaffNo").value.trim(),
-   email:$("teacherEmail").value.trim(),
-   phone:$("teacherPhone").value.trim(),
-   subjects:$("teacherSubjects").value.trim(),
-   department:$("teacherDepartment").value.trim(),
-   createdAt:serverTimestamp()
-  });
-  event.target.reset();
-  await logActivity("Registered a teacher");
-  showMessage("Teacher registered.");
-  await loadTeachers();
-  await loadOverview();
- }catch(error){showMessage("Could not register teacher: "+error.message)}
-});
-
-$("teacherTable").addEventListener("click",async event=>{
- const edit=event.target.closest("[data-edit-teacher]");
- const remove=event.target.closest("[data-delete-teacher]");
- if(edit){
-  const item=teacherRecords.find(x=>x.id===edit.dataset.editTeacher);
-  if(!item) return;
-  const name=prompt("Teacher name:",item.name||"");
-  if(name===null) return;
-  const phone=prompt("Phone:",item.phone||"");
-  if(phone===null) return;
-  const subjects=prompt("Teaching subjects:",item.subjects||"");
-  if(subjects===null) return;
+function wireAdmissions(){
+ ["aq","ag","as"].forEach(i=>{ $(i).oninput = $(i).onchange = aRender; });
+ $("aRefresh").onclick = aLoad; $("aClose").onclick = aClose;
+ $("aT").onclick = ev => {
+  const b = ev.target.closest("[data-v]"); if(!b) return; const i = R.admissions.find(x=>x.id===b.dataset.v); if(!i) return; sel = i;
+  const L = (k,v)=>`<p><strong>${k}:</strong> ${esc(v)}</p>`;
+  $("aI").innerHTML = L("Student",i.studentName)+L("Reference",i.referenceNumber)+L("Date of birth",i.dob)+L("Gender",i.gender)+L("Previous school",i.previousSchool)+L("Last class",i.lastClass)+L("Applying grade",i.applyingGrade)+L("Parent",i.parentName)+L("Phone",i.phone)+L("Email",i.email)+L("Location",i.location)+L("Submitted",dt(i.submittedAt))+L("Parent message",i.message);
+  $("dS").value = i.status||"PENDING"; $("dR").value = i.reportingDate||""; $("dM").value = i.adminMessage||""; $("dN").value = i.adminNotes||"";
+  $("aD").style.display = "block"; $("aD").scrollIntoView({behavior:"smooth"});
+ };
+ $("aSave").onclick = async () => {
+  if(!sel) return; const status = $("dS").value, reportingDate = status==="ACCEPTED" ? $("dR").value : "", adminMessage = $("dM").value.trim(), adminNotes = $("dN").value.trim();
+  if(status==="ACCEPTED" && !reportingDate) return toast("Choose a reporting date for accepted applicants.",true);
+  const b = $("aSave"); b.disabled = true;
   try{
-   await updateDoc(doc(db,"teachers",item.id),{
-    name:name.trim(),phone:phone.trim(),subjects:subjects.trim()
-   });
-   await logActivity("Updated teacher "+name);
-   await loadTeachers();
-   showMessage("Teacher updated.");
-  }catch(error){showMessage(error.message)}
- }
- if(remove){
-  if(!confirm("Permanently delete this teacher record?")) return;
+   await updateDoc(doc(db,"admissions",sel.id),{status,reportingDate,adminMessage,adminNotes});
+   if(sel.referenceNumber) await setDoc(doc(db,"admissionTracking",sel.referenceNumber),{referenceNumber:sel.referenceNumber,status,adminMessage,reportingDate,updatedAt:serverTimestamp()},{merge:true});
+   await log("Updated admission decision for "+sel.studentName); toast("Decision saved."); aClose(); await aLoad(); overview();
+  }catch(e){ fail(e,"Could not save the decision."); } finally{ b.disabled = false; }
+ };
+ $("aReg").onclick = async () => {
+  if(!sel) return; if(sel.status!=="ACCEPTED") return toast("Accept and save the decision first.",true);
   try{
-   await deleteDoc(doc(db,"teachers",remove.dataset.deleteTeacher));
-   await logActivity("Deleted a teacher record");
-   await loadTeachers();
-   await loadOverview();
-  }catch(error){showMessage(error.message)}
- }
-});
-
-async function loadClasses(){
- try{
-  classRecords=await getCollection("classes");
-  $("classTable").innerHTML=classRecords.map(item=>`
-   <tr>
-    <td>${escapeHTML(item.grade)}</td>
-    <td>${escapeHTML(item.stream)}</td>
-    <td>${escapeHTML(item.classTeacher)}</td>
-    <td><button class="btn red" data-delete-class="${escapeHTML(item.id)}">Delete</button></td>
-   </tr>`).join("") || '<tr><td colspan="4" class="empty">No classes created.</td></tr>';
- }catch(error){
-  $("classTable").innerHTML=`<tr><td colspan="4" class="empty">${escapeHTML(error.message)}</td></tr>`;
- }
+   const d = await getDocs(query(collection(db,"students"),where("admissionNo","==",sel.referenceNumber),limit(1))); if(!d.empty) return toast("This applicant is already registered.",true);
+   await addDoc(collection(db,"students"),{name:sel.studentName,admissionNo:sel.referenceNumber,grade:sel.applyingGrade,stream:"",parentName:sel.parentName,phone:sel.phone,email:sel.email,dob:sel.dob,active:true,createdAt:serverTimestamp(),createdBy:me.email});
+   await log("Registered admitted student "+sel.studentName); toast("Student registered."); await load("students"); overview();
+  }catch(e){ fail(e,"Student registration failed."); }
+ };
 }
 
-$("classForm").addEventListener("submit",async event=>{
- event.preventDefault();
- try{
-  await addDoc(collection(db,"classes"),{
-   grade:$("classGrade").value,
-   stream:$("streamName").value.trim(),
-   classTeacher:$("classTeacher").value,
-   createdAt:serverTimestamp()
-  });
-  event.target.reset();
-  await logActivity("Created a class or stream");
-  showMessage("Class created.");
-  await loadClasses();
- }catch(error){showMessage("Could not create class: "+error.message)}
-});
-
-$("classTable").addEventListener("click",async event=>{
- const button=event.target.closest("[data-delete-class]");
- if(!button) return;
- if(!confirm("Delete this class record?")) return;
- try{
-  await deleteDoc(doc(db,"classes",button.dataset.deleteClass));
-  await logActivity("Deleted a class record");
-  await loadClasses();
- }catch(error){showMessage(error.message)}
-});
-
-async function loadDepartments(){
- try{
-  departmentRecords=await getCollection("departments");
-  $("departmentTable").innerHTML=departmentRecords.map(item=>`
-   <tr>
-    <td>${escapeHTML(item.name)}</td>
-    <td>${escapeHTML(item.head)}</td>
-    <td>${escapeHTML(item.description)}</td>
-    <td>
-     <button class="btn gray" data-edit-department="${escapeHTML(item.id)}">Edit</button>
-     <button class="btn red" data-delete-department="${escapeHTML(item.id)}">Delete</button>
-    </td>
-   </tr>`).join("") || '<tr><td colspan="4" class="empty">No departments found.</td></tr>';
- }catch(error){
-  $("departmentTable").innerHTML=`<tr><td colspan="4" class="empty">${escapeHTML(error.message)}</td></tr>`;
- }
+/* ---------- announcements ---------- */
+function nRender(){
+ const rows = [...(R.announcements||[])].sort((a,b)=>(b.publishAt?.seconds||0)-(a.publishAt?.seconds||0));
+ $("nT2").innerHTML = rows.map(i=>`<tr><td>${esc(i.title)}</td><td>${esc(i.category)}</td><td><span class="tag ${esc(i.status)}">${esc(i.status)}</span></td><td>${esc(dt(i.publishAt))}</td>
+  <td><button class="btn gray" data-p="${esc(i.id)}">${i.status==="PUBLISHED"?"Unpublish":"Publish"}</button><button class="btn red" data-d="${esc(i.id)}">Delete</button></td></tr>`).join("") || '<tr><td colspan="5" class="empty">No announcements yet.</td></tr>';
 }
-
-$("departmentForm").addEventListener("submit",async event=>{
- event.preventDefault();
+async function nLoad(){
  try{
-  await addDoc(collection(db,"departments"),{
-   name:$("departmentName").value.trim(),
-   head:$("departmentHead").value.trim(),
-   description:$("departmentDescription").value.trim(),
-   createdAt:serverTimestamp()
-  });
-  event.target.reset();
-  await logActivity("Created a department");
-  showMessage("Department saved.");
-  await loadDepartments();
-  await loadOverview();
- }catch(error){showMessage("Could not save department: "+error.message)}
-});
-
-$("departmentTable").addEventListener("click",async event=>{
- const edit=event.target.closest("[data-edit-department]");
- const remove=event.target.closest("[data-delete-department]");
- if(edit){
-  const item=departmentRecords.find(x=>x.id===edit.dataset.editDepartment);
-  if(!item) return;
-  const name=prompt("Department name:",item.name||"");
-  if(name===null) return;
-  const head=prompt("Head of department:",item.head||"");
-  if(head===null) return;
-  const description=prompt("Description:",item.description||"");
-  if(description===null) return;
+  R.announcements = await getAll("announcements"); const now = Date.now();
+  // Promote scheduled items whose date has arrived
+  for(const a of R.announcements) if(a.status==="SCHEDULED" && a.publishAt?.toMillis && a.publishAt.toMillis()<=now){ await updateDoc(doc(db,"announcements",a.id),{status:"PUBLISHED"}); a.status="PUBLISHED"; }
+  nRender();
+ }catch(e){ fail(e,"Could not load announcements."); }
+}
+function wireNews(){
+ $("nF").onsubmit = async ev => {
+  ev.preventDefault(); const p = $("nP").value, x = $("nE").value, pub = p ? new Date(p+"T00:00:00") : new Date();
+  if(x && p && x < p) return toast("Expiry date must be after the publish date.",true);
   try{
-   await updateDoc(doc(db,"departments",item.id),{
-    name:name.trim(),head:head.trim(),description:description.trim()
-   });
-   await logActivity("Updated department "+name);
-   await loadDepartments();
-  }catch(error){showMessage(error.message)}
- }
- if(remove){
-  if(!confirm("Delete this department?")) return;
+   await addDoc(collection(db,"announcements"),{title:$("nT").value.trim(),category:$("nC").value,body:$("nB").value.trim(),
+    status: pub.getTime()>Date.now()+60000 ? "SCHEDULED" : "PUBLISHED", publishAt:Timestamp.fromDate(pub), expiresAt:x?Timestamp.fromDate(new Date(x+"T23:59:59")):null, createdAt:serverTimestamp(), createdBy:me.email});
+   ev.target.reset(); await log("Saved an announcement"); toast("Announcement saved."); await nLoad(); overview();
+  }catch(e){ fail(e,"Could not save the announcement."); }
+ };
+ $("nT2").onclick = async ev => {
+  const b = ev.target.closest("button"); if(!b) return; const id = b.dataset.p||b.dataset.d, i = R.announcements.find(x=>x.id===id); if(!i) return;
   try{
-   await deleteDoc(doc(db,"departments",remove.dataset.deleteDepartment));
-   await logActivity("Deleted a department");
-   await loadDepartments();
-   await loadOverview();
-  }catch(error){showMessage(error.message)}
- }
-});
-
-async function loadAnnouncements(){
- try{
-  announcementRecords=await getCollection("announcements");
-  $("announcementTable").innerHTML=announcementRecords.map(item=>`
-   <tr>
-    <td>${escapeHTML(item.title)}</td>
-    <td>${escapeHTML(item.category)}</td>
-    <td><span class="status ${escapeHTML(item.status)}">${escapeHTML(item.status)}</span></td>
-    <td>${escapeHTML(dateText(item.createdAt))}</td>
-    <td>
-     <button class="btn gray" data-toggle-announcement="${escapeHTML(item.id)}">${item.status==="PUBLISHED"?"Unpublish":"Publish"}</button>
-     <button class="btn red" data-delete-announcement="${escapeHTML(item.id)}">Delete</button>
-    </td>
-   </tr>`).join("") || '<tr><td colspan="5" class="empty">No announcements found.</td></tr>';
- }catch(error){
-  $("announcementTable").innerHTML=`<tr><td colspan="5" class="empty">${escapeHTML(error.message)}</td></tr>`;
- }
+   if(b.dataset.p){ const n = i.status==="PUBLISHED"?"DRAFT":"PUBLISHED"; await updateDoc(doc(db,"announcements",id),{status:n}); await log(n==="PUBLISHED"?"Published an announcement":"Unpublished an announcement"); }
+   else{ if(!await ask({title:"Delete this announcement?",message:"This cannot be undone.",ok:"Delete",danger:1})) return; await deleteDoc(doc(db,"announcements",id)); await log("Deleted an announcement"); }
+   await nLoad(); overview();
+  }catch(e){ fail(e,"Could not update the announcement."); }
+ };
 }
 
-$("announcementForm").addEventListener("submit",async event=>{
- event.preventDefault();
+/* ---------- settings ---------- */
+async function sLoad(){
  try{
-  const publishDate=$("announcementPublishDate").value;
-  const expiryDate=$("announcementExpiryDate").value;
-  await addDoc(collection(db,"announcements"),{
-   title:$("announcementTitle").value.trim(),
-   category:$("announcementCategory").value,
-   body:$("announcementBody").value.trim(),
-   status:"PUBLISHED",
-   publishAt:publishDate?Timestamp.fromDate(new Date(publishDate+"T00:00:00")):serverTimestamp(),
-   expiresAt:expiryDate?Timestamp.fromDate(new Date(expiryDate+"T23:59:59")):null,
-   createdAt:serverTimestamp(),
-   createdBy:currentUser.email
-  });
-  event.target.reset();
-  await logActivity("Published an announcement");
-  showMessage("Announcement published.");
-  await loadAnnouncements();
-  await loadOverview();
- }catch(error){showMessage("Could not publish announcement: "+error.message)}
-});
-
-$("announcementTable").addEventListener("click",async event=>{
- const toggle=event.target.closest("[data-toggle-announcement]");
- const remove=event.target.closest("[data-delete-announcement]");
- if(toggle){
-  const item=announcementRecords.find(x=>x.id===toggle.dataset.toggleAnnouncement);
-  if(!item) return;
-  const next=item.status==="PUBLISHED"?"DRAFT":"PUBLISHED";
-  try{
-   await updateDoc(doc(db,"announcements",item.id),{status:next});
-   await logActivity(next==="PUBLISHED"?"Published an announcement":"Unpublished an announcement");
-   await loadAnnouncements();
-   await loadOverview();
-  }catch(error){showMessage(error.message)}
- }
- if(remove){
-  if(!confirm("Delete this announcement?")) return;
-  try{
-   await deleteDoc(doc(db,"announcements",remove.dataset.deleteAnnouncement));
-   await logActivity("Deleted an announcement");
-   await loadAnnouncements();
-   await loadOverview();
-  }catch(error){showMessage(error.message)}
- }
-});
-
-async function loadSettings(){
- try{
-  const profile=await getDoc(doc(db,"users",currentUser.uid));
-  if(profile.exists()){
-   $("profileUsername").value=profile.data().username||"";
-   $("profileEmail").value=currentUser.email||"";
-  }
-
-  const settings=await getDoc(doc(db,"schoolSettings","main"));
-  if(settings.exists()){
-   const data=settings.data();
-   $("schoolName").value=data.schoolName||$("schoolName").value;
-   $("schoolMotto").value=data.motto||$("schoolMotto").value;
-   $("schoolLocation").value=data.location||$("schoolLocation").value;
-   $("schoolAddress").value=data.address||$("schoolAddress").value;
-   $("schoolPrincipal").value=data.principal||$("schoolPrincipal").value;
-   $("schoolEmail").value=data.email||"";
-   $("schoolPhone").value=data.phone||"";
-  }
- }catch(error){console.error("Settings load error:",error)}
+  const s = await getDoc(doc(db,"schoolSettings","main")); if(!s.exists()) return; const d = s.data();
+  [["sN","schoolName"],["sM","motto"],["sL","location"],["sA","address"],["sP","principal"],["sE","email"],["sT","phone"]].forEach(([i,k])=>{ if(d[k]) $(i).value = d[k]; });
+ }catch(e){ console.error(e.code); }
+}
+function wireSettings(){
+ $("pF").onsubmit = async ev => { ev.preventDefault(); const u = $("pU").value.trim();
+  if(u.length<3||u.length>30) return toast("Username must be 3 to 30 characters.",true);
+  try{ await updateDoc(doc(db,"users",me.uid),{username:u}); $("uName").textContent = u; await log("Updated administrator profile"); toast("Profile updated."); }catch(e){ fail(e,"Could not update the profile."); } };
+ $("sF").onsubmit = async ev => { ev.preventDefault();
+  try{ await setDoc(doc(db,"schoolSettings","main"),{schoolName:$("sN").value.trim(),motto:$("sM").value.trim(),location:$("sL").value.trim(),address:$("sA").value.trim(),principal:$("sP").value.trim(),email:$("sE").value.trim(),phone:$("sT").value.trim(),updatedAt:serverTimestamp()},{merge:true}); await log("Updated school information"); toast("School information saved."); }catch(e){ fail(e,"Could not save school information."); } };
+ $("pw").onclick = async () => { try{ await sendPasswordResetEmail(auth,me.email); toast("Password reset email sent."); }catch(e){ fail(e,"Could not send the reset email."); } };
 }
 
-$("profileForm").addEventListener("submit",async event=>{
- event.preventDefault();
- try{
-  await updateDoc(doc(db,"users",currentUser.uid),{
-   username:$("profileUsername").value.trim()
-  });
-  await logActivity("Updated administrator profile");
-  showMessage("Profile updated.");
- }catch(error){showMessage("Could not update profile: "+error.message)}
-});
+/* ---------- startup, theme, idle timeout ---------- */
+function setTheme(t){ document.documentElement.dataset.theme = t; $("theme").textContent = t==="dark" ? "Light mode" : "Dark mode"; try{ localStorage.setItem("nf_theme",t); }catch(e){} }
+let idle; const bump = () => { clearTimeout(idle); idle = setTimeout(async()=>{ await signOut(auth); location.replace("login.html"); }, IDLE_MIN*60000); };
 
-$("schoolForm").addEventListener("submit",async event=>{
- event.preventDefault();
- try{
-  await setDoc(doc(db,"schoolSettings","main"),{
-   schoolName:$("schoolName").value.trim(),
-   motto:$("schoolMotto").value.trim(),
-   location:$("schoolLocation").value.trim(),
-   address:$("schoolAddress").value.trim(),
-   principal:$("schoolPrincipal").value.trim(),
-   email:$("schoolEmail").value.trim(),
-   phone:$("schoolPhone").value.trim(),
-   updatedAt:serverTimestamp()
-  },{merge:true});
-  await logActivity("Updated school information");
-  showMessage("School information saved.");
- }catch(error){showMessage("Could not save school information: "+error.message)}
-});
+function denied(m){ $("loading").style.display="none"; $("app").style.display="none"; $("denied").style.display="block"; $("deniedMsg").textContent = m; }
 
-$("passwordReset").addEventListener("click",async()=>{
- if(!currentUser?.email) return;
- try{
-  await sendPasswordResetEmail(auth,currentUser.email);
-  showMessage("Password reset email sent to "+currentUser.email);
- }catch(error){showMessage(error.message)}
-});
-
-async function startDashboard(user){
- currentUser=user;
-
- const profileRef=doc(db,"users",user.uid);
- const profileSnapshot=await getDoc(profileRef);
-
- if(!profileSnapshot.exists()){
-  throw new Error("Your Firebase account does not have a matching users profile.");
- }
-
- const profile=profileSnapshot.data();
-
- if(profile.role!=="ADMIN"){
-  throw new Error("This account is not assigned the ADMIN role.");
- }
-
- if(profile.active!==true){
-  throw new Error("This ADMIN account is inactive. Contact the system administrator.");
- }
-
- if(profile.email && profile.email.toLowerCase()!==user.email.toLowerCase()){
-  throw new Error("The email on your user profile does not match your signed-in account.");
- }
-
- $("adminName").textContent=profile.username||"Administrator";
- $("adminEmail").textContent=user.email||"";
- $("profileUsername").value=profile.username||"";
- $("profileEmail").value=user.email||"";
-
- $("loadingScreen").style.display="none";
- $("loginError").style.display="none";
- $("dashboard").style.display="block";
-
- await Promise.all([
-  loadOverview(),
-  loadAdmissions(),
-  loadStudents(),
-  loadTeachers(),
-  loadClasses(),
-  loadDepartments(),
-  loadAnnouncements(),
-  loadSettings()
- ]);
+async function start(user){
+ const p = await getDoc(doc(db,"users",user.uid)); const d = p.exists() ? p.data() : null;
+ if(!d || d.role!=="ADMIN" || d.active!==true || String(d.email||"").toLowerCase()!==String(user.email||"").toLowerCase()){ await signOut(auth); throw new Error("denied"); }
+ me = user; buildUI();
+ $("uName").textContent = d.username||"Administrator"; $("uMail").textContent = user.email; $("pU").value = d.username||""; $("pE").value = user.email;
+ $("nav").onclick = e => { const b = e.target.closest("[data-s]"); if(b) show(b.dataset.s); };
+ $("burger").onclick = () => $("side").classList.toggle("open");
+ $("theme").onclick = () => setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+ $("logout").onclick = async () => { await signOut(auth); location.href = "login.html"; };
+ $("content").addEventListener("click", async e => { const b = e.target.closest("[data-csv]"); if(!b) return; try{ csv(b.dataset.csv+"-report.csv", await getAll(b.dataset.csv)); }catch(er){ fail(er,"Could not download the report."); } });
+ Object.keys(ENT).forEach(wire); wireAdmissions(); wireNews(); wireSettings();
+ ["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,bump,{passive:true})); bump();
+ $("loading").style.display="none"; $("app").style.display="block";
+ await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),aLoad(),nLoad(),sLoad()]);
+ rebuildClassForm(); overview();
 }
 
-function showLoginError(message){
- $("loadingScreen").style.display="none";
- $("dashboard").style.display="none";
- $("loginError").style.display="block";
- $("errorMessage").textContent=message;
-}
-
-$("logoutButton").addEventListener("click",async()=>{
- try{
-  await signOut(auth);
-  location.href="login.html";
- }catch(error){
-  showMessage("Sign out failed: "+error.message);
- }
+try{ localStorage.getItem("nf_theme")==="dark" && (document.documentElement.dataset.theme="dark"); }catch(e){}
+await setPersistence(auth, browserSessionPersistence);
+onAuthStateChanged(auth, async user => {
+ if(!user) return denied("Your session was not detected. Please sign in again.");
+ if(started) return; started = true;
+ try{ await start(user); }catch(e){ console.warn("Admin access:", e.message||e.code); started = false; denied("Access denied. Please sign in with an administrator account."); }
 });
-
-try{
- await setPersistence(auth,browserLocalPersistence);
-
- onAuthStateChanged(auth,async user=>{
-  if(!user){
-   showLoginError("Your Firebase login session was not detected. Please sign in again.");
-   return;
-  }
-
-  try{
-   await startDashboard(user);
-  }catch(error){
-   console.error("ADMIN access error:",error);
-   showLoginError(error.message);
-  }
- });
-}catch(error){
- showLoginError("Firebase could not start: "+error.message);
-}
 </script>
-
 </body>
 </html>
