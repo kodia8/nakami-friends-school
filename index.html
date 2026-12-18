@@ -39,7 +39,7 @@ button{font-family:inherit;cursor:pointer}
 /* Loading screen. The CSS animation at the end hides it after 5 seconds even if JavaScript fails. */
 #loadingScreen{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;transition:opacity .5s;animation:autohide .4s ease 5s forwards}
 @keyframes autohide{to{opacity:0;visibility:hidden}}
-.loading-content .loading-logo{width:112px;height:98px;object-fit:contain;background:#fff;border-radius:14px;padding:7px;display:block;margin:0 auto 18px;box-shadow:0 10px 35px #0005}
+.loading-content .loading-logo{width:168px;height:146px;object-fit:contain;background:#fff;border-radius:14px;padding:7px;display:block;margin:0 auto 18px;box-shadow:0 10px 35px #0005}
 .loading-content h1{font-family:'Playfair Display',serif;font-size:30px}
 .loading-content p{color:var(--gold);letter-spacing:4px;font-weight:700;margin-top:8px}
 .loading-line{width:150px;height:3px;background:#ffffff35;margin:25px auto 0;overflow:hidden}
@@ -52,7 +52,7 @@ header{background:#fff;position:sticky;top:0;z-index:1000;transition:box-shadow 
 header.scrolled{box-shadow:0 3px 15px #00000018}
 .header-content{display:flex;justify-content:space-between;align-items:center;min-height:82px;gap:20px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-logo{width:64px;height:64px;background:#fff;border:1px solid var(--border);display:grid;place-items:center;font-size:22px;font-weight:800;border-radius:8px;flex:none;overflow:hidden;box-shadow:0 4px 14px #092b5218}.brand-logo img{width:100%;height:100%;object-fit:contain;padding:4px}.brand-logo .logo-fallback{display:none;width:100%;height:100%;place-items:center;background:var(--navy);color:var(--gold)}
+.brand-logo{width:88px;height:82px;background:#fff;border:1px solid var(--border);display:grid;place-items:center;font-size:22px;font-weight:800;border-radius:8px;flex:none;overflow:hidden;box-shadow:0 4px 14px #092b5218}.brand-logo img{width:100%;height:100%;object-fit:contain;padding:3px;image-rendering:auto;filter:contrast(1.08)}.brand-logo .logo-fallback{display:none;width:100%;height:100%;place-items:center;background:var(--navy);color:var(--gold)}
 .brand-name{color:var(--navy);font-family:'Playfair Display',serif;font-size:18px;line-height:1.3;font-weight:700}
 .brand-motto{color:#a77a0a;font-size:11px;font-weight:800;letter-spacing:3px}
 nav{display:flex;align-items:center;gap:18px}
@@ -110,7 +110,7 @@ nav .admin-link{background:var(--navy);color:#fff;padding:11px 15px;border-radiu
 .achievement-item p{color:#d9e4ef;font-size:13px}
 
 .gallery-card{background:#fff;border:1px solid var(--border);overflow:hidden}
-.gallery-card img{width:100%;height:250px;object-fit:cover;display:block;transition:transform .4s;background:var(--light)}
+.gallery-card img{width:100%;height:250px;cursor:zoom-in;object-fit:cover;display:block;transition:transform .4s;background:var(--light)}
 .gallery-card:hover img{transform:scale(1.04)}
 .gallery-caption{padding:16px}.gallery-caption h3{color:var(--navy);font-size:15px}.gallery-caption p{color:var(--muted);font-size:12px}
 
@@ -202,6 +202,26 @@ footer{border-top:4px solid var(--gold)}
 @media(max-width:550px){.hero-content{padding:70px 0}.hero-label{letter-spacing:2px}.brand-logo{width:48px;height:48px}.brand-motto{letter-spacing:2px}.about-panel,.tracking-panel{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* Logo clarity and interactive school features */
+.brand-logo{border:2px solid #e8b94f;background:#fff;padding:2px;box-shadow:0 7px 24px #092b5230}
+.loading-content .loading-logo{border:2px solid #e8b94f;object-fit:contain}
+.logo-fallback{font-family:Georgia,serif;font-size:28px}
+.news-tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:-18px auto 28px;max-width:760px}
+.news-tools input,.news-tools select{min-width:220px;flex:1;padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--dark);font:inherit}
+.news-count{font-size:12px;color:var(--muted);text-align:center;margin:-14px 0 18px}
+#galleryViewer{position:fixed;inset:0;z-index:15000;background:#031326ed;display:none;align-items:center;justify-content:center;padding:24px}
+#galleryViewer.open{display:flex}
+#galleryViewer figure{max-width:min(1100px,94vw);max-height:90vh;text-align:center}
+#galleryViewer img{max-width:100%;max-height:78vh;object-fit:contain;border:4px solid #fff;border-radius:12px;box-shadow:0 20px 70px #0008}
+#galleryViewer figcaption{color:#fff;font-weight:700;margin-top:12px}
+#galleryViewer button{position:absolute;top:18px;right:20px;background:#fff;color:#092b52;border:0;border-radius:50%;width:46px;height:46px;font-size:25px;font-weight:700;cursor:pointer}
+.hero-seal{position:absolute;right:max(5%,calc((100vw - 1200px)/2));top:50%;transform:translateY(-50%);width:190px;height:190px;background:#fff;border:4px solid var(--gold);border-radius:50%;padding:13px;box-shadow:0 18px 50px #0005;display:grid;place-items:center}
+.hero-seal img{width:100%;height:100%;object-fit:contain}
+.hero{position:relative}
+@media(max-width:1050px){.hero-seal{width:140px;height:140px;right:4%}.hero-content{max-width:68%}}
+@media(max-width:700px){.hero-seal{position:static;transform:none;width:110px;height:110px;margin:0 0 22px}.hero-content{max-width:100%;padding:65px 0}.news-tools{margin-top:-10px}.news-tools input,.news-tools select{min-width:100%}}
+@media(prefers-reduced-motion:reduce){#galleryViewer img{transition:none}}
 </style>
 </head>
 <body>
@@ -229,7 +249,7 @@ footer{border-top:4px solid var(--gold)}
 
 <main id="main">
 <section class="hero" id="home">
- <div class="container"><div class="hero-content">
+ <div class="container"><div class="hero-content"><div class="hero-seal"><img src="school-logo.jpg" alt="Official Nakami Friends Senior School crest"></div>
   <div class="hero-label">WELCOME TO NAKAMI FRIENDS SENIOR SCHOOL</div>
   <h1>Education for Excellence. <span>Building Tomorrow.</span></h1>
   <p>We are committed to creating a supportive learning environment where learners develop knowledge, discipline, confidence and responsibility for a better future.</p>
@@ -325,7 +345,7 @@ footer{border-top:4px solid var(--gold)}
 <section class="section" id="announcements">
  <div class="container">
   <div class="section-heading"><span class="eyebrow">LATEST UPDATES</span><h2>News and Announcements</h2><div class="gold-line"></div><p>Official school announcements and important information published by the administration.</p></div>
-  <div class="announcement-list" id="publicAnnouncements"><div class="empty-message">Loading school announcements...</div></div>
+  <div class="news-tools"><input id="newsSearch" type="search" placeholder="Search school announcements..." aria-label="Search announcements"><select id="newsCategory" aria-label="Filter announcements by category"><option value="">All categories</option><option>General</option><option>Admissions</option><option>Academic</option><option>Events</option><option>Notice</option></select></div><p class="news-count" id="newsCount" aria-live="polite"></p><div class="announcement-list" id="publicAnnouncements"><div class="empty-message">Loading school announcements...</div></div>
  </div>
 </section>
 
@@ -386,7 +406,7 @@ footer{border-top:4px solid var(--gold)}
   <div class="footer-bottom"><p>&copy; <span id="currentYear"></span> Nakami Friends Senior School. All Rights Reserved.</p></div>
  </div>
 </footer>
-<button id="toTop" aria-label="Back to top">&#8593;</button>
+<button id="toTop" aria-label="Back to top">&#8593;</button><div id="galleryViewer" role="dialog" aria-modal="true" aria-label="School gallery image viewer"><button type="button" id="galleryClose" aria-label="Close image viewer">&times;</button><figure><img id="galleryLarge" alt=""><figcaption id="galleryCaption"></figcaption></figure></div>
 
 <!-- Page behaviour (menu, loader, gallery fallback). Kept separate from the Firebase script so it always runs. -->
 <script>
@@ -550,6 +570,19 @@ onSnapshot(
  snapshot=>render(snapshot.docs),
  error=>{console.error("Announcements error:",error.code||error.message);note("School announcements are temporarily unavailable.")}
 );
+
+/* Accessible gallery lightbox */
+(function(){
+ const viewer=document.getElementById("galleryViewer"),large=document.getElementById("galleryLarge"),caption=document.getElementById("galleryCaption"),close=document.getElementById("galleryClose");
+ function hide(){viewer.classList.remove("open");large.src="";document.body.style.overflow=""}
+ document.querySelectorAll(".gallery-card img").forEach(img=>img.addEventListener("click",()=>{
+  large.src=img.currentSrc||img.src;large.alt=img.alt;caption.textContent=img.closest(".gallery-card").querySelector("h3")?.textContent||img.alt;
+  viewer.classList.add("open");document.body.style.overflow="hidden";close.focus();
+ }));
+ close.addEventListener("click",hide);
+ viewer.addEventListener("click",e=>{if(e.target===viewer)hide()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+})();
 </script>
 </body>
 </html>
