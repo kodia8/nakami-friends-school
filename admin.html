@@ -16,7 +16,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #6aaee6;outline-offset:1px}
 #loading{position:fixed;inset:0;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;text-align:center}
-.loading-logo{width:104px;height:91px;object-fit:contain;background:#fff;border-radius:12px;padding:6px;margin:0 auto 14px;display:block;box-shadow:0 10px 28px #0004}\n.loader{width:38px;height:38px;border:4px solid #fff5;border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:20px auto}
+.loading-logo{width:104px;height:91px;object-fit:contain;background:#fff;border-radius:12px;padding:6px;margin:0 auto 14px;display:block;box-shadow:0 10px 28px #0004}
+.loader{width:38px;height:38px;border:4px solid #fff5;border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:20px auto}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.loader{animation:none}}
 #denied{display:none;max-width:480px;margin:100px auto;background:var(--card);padding:30px;border-radius:12px;text-align:center}
@@ -63,6 +64,37 @@ td .btn{margin:2px}
 #mbox h3{margin-bottom:10px}#mbox p{font-size:14px;margin-bottom:12px}#mbox .f{margin-bottom:12px}
 @media(max-width:800px){.side{transform:translateX(-100%)}.side.open{transform:none}.main{margin-left:0}.burger{display:inline-block}.content{padding:14px}.two{grid-template-columns:1fr}}
 @media print{.side,.top,.row,#toast{display:none}.main{margin-left:0}}
+
+/* Premium dashboard polish; no changes to data access or workflow logic. */
+body{font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.side{background:linear-gradient(165deg,#0b315b 0%,#061a32 72%,#041326 100%);padding-top:24px}
+.brand{padding-bottom:22px}
+.brand-mark{width:58px;height:58px;border-radius:12px;box-shadow:0 8px 20px #0003}
+.nav{padding:12px 13px;border-radius:9px;transition:background .18s,transform .18s}
+.nav:hover{transform:translateX(2px)}
+.nav.on{background:linear-gradient(90deg,#1d659f,#174a78);box-shadow:inset 3px 0 var(--gold)}
+.top{box-shadow:0 5px 18px #092b5208;backdrop-filter:blur(12px)}
+.top h2{letter-spacing:-.3px}
+.content{padding:28px}
+.stat,.panel{border-radius:14px;box-shadow:0 10px 28px #092b5208;transition:box-shadow .2s,transform .2s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 14px 30px #092b5215}
+.stat{border-top:3px solid var(--gold)}
+.stat h2{font-size:30px;letter-spacing:-.8px}
+.panel{padding:21px}
+.panel h3{font-size:17px}
+input,select,textarea{border-radius:8px;min-height:42px}
+textarea{min-height:100px}
+.btn{border-radius:8px;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+th{font-weight:700;letter-spacing:.2px}
+td,th{padding:13px}
+.tag{padding:5px 10px}
+#toast{box-shadow:0 12px 32px #0003;border:1px solid #ffffff24}
+#modal{backdrop-filter:blur(5px)}
+#mbox{border:1px solid var(--border);box-shadow:0 25px 70px #0004;border-radius:16px}
+@media(max-width:800px){.content{padding:16px}.top{padding:13px 16px}.side{box-shadow:15px 0 40px #0004}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
