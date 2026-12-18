@@ -10,7 +10,7 @@
 <meta property="og:title" content="Nakami Friends Senior School | Hadi Kilele">
 <meta property="og:description" content="Apply online, track your admission and read the latest school news.">
 <meta property="og:image" content="2025%20computer%20student.jpg">
-<link rel="icon" href="school-logo.png" type="image/png">
+<link rel="icon" href="school-logo.jpg" type="image/jpeg">
 <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23092b52'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Georgia' font-weight='700' text-anchor='middle' fill='%23e8b94f'%3ENF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@ button{font-family:inherit;cursor:pointer}
 /* Loading screen. The CSS animation at the end hides it after 5 seconds even if JavaScript fails. */
 #loadingScreen{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;transition:opacity .5s;animation:autohide .4s ease 5s forwards}
 @keyframes autohide{to{opacity:0;visibility:hidden}}
-.loading-content h1{font-family:'Playfair Display',serif;font-size:30px}
+.loading-content .loading-logo{width:112px;height:98px;object-fit:contain;background:#fff;border-radius:14px;padding:7px;display:block;margin:0 auto 18px;box-shadow:0 10px 35px #0005}\n.loading-content h1{font-family:'Playfair Display',serif;font-size:30px}
 .loading-content p{color:var(--gold);letter-spacing:4px;font-weight:700;margin-top:8px}
 .loading-line{width:150px;height:3px;background:#ffffff35;margin:25px auto 0;overflow:hidden}
 .loading-line span{display:block;width:40%;height:100%;background:var(--gold);animation:ld 1.2s infinite}
@@ -48,7 +48,7 @@ header{background:#fff;position:sticky;top:0;z-index:1000;transition:box-shadow 
 header.scrolled{box-shadow:0 3px 15px #00000018}
 .header-content{display:flex;justify-content:space-between;align-items:center;min-height:82px;gap:20px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-logo{width:58px;height:58px;background:#fff;border:1px solid var(--border);display:grid;place-items:center;font-size:22px;font-weight:800;border-radius:8px;flex:none;overflow:hidden;box-shadow:0 4px 14px #092b5218}.brand-logo img{width:100%;height:100%;object-fit:contain;padding:4px}.brand-logo .logo-fallback{display:none;width:100%;height:100%;place-items:center;background:var(--navy);color:var(--gold)}
+.brand-logo{width:64px;height:64px;background:#fff;border:1px solid var(--border);display:grid;place-items:center;font-size:22px;font-weight:800;border-radius:8px;flex:none;overflow:hidden;box-shadow:0 4px 14px #092b5218}.brand-logo img{width:100%;height:100%;object-fit:contain;padding:4px}.brand-logo .logo-fallback{display:none;width:100%;height:100%;place-items:center;background:var(--navy);color:var(--gold)}
 .brand-name{color:var(--navy);font-family:'Playfair Display',serif;font-size:18px;line-height:1.3;font-weight:700}
 .brand-motto{color:#a77a0a;font-size:11px;font-weight:800;letter-spacing:3px}
 nav{display:flex;align-items:center;gap:18px}
@@ -171,14 +171,14 @@ noscript .ns{background:#fff7e0;color:#7a5200;text-align:center;padding:10px;fon
 <a class="skip" href="#main">Skip to main content</a>
 <noscript><div class="ns">Please turn on JavaScript to use admission tracking and see school announcements.</div></noscript>
 
-<div id="loadingScreen"><div class="loading-content"><h1>NAKAMI FRIENDS</h1><p>HADI KILELE</p><div class="loading-line"><span></span></div></div></div>
+<div id="loadingScreen"><div class="loading-content"><img class="loading-logo" src="school-logo.jpg" alt="Official Nakami Friends Senior School crest"><h1>NAKAMI FRIENDS</h1><p>HADI KILELE</p><div class="loading-line"><span></span></div></div></div>
 
 <div class="topbar"><div class="container topbar-content"><span>KITALE–KISAWAI ROAD</span><span>P.O. BOX 3870–30200, KITALE</span></div></div>
 
 <header id="siteHeader">
  <div class="container header-content">
   <a href="index.html" class="brand" aria-label="Nakami Friends Senior School home">
-   <div class="brand-logo"><img src="school-logo.png" alt="Nakami Friends Senior School official logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="logo-fallback" aria-hidden="true">NF</span></div>
+   <div class="brand-logo"><img src="school-logo.jpg" alt="Nakami Friends Senior School official logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="logo-fallback" aria-hidden="true">NF</span></div>
    <div><div class="brand-name">NAKAMI FRIENDS SENIOR SCHOOL</div><div class="brand-motto">HADI KILELE</div></div>
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">MENU</button>
