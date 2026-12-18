@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#092b52">
 <title>Nakami Friends Senior School | Hadi Kilele | Kitale</title>
-<meta name="description" content="Nakami Friends Senior School, Kitale–Kisawai Road. Apply online, track your admission and read school news. Hadi Kilele.">
+<meta name="description" content="Official website of Nakami Friends Senior School in Kitale. Explore school information, view announcements, apply for admission and track applications. Hadi Kilele.">
+<meta name="color-scheme" content="light">
+<meta property="og:site_name" content="Nakami Friends Senior School">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nakami Friends Senior School | Hadi Kilele">
 <meta property="og:description" content="Apply online, track your admission and read the latest school news.">
@@ -36,7 +39,8 @@ button{font-family:inherit;cursor:pointer}
 /* Loading screen. The CSS animation at the end hides it after 5 seconds even if JavaScript fails. */
 #loadingScreen{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;transition:opacity .5s;animation:autohide .4s ease 5s forwards}
 @keyframes autohide{to{opacity:0;visibility:hidden}}
-.loading-content .loading-logo{width:112px;height:98px;object-fit:contain;background:#fff;border-radius:14px;padding:7px;display:block;margin:0 auto 18px;box-shadow:0 10px 35px #0005}\n.loading-content h1{font-family:'Playfair Display',serif;font-size:30px}
+.loading-content .loading-logo{width:112px;height:98px;object-fit:contain;background:#fff;border-radius:14px;padding:7px;display:block;margin:0 auto 18px;box-shadow:0 10px 35px #0005}
+.loading-content h1{font-family:'Playfair Display',serif;font-size:30px}
 .loading-content p{color:var(--gold);letter-spacing:4px;font-weight:700;margin-top:8px}
 .loading-line{width:150px;height:3px;background:#ffffff35;margin:25px auto 0;overflow:hidden}
 .loading-line span{display:block;width:40%;height:100%;background:var(--gold);animation:ld 1.2s infinite}
@@ -165,6 +169,39 @@ noscript .ns{background:#fff7e0;color:#7a5200;text-align:center;padding:10px;fon
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.loading-line span{animation:none}}
 @media print{.topbar,header,#toTop,#loadingScreen{display:none}}
+
+/* Premium visual layer: presentation-only; existing forms and Firebase flows remain unchanged. */
+:root{--gold:#e6b84f;--navy:#08294f;--blue:#155b96;--light:#f5f8fc;--border:#dce5ef}
+body{font-size:15px;-webkit-font-smoothing:antialiased}
+::selection{background:#e8c66f;color:#092b52}
+header{box-shadow:0 5px 24px #092b520d}
+.brand-logo{border-radius:13px;box-shadow:0 8px 24px #092b5218}
+nav a{padding:9px 0;position:relative}
+nav a:not(.admin-link):after{content:"";position:absolute;left:0;right:100%;bottom:1px;height:2px;background:var(--gold);transition:right .2s}
+nav a:hover:after,nav a.active:after{right:0}
+nav .admin-link{border-radius:7px;box-shadow:0 7px 18px #092b5220}
+.hero{position:relative;background-position:center 42%}
+.hero-content{animation:heroEnter .7s ease both}
+@keyframes heroEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.btn{border-radius:7px;box-shadow:0 5px 14px #061d3812}
+.section-heading h2{letter-spacing:-.6px}
+.about-panel,.tracking-panel,.feature-card,.facility-card,.gallery-card,.announcement-card,.contact-card,.download-box{border-radius:13px;box-shadow:0 12px 35px #092b5209;transition:transform .22s ease,box-shadow .22s ease}
+.feature-card:hover,.facility-card:hover,.gallery-card:hover,.announcement-card:hover,.contact-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #092b5218}
+.feature-card,.facility-card{border-bottom:3px solid var(--gold)}
+.tracking-panel{border-top-width:5px}
+.tracking-panel input{border-radius:8px}
+.gallery-card img{background:#e9eef5}
+.announcement-card{border-left-width:5px}
+.admissions-banner{position:relative;overflow:hidden}
+.admissions-banner:before{content:"";position:absolute;width:320px;height:320px;border:1px solid #ffffff24;border-radius:50%;right:-100px;top:-160px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05;pointer-events:none}
+.contact-card{border-top:3px solid var(--gold)}
+footer{border-top:4px solid var(--gold)}
+#toTop{border-radius:12px;box-shadow:0 10px 25px #061d3840}
+@media(prefers-reduced-motion:no-preference){.feature-card,.facility-card,.gallery-card,.announcement-card,.contact-card{animation:cardIn .55s ease both}@keyframes cardIn{from{opacity:.75;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:850px){nav{border-top:1px solid var(--border);box-shadow:0 14px 25px #061d3820}nav .admin-link{padding:13px}}
+@media(max-width:550px){.hero-content{padding:70px 0}.hero-label{letter-spacing:2px}.brand-logo{width:48px;height:48px}.brand-motto{letter-spacing:2px}.about-panel,.tracking-panel{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
