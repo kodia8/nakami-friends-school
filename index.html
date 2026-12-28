@@ -13,8 +13,7 @@
 <meta property="og:title" content="Nakami Friends Senior School | Hadi Kilele">
 <meta property="og:description" content="Apply online, track your admission and read the latest school news.">
 <meta property="og:image" content="2025%20computer%20student.jpg">
-<link rel="icon" href="school-logo.jpg" type="image/jpeg">
-<link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23092b52'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Georgia' font-weight='700' text-anchor='middle' fill='%23e8b94f'%3ENF%3C/text%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -222,20 +221,29 @@ footer{border-top:4px solid var(--gold)}
 @media(max-width:1050px){.hero-seal{width:140px;height:140px;right:4%}.hero-content{max-width:68%}}
 @media(max-width:700px){.hero-seal{position:static;transform:none;width:110px;height:110px;margin:0 0 22px}.hero-content{max-width:100%;padding:65px 0}.news-tools{margin-top:-10px}.news-tools input,.news-tools select{min-width:100%}}
 @media(prefers-reduced-motion:reduce){#galleryViewer img{transition:none}}
+
+/* School wordmark and accessibility upgrade */
+.brand{min-width:0}.brand-name{font-size:clamp(16px,2vw,21px)}
+.header-content{min-height:74px}.hero h1{font-size:clamp(36px,5.5vw,64px)}
+.hero-content{max-width:820px}.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.feature-card,.facility-card,.gallery-card,.announcement-card,.contact-card{transition:box-shadow .2s ease}
+.feature-card:hover,.facility-card:hover,.gallery-card:hover{box-shadow:0 14px 35px #092b521c}
+@media(max-width:850px){nav{top:74px;max-height:calc(100dvh - 74px);overflow:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <noscript><div class="ns">Please turn on JavaScript to use admission tracking and see school announcements.</div></noscript>
 
-<div id="loadingScreen"><div class="loading-content"><img class="loading-logo" src="school-logo.jpg" alt="Official Nakami Friends Senior School crest"><h1>NAKAMI FRIENDS</h1><p>HADI KILELE</p><div class="loading-line"><span></span></div></div></div>
+<div id="loadingScreen"><div class="loading-content"><h1>NAKAMI FRIENDS</h1><p>HADI KILELE</p><div class="loading-line"><span></span></div></div></div>
 
 <div class="topbar"><div class="container topbar-content"><span>KITALE–KISAWAI ROAD</span><span>P.O. BOX 3870–30200, KITALE</span></div></div>
 
 <header id="siteHeader">
  <div class="container header-content">
   <a href="index.html" class="brand" aria-label="Nakami Friends Senior School home">
-   <div class="brand-logo"><img src="school-logo.jpg" alt="Nakami Friends Senior School official logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="logo-fallback" aria-hidden="true">NF</span></div>
+   
    <div><div class="brand-name">NAKAMI FRIENDS SENIOR SCHOOL</div><div class="brand-motto">HADI KILELE</div></div>
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">MENU</button>
@@ -249,7 +257,7 @@ footer{border-top:4px solid var(--gold)}
 
 <main id="main">
 <section class="hero" id="home">
- <div class="container"><div class="hero-content"><div class="hero-seal"><img src="school-logo.jpg" alt="Official Nakami Friends Senior School crest"></div>
+ <div class="container"><div class="hero-content">
   <div class="hero-label">WELCOME TO NAKAMI FRIENDS SENIOR SCHOOL</div>
   <h1>Education for Excellence. <span>Building Tomorrow.</span></h1>
   <p>We are committed to creating a supportive learning environment where learners develop knowledge, discipline, confidence and responsibility for a better future.</p>
