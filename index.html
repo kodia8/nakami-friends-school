@@ -244,6 +244,86 @@ footer{border-top:4px solid var(--gold)}
 .faq-item[open] summary:after{content:"−"}
 .faq-item p{padding:0 0 18px;color:var(--muted);font-size:14px}
 .faq-no-results{max-width:850px;margin:12px auto;padding:18px;text-align:center;color:var(--muted);background:var(--light);border-radius:8px}
+
+/* 2027 Meta-inspired refresh: clean blue-and-white community interface.
+   This layer changes presentation only and preserves existing school features. */
+:root{
+ --navy:#102a43;--blue:#0866ff;--gold:#dbeafe;--light:#f0f2f5;
+ --dark:#1c2b3a;--muted:#667085;--border:#e4e8ee;
+}
+body{background:#f5f7fb;color:#1c2b3a;line-height:1.65}
+.topbar{background:#0b1f36;padding:9px 0}
+header{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid #e7ebf0}
+.header-content{min-height:78px}
+.brand-name{font-family:'DM Sans',Arial,sans-serif;font-weight:800;letter-spacing:-.45px;color:#172b4d}
+.brand-motto{color:#0866ff;letter-spacing:2px}
+.brand-logo{border:1px solid #e5eaf1;border-radius:16px;box-shadow:0 5px 18px #152b4812}
+nav{gap:clamp(10px,1.5vw,22px)}
+nav a{font-size:12px;color:#344054;font-weight:700}
+nav a:hover,nav a.active{color:#0866ff}
+nav a:not(.admin-link):after{background:#0866ff}
+nav .admin-link{background:#0866ff;border-radius:999px;padding:11px 18px;box-shadow:0 6px 16px #0866ff2b}
+.hero{min-height:610px;background-image:linear-gradient(100deg,rgba(7,26,49,.92),rgba(7,26,49,.58) 58%,rgba(7,26,49,.28)),url('2025%20computer%20student.jpg');background-position:center 44%}
+.hero-content{max-width:790px}
+.hero-label{color:#a8caff;letter-spacing:2.5px}
+.hero h1{font-family:'DM Sans',Arial,sans-serif;font-weight:800;letter-spacing:-2px;line-height:1.08}
+.hero h1 span{color:#8dbbff}
+.hero p{color:#e7eef8;line-height:1.8}
+.btn{border-radius:999px;padding:13px 23px;letter-spacing:0;box-shadow:none}
+.btn-gold{background:#0866ff;color:#fff}
+.btn-white{background:#fff;color:#0866ff}
+.btn-navy{background:#102a43;color:#fff}
+.section{padding:82px 0}
+.section-light{background:#f0f2f5}
+.section-heading h2{font-family:'DM Sans',Arial,sans-serif;font-weight:800;letter-spacing:-1px;color:#172b4d}
+.eyebrow{color:#0866ff;letter-spacing:2px}
+.gold-line{background:#0866ff;border-radius:20px;width:48px}
+.about-panel,.tracking-panel,.feature-card,.facility-card,.gallery-card,.announcement-card,.contact-card,.download-box,.faq-item,.events-box{
+ border:1px solid #e5eaf1;border-radius:18px;box-shadow:0 5px 22px rgba(16,42,67,.055)
+}
+.tracking-panel{border-top:4px solid #0866ff}
+.tracking-panel input,.news-tools input,.news-tools select,.faq-search-wrap input{border-radius:12px;border-color:#d8e0ea;background:#f8fafc}
+.tracking-panel button{border-radius:999px;background:#0866ff}
+.features-grid,.facility-grid,.gallery-grid{gap:22px}
+.feature-card,.facility-card{border-bottom:0;padding:28px}
+.feature-card:before,.facility-card:before{content:"";display:block;width:36px;height:4px;background:#0866ff;border-radius:10px;margin-bottom:18px}
+.feature-card h3,.facility-card h3{font-family:'DM Sans',Arial,sans-serif;font-weight:800;letter-spacing:-.3px}
+.achievement-band{background:linear-gradient(115deg,#0b2545,#124b88);border-top:1px solid #ffffff18}
+.achievement-item h3{color:#b9d5ff}
+.gallery-card{overflow:hidden}
+.gallery-card img{transition:transform .3s ease}
+.gallery-card:hover img{transform:scale(1.025)}
+.announcement-card{border-left:4px solid #0866ff}
+.announcement-date{color:#0866ff}
+.announcement-category{color:#426b9a}
+.admissions-banner{background:linear-gradient(110deg,#0b2545ed,#145da8d9),url('2025%20computer%20student.jpg') center/cover}
+.admissions-banner .eyebrow{color:#b9d5ff}
+.admissions-banner .btn-gold{background:#fff;color:#0866ff}
+.contact-card{border-top:3px solid #0866ff}
+.contact-card a:not(.btn){color:#0866ff}
+footer{background:#091c32;border-top:4px solid #0866ff}
+.footer-column h3{color:#b9d5ff}
+#toTop{background:#0866ff;border-radius:50%;box-shadow:0 8px 24px #0866ff40}
+.menu-toggle{background:#0866ff;border-radius:999px}
+#galleryViewer button{color:#0866ff}
+@media(max-width:850px){
+ nav{top:78px;background:#fff;border-top:1px solid #e8edf3}
+ nav a{color:#25364a}
+ nav .admin-link{margin-top:12px}
+ .hero-seal{border-color:#0866ff}
+}
+@media(max-width:550px){
+ .hero{min-height:540px}
+ .hero h1{letter-spacing:-1.2px}
+ .section{padding:60px 0}
+ .brand-name{font-size:14px}
+ .brand-motto{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-content{animation:none}
+ .gallery-card img{transition:none}
+}
+
 </style>
 </head>
 <body>
