@@ -228,7 +228,7 @@ const ENT = {
   fields:[{k:"name",l:"Department name",req:1,max:80},{k:"head",l:"Head of department",max:100},{k:"description",l:"Description",max:200}]}
 };
 
-const SECTIONS = [["overview","Overview"],["admissions","Admissions"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["departments","Departments"],["announcements","Announcements"],["gallery","Gallery manager"],["revision","Revision materials"],["events","Events calendar"],["contentEditor","Website content"],["notifications","Admin notifications"],["inquiries","Public enquiries"],["tasks","Admin task planner"],["audit","Audit history"],["reports","Reports"],["settings","Settings"]];
+const SECTIONS = [["overview","Overview"],["staffAccess","Staff access"],["admissions","Admissions"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["departments","Departments"],["announcements","Announcements"],["gallery","Gallery manager"],["revision","Revision materials"],["events","Events calendar"],["contentEditor","Website content"],["notifications","Admin notifications"],["inquiries","Public enquiries"],["tasks","Admin task planner"],["audit","Audit history"],["reports","Reports"],["settings","Settings"]];
 
 function buildUI(){
  $("nav").innerHTML = SECTIONS.map(([id,l],i)=>`<button class="nav${i?"":" on"}" data-s="${id}">${l}</button>`).join("");
@@ -259,6 +259,10 @@ function buildUI(){
    <div class="f" style="margin-top:12px"><label for="dN">Private notes</label><textarea id="dN" maxlength="1000"></textarea></div>
    <div class="row"><button class="btn green" id="aSave">Save decision</button><button class="btn" id="aReg">Register as student</button><button class="btn gray" onclick="print()">Print</button><button class="btn red" id="aClose">Close</button></div></div></section>
  ${ent}
+ <section class="sec" id="staffAccess"><h1>Staff Account Access</h1><p class="sub">Assign portal roles and teaching permissions to existing Firebase user profiles. Create the user's Authentication account and profile document first; this page does not create passwords or Auth accounts.</p>
+  <div class="note w">For a teacher to sign in, their Firebase Authentication account must already exist and their users/{uid} profile must contain the same email, active: true, role: STAFF, and assigned subjects and grades.</div>
+  <div class="panel"><div class="grid"><div class="f"><label for="staffSearch">Find user by name or email</label><input id="staffSearch" type="search" placeholder="Search existing user profiles"></div></div><div class="row"><button class="btn gray" id="staffRefresh" type="button">Refresh user list</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Subjects</th><th>Grades</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffRows"></tbody></table></div><p class="sub" id="staffCount" style="margin:10px 0 0"></p></div>
+ </section>
  <section class="sec" id="announcements"><h1>News and Announcements</h1><p class="sub">Publish announcements on the public website. Future-dated items stay hidden until their date.</p>
   <div class="panel"><form id="nF"><div class="grid"><div class="f"><label for="nT">Title *</label><input id="nT" required maxlength="120"></div>
    <div class="f"><label for="nC">Category</label><select id="nC"><option>General</option><option>Admissions</option><option>Academic</option><option>Events</option><option>Notice</option></select></div><div class="f"><label for="nAudience">Audience</label><select id="nAudience"><option value="EVERYONE">Everyone</option><option value="PARENTS">Parents and guardians</option><option value="STUDENTS">Students</option><option value="STAFF">Staff</option></select></div>
@@ -308,6 +312,7 @@ function show(id){
  document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id===id));
  document.querySelectorAll(".nav[data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===id));
  $("title").textContent = SECTIONS.find(s=>s[0]===id)[1]; $("side").classList.remove("open");
+ if(id==="staffAccess") staffAccessLoad();
 }
 
 /* ---------- generic entity logic ---------- */
@@ -344,6 +349,44 @@ function wire(k){
  };
 }
 function rebuildClassForm(){ const s = $("classes_classTeacher"); if(s) s.innerHTML = `<option value="">Select</option>`+teacherNames().map(n=>`<option>${esc(n)}</option>`).join(""); }
+
+/* ---------- staff account access ---------- */
+async function staffAccessLoad(){
+ try{
+  R.userProfiles=await getAll("users");
+  staffAccessRender();
+ }catch(e){fail(e,"Could not load user profiles. Check that the Firestore users list is allowed for administrators.");}
+}
+function staffAccessRender(){
+ const q=($("staffSearch")?.value||"").trim().toLowerCase();
+ const rows=(R.userProfiles||[]).filter(x=>[x.username,x.name,x.email,x.role].join(" ").toLowerCase().includes(q));
+ $("staffRows").innerHTML=rows.map(x=>'<tr><td>'+esc(x.username||x.name||"—")+'</td><td>'+esc(x.email||"Email missing")+'</td><td>'+esc(x.role||"UNASSIGNED")+'</td><td>'+esc(Array.isArray(x.subjects)?x.subjects.join(", "):"—")+'</td><td>'+esc(Array.isArray(x.grades)?x.grades.join(", "):"—")+'</td><td><span class="tag '+(x.active===true?"PUBLISHED":"INACTIVE")+'">'+(x.active===true?"ACTIVE":"INACTIVE")+'</span></td><td><button class="btn" data-staff-edit="'+esc(x.id)+'">Assign access</button></td></tr>').join("")||'<tr><td colspan="7" class="empty">No user profiles found. A Firebase Auth user and matching users/{uid} document are required first.</td></tr>';
+ $("staffCount").textContent="Showing "+rows.length+" of "+(R.userProfiles||[]).length+" user profiles";
+}
+function wireStaffAccess(){
+ $("staffSearch").oninput=staffAccessRender;
+ $("staffRefresh").onclick=staffAccessLoad;
+ $("staffRows").onclick=async ev=>{
+  const b=ev.target.closest("[data-staff-edit]");if(!b)return;
+  const u=(R.userProfiles||[]).find(x=>x.id===b.dataset.staffEdit);if(!u)return;
+  const v=await ask({title:"Assign school portal access",message:"The email must match the user's Firebase Authentication email. Use comma-separated subject and grade names.",fields:[
+   {k:"role",l:"Portal role",t:"select",o:["STAFF","ACADEMIC","IT","ADMIN"],req:1},
+   {k:"active",l:"Account status",t:"select",o:["true","false"],req:1},
+   {k:"subjects",l:"Assigned subjects (comma-separated)",max:500},
+   {k:"grades",l:"Assigned grades (comma-separated)",max:300},
+   {k:"staffType",l:"Staff type",max:60}
+  ],data:{role:u.role||"STAFF",active:u.active===false?"false":"true",subjects:Array.isArray(u.subjects)?u.subjects.join(", "):"",grades:Array.isArray(u.grades)?u.grades.join(", "):"",staffType:u.staffType||"Teacher"},ok:"Save access"});
+  if(!v)return;
+  const subjects=v.subjects.split(",").map(x=>x.trim()).filter(Boolean);
+  const grades=v.grades.split(",").map(x=>x.trim()).filter(Boolean);
+  if(v.role==="STAFF"&&(!u.email||!subjects.length||!grades.length)){toast("A teacher needs an email, at least one subject and at least one grade.",true);return;}
+  try{
+   await updateDoc(doc(db,"users",u.id),{role:v.role,active:v.active==="true",subjects,grades,staffType:v.staffType.trim()});
+   await log("Updated portal access for "+(u.email||u.id)+" to "+v.role);
+   toast("User access updated.");await staffAccessLoad();
+  }catch(e){fail(e,"Could not update this user profile. Check Firestore rules and confirm this is an existing users document.");}
+ };
+}
 
 /* ---------- overview ---------- */
 const bars = o => { const m = Math.max(1,...Object.values(o)); return Object.entries(o).map(([k,v])=>`<div class="bar"><b>${esc(k)}</b><i style="width:${v/m*60}%"></i><span>${v}</span></div>`).join(""); };
@@ -807,7 +850,7 @@ async function start(user){
   try{ csv(b.dataset.csv+"-report.csv", await getAll(b.dataset.csv)); }catch(er){ fail(er,"Could not download the report."); }
  });
  $("content").addEventListener("input",e=>{if(e.target.id==="actQ") renderActivity();});
- Object.keys(ENT).forEach(wire); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireRevision(); wireEvents(); wireContentEditor(); wireNotifications(); wireInquiries(); wireTasks(); wireAudit(); wireReports();
+ Object.keys(ENT).forEach(wire); wireStaffAccess(); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireRevision(); wireEvents(); wireContentEditor(); wireNotifications(); wireInquiries(); wireTasks(); wireAudit(); wireReports();
  ["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,bump,{passive:true})); bump();
  $("loading").style.display="none"; $("app").style.display="block";
  await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),aLoad(),nLoad(),sLoad(),galleryLoad(),revisionLoad(),eventsLoad(),contentLoad(),notificationsLoad(),inquiriesLoad(),tasksLoad(),auditLoad(),reportsLoad()]);
