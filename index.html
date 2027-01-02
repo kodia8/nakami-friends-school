@@ -371,6 +371,7 @@ footer{background:#172b45;border-top:3px solid #c7a45a}
 @media(max-width:850px){.hero{min-height:520px}.hero h1{font-size:40px}}
 @media(max-width:550px){.hero h1{font-size:35px}.section{padding:54px 0}}
 
+.revision-download-list{display:grid;gap:12px;margin-top:20px}.revision-download-item{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px;border:1px solid var(--border,#dbe2ea);border-radius:10px;background:#fff;text-align:left}.revision-download-info h3{margin:0 0 6px}.revision-download-info p{margin:4px 0;color:#526174;font-size:14px}.revision-download-item .btn{white-space:nowrap}@media(max-width:650px){.revision-download-item{align-items:flex-start;flex-direction:column}.revision-download-item .btn{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -547,7 +548,7 @@ footer{background:#172b45;border-top:3px solid #c7a45a}
 <section class="section section-light" id="downloads">
  <div class="container">
   <div class="section-heading"><span class="eyebrow">SCHOOL RESOURCES</span><h2>Download Centre</h2><div class="gold-line"></div><p>Official documents will be listed here when the school makes them available. For a document you need now, please contact the administration.</p></div>
-  <div class="download-box"><h3>School Documents</h3><p>Please contact the school administration for official school documents and information.</p></div>
+  <div class="download-box"><h3>Revision Materials and Study Resources</h3><p>Download school-approved revision notes, past papers, practice questions and study guides. Select a resource below to open its PDF.</p><div id="publicRevisionMaterials" class="revision-download-list"><p class="empty-message">Loading revision materials...</p></div></div>
  </div>
 </section>
 
@@ -819,6 +820,26 @@ onSnapshot(
  },error=>console.warn("Live gallery unavailable:",error.code));
 })();
 
+/* Live revision materials in the public Download Centre */
+(function(){
+ const list=document.getElementById("publicRevisionMaterials");if(!list)return;
+ onSnapshot(collection(db,"revisionMaterials"),snapshot=>{
+  const items=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.status==="PUBLISHED").sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  list.replaceChildren();
+  if(!items.length){const p=document.createElement("p");p.className="empty-message";p.textContent="No revision materials have been published yet. Please check again later.";list.appendChild(p);return;}
+  items.forEach(item=>{
+   const card=document.createElement("article");card.className="revision-download-item";
+   const info=document.createElement("div");info.className="revision-download-info";
+   const title=document.createElement("h3");title.textContent=item.title||"Revision material";
+   const meta=document.createElement("p");meta.textContent=[item.subject,item.grade,item.type].filter(Boolean).join(" · ");
+   const desc=document.createElement("p");desc.textContent=item.description||"";
+   info.append(title,meta,desc);
+   const link=document.createElement("a");link.className="btn btn-navy";link.href=item.downloadUrl||"#";link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN PDF";link.setAttribute("aria-label","Open "+(item.title||"revision material")+" PDF");
+   if(!item.downloadUrl){link.removeAttribute("href");link.setAttribute("aria-disabled","true");}
+   card.append(info,link);list.appendChild(card);
+  });
+ },error=>{console.warn("Revision materials unavailable:",error.code);list.textContent="Revision materials are temporarily unavailable.";});
+})();
 /* Live school events */
 (function(){
  const box=document.querySelector("#events .events-box");if(!box)return;
