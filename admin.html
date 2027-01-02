@@ -150,7 +150,7 @@ td,th{padding:12px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
-import { getAuth, onAuthStateChanged, setPersistence, browserSessionPersistence, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, onAuthStateChanged, setPersistence, browserSessionPersistence, signOut, sendPasswordResetEmail, createUserWithEmailAndPassword, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocs, collection, addDoc, updateDoc, setDoc, deleteDoc, query, where, limit, orderBy, onSnapshot, serverTimestamp, Timestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
@@ -260,6 +260,17 @@ function buildUI(){
    <div class="row"><button class="btn green" id="aSave">Save decision</button><button class="btn" id="aReg">Register as student</button><button class="btn gray" onclick="print()">Print</button><button class="btn red" id="aClose">Close</button></div></div></section>
  ${ent}
  <section class="sec" id="staffAccess"><h1>User Accounts & Access</h1><p class="sub">Manage usernames, portal roles, teaching permissions and account access for existing school accounts.</p>
+  <div class="panel"><h3>Create a new school account</h3><p class="sub">Create an Authentication account and school profile. A secure password-setup email is sent to the user; passwords are never shown or stored here.</p>
+   <form id="accountCreateForm"><div class="grid">
+    <div class="f"><label for="accName">Full name *</label><input id="accName" required maxlength="100" autocomplete="name"></div>
+    <div class="f"><label for="accUsername">Login username *</label><input id="accUsername" required minlength="3" maxlength="30" pattern="[A-Za-z0-9._-]{3,30}" autocomplete="off" placeholder="e.g. teacher.jane"></div>
+    <div class="f"><label for="accEmail">Email address *</label><input id="accEmail" type="email" required maxlength="120" autocomplete="email"></div>
+    <div class="f"><label for="accRole">Portal role *</label><select id="accRole" required><option value="">Choose role</option><option value="STAFF">Teacher</option><option value="ACADEMIC">Academic</option><option value="IT">IT Support</option><option value="ADMIN">Administrator</option></select></div>
+    <div class="f"><label for="accSubjects">Assigned subjects (teachers)</label><input id="accSubjects" maxlength="500" placeholder="Mathematics, English"></div>
+    <div class="f"><label for="accGrades">Assigned grades (teachers)</label><input id="accGrades" maxlength="300" placeholder="Grade 10, Grade 11"></div>
+    <div class="f"><label for="accStaffType">Staff type</label><input id="accStaffType" maxlength="60" placeholder="Teacher, IT Support, Academic"></div>
+   </div><div class="row"><button class="btn green" id="accCreateButton" type="submit">Create account and send setup email</button></div><p class="sub" id="accCreateStatus" style="margin:10px 0 0"></p></form>
+  </div>
   <div class="note">Set each user\u2019s login username and role here. Use \u201cSend password reset\u201d to let the account owner securely create a new password. Existing passwords are never displayed or stored in this dashboard.</div>
   <div class="note w">This page manages existing Firebase Authentication accounts. Creating brand-new login accounts requires a secured server-side account-provisioning service; do not enter or share passwords in this dashboard.</div>
   <div class="panel"><div class="grid"><div class="f"><label for="staffSearch">Find user by username, name or email</label><input id="staffSearch" type="search" placeholder="Search existing user profiles"></div></div><div class="row"><button class="btn gray" id="staffRefresh" type="button">Refresh user list</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Subjects</th><th>Grades</th><th>Status</th><th>Account actions</th></tr></thead><tbody id="staffRows"></tbody></table></div><p class="sub" id="staffCount" style="margin:10px 0 0"></p></div>
@@ -352,6 +363,55 @@ function wire(k){
 function rebuildClassForm(){ const s = $("classes_classTeacher"); if(s) s.innerHTML = `<option value="">Select</option>`+teacherNames().map(n=>`<option>${esc(n)}</option>`).join(""); }
 
 /* ---------- staff account access ---------- */
+async function createSchoolAccount(ev){
+ ev.preventDefault();
+ const status=$("accCreateStatus"), button=$("accCreateButton");
+ const name=$("accName").value.trim(), username=$("accUsername").value.trim(), email=$("accEmail").value.trim().toLowerCase(), role=$("accRole").value;
+ const subjects=$("accSubjects").value.split(",").map(x=>x.trim()).filter(Boolean);
+ const grades=$("accGrades").value.split(",").map(x=>x.trim()).filter(Boolean);
+ const staffType=$("accStaffType").value.trim();
+ if(!name||!username||!EMAIL.test(email)||!role){toast("Complete all required account fields.",true);return;}
+ if(!/^[A-Za-z0-9._-]{3,30}$/.test(username)){toast("Username must be 3–30 characters using letters, numbers, dot, underscore or hyphen.",true);return;}
+ if((R.userProfiles||[]).some(x=>String(x.username||"").toLowerCase()===username.toLowerCase())){toast("That username is already in use.",true);return;}
+ if((R.userProfiles||[]).some(x=>String(x.email||"").toLowerCase()===email)){toast("A profile already exists for this email.",true);return;}
+ if(role==="STAFF"&&(!subjects.length||!grades.length)){toast("Teachers need at least one subject and one grade.",true);return;}
+ button.disabled=true;button.textContent="CREATING ACCOUNT...";status.textContent="Creating account and preparing secure password setup...";
+ let createdUser=null;
+ const provisionApp=initializeApp(cfg,"nakami-account-provisioner");
+ const provisionAuth=getAuth(provisionApp);
+ try{
+  if(provisionAuth.currentUser) await signOut(provisionAuth);
+  const randomPassword=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("")+"Aa1!";
+  const credential=await createUserWithEmailAndPassword(provisionAuth,email,randomPassword);
+  createdUser=credential.user;
+  await setDoc(doc(db,"users",createdUser.uid),{
+   name,username,email,role,active:true,subjects,grades,staffType,
+   createdAt:serverTimestamp(),createdBy:me?.email||"",createdByUid:me?.uid||""
+  });
+  await log("Created school account for "+email+" with role "+role);
+  try{
+   await sendPasswordResetEmail(provisionAuth,email);
+   status.textContent="Account created. A secure password setup email was sent to "+email+".";
+   toast("Account created and setup email sent.");
+  }catch(resetError){
+   console.error("Password setup email:",resetError.code||resetError);
+   status.textContent="Account and profile created, but the setup email could not be sent. Use Send password reset in the account list.";
+   toast("Account created; password setup email failed. Retry from the user list.",true);
+  }
+  $("accountCreateForm").reset();
+  await staffAccessLoad();
+ }catch(e){
+  if(createdUser){
+   try{await deleteUser(createdUser);}catch(cleanupError){console.error("Account cleanup failed:",cleanupError.code||cleanupError);}
+  }
+  console.error("Account creation:",e.code||e);
+  status.textContent=e.code==="auth/email-already-in-use"?"This email already has a Firebase Authentication account. Add its matching profile or use the existing user record.":"Account creation failed. Check Firebase Email/Password sign-in is enabled and Firestore rules are published.";
+  fail(e,"Could not create the account. Check Firebase Authentication and Firestore rules.");
+ }finally{
+  try{if(provisionAuth.currentUser) await signOut(provisionAuth);}catch(e){}
+  button.disabled=false;button.textContent="Create account and send setup email";
+ }
+}
 async function staffAccessLoad(){
  try{
   R.userProfiles=await getAll("users");
@@ -365,6 +425,7 @@ function staffAccessRender(){
  $("staffCount").textContent="Showing "+rows.length+" of "+(R.userProfiles||[]).length+" user profiles";
 }
 function wireStaffAccess(){
+ $("accountCreateForm").onsubmit=createSchoolAccount;
  $("staffSearch").oninput=staffAccessRender;
  $("staffRefresh").onclick=staffAccessLoad;
  $("staffRows").onclick=async ev=>{
