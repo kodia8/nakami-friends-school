@@ -357,7 +357,8 @@ async function teachingPlansLoad(){
  try{teachingPlans=await getAll("teacherLessonPlans");teachingPlans.sort((x,y)=>String(y.lessonDate||"").localeCompare(String(x.lessonDate||"")));renderTeachingPlans();}
  catch(e){fail(e,"Could not load teacher lesson plans. Publish the updated Firestore rules first.");}
 }
-\n/* ---------- generic entity logic ---------- */
+
+/* ---------- generic entity logic ---------- */
 function render(k){
  const e = ENT[k], q = $("q_"+k).value.toLowerCase(), all = $("i_"+k).value === "1";
  const rows = (R[k]||[]).filter(r => (all || active(r)) && e.find.some(f => String(r[f]||"").toLowerCase().includes(q)));
@@ -795,7 +796,8 @@ function wireBroadcast(){
  };
  $("broadcastRows").onclick=async ev=>{const b=ev.target.closest("[data-broadcast-delete]");if(!b)return;if(!confirm("Withdraw this notification from all sites?"))return;try{await deleteDoc(doc(db,"schoolNotifications",b.dataset.broadcastDelete));await broadcastLoad();toast("Notification withdrawn.");}catch(e){fail(e,"Could not withdraw notification.");}};
 }
-\n/* ---------- admin notifications ---------- */
+
+/* ---------- admin notifications ---------- */
 async function notificationsLoad(){
  try{
   const apps=await getAll("admissions"),logs=await getAll("activityLogs");
