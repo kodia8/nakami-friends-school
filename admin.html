@@ -228,7 +228,7 @@ const ENT = {
   fields:[{k:"name",l:"Department name",req:1,max:80},{k:"head",l:"Head of department",max:100},{k:"description",l:"Description",max:200}]}
 };
 
-const SECTIONS = [["overview","Overview"],["admissions","Admissions"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["departments","Departments"],["announcements","Announcements"],["gallery","Gallery manager"],["revision","Revision materials"],["events","Events calendar"],["contentEditor","Website content"],["notifications","Admin notifications"],["audit","Audit history"],["reports","Reports"],["settings","Settings"]];
+const SECTIONS = [["overview","Overview"],["admissions","Admissions"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["departments","Departments"],["announcements","Announcements"],["gallery","Gallery manager"],["revision","Revision materials"],["events","Events calendar"],["contentEditor","Website content"],["notifications","Admin notifications"],["tasks","Admin task planner"],["audit","Audit history"],["reports","Reports"],["settings","Settings"]];
 
 function buildUI(){
  $("nav").innerHTML = SECTIONS.map(([id,l],i)=>`<button class="nav${i?"":" on"}" data-s="${id}">${l}</button>`).join("");
@@ -278,6 +278,9 @@ function buildUI(){
  <section class="sec" id="contentEditor"><h1>Website Content Editor</h1><p class="sub">Update selected homepage wording without changing website code. Changes are published to the public homepage.</p>
   <div class="panel"><form id="contentForm"><div class="f"><label for="homeHeroTitle">Homepage main heading</label><input id="homeHeroTitle" maxlength="140"></div><div class="f" style="margin-top:12px"><label for="homeHeroText">Homepage introduction</label><textarea id="homeHeroText" maxlength="600"></textarea></div><div class="f" style="margin-top:12px"><label for="homeAboutTitle">About section heading</label><input id="homeAboutTitle" maxlength="120"></div><div class="f" style="margin-top:12px"><label for="homeAboutText">About section text</label><textarea id="homeAboutText" maxlength="1500"></textarea></div><div class="row"><button class="btn green">Save homepage content</button><button class="btn gray" type="button" id="contentReload">Reload saved content</button></div></form></div><div class="note">Only the four text fields above are editable here. School identity, contact details and admission information remain in their existing sections.</div></section>
  <section class="sec" id="notifications"><h1>Admin Notifications</h1><p class="sub">Live alerts for new admission submissions and important administrative updates.</p><div class="stats" id="notificationStats"></div><div class="panel"><div class="row"><button class="btn gray" id="notificationRefresh">Refresh alerts</button><button class="btn" data-go="admissions">Open admissions</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Alert</th><th>Details</th><th>Date</th><th>Action</th></tr></thead><tbody id="notificationRows"></tbody></table></div></div></section>
+ <section class="sec" id="tasks"><h1>Admin Task Planner</h1><p class="sub">Create private reminders for your own school administration work. Tasks are visible only to the administrator who created them in this dashboard.</p>
+  <div class="panel"><form id="taskForm"><div class="grid"><div class="f"><label for="taskTitle">Task title *</label><input id="taskTitle" required maxlength="140" placeholder="e.g. Review new admission applications"></div><div class="f"><label for="taskDue">Due date</label><input id="taskDue" type="date"></div><div class="f"><label for="taskPriority">Priority</label><select id="taskPriority"><option value="NORMAL">Normal</option><option value="HIGH">High</option><option value="URGENT">Urgent</option></select></div></div><div class="f" style="margin-top:12px"><label for="taskNotes">Notes</label><textarea id="taskNotes" maxlength="600" placeholder="Optional details"></textarea></div><div class="row"><button class="btn green">Add task</button><button type="button" class="btn gray" id="taskRefresh">Refresh</button></div></form></div>
+  <div class="stats" id="taskStats"></div><div class="panel"><div class="grid"><div class="f"><label for="taskFilter">Show tasks</label><select id="taskFilter"><option value="OPEN">Open tasks</option><option value="DONE">Completed tasks</option><option value="">All tasks</option></select></div></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Task</th><th>Due date</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
  <section class="sec" id="audit"><h1>Administrator Audit History</h1><p class="sub">Review recorded administrative actions. Entries are displayed newest first.</p><div class="panel"><div class="grid"><div class="f"><label for="auditSearch">Search history</label><input id="auditSearch" type="search" placeholder="Search action or administrator"></div><div class="f"><label for="auditLimit">Entries</label><select id="auditLimit"><option value="30">Latest 30</option><option value="100">Latest 100</option><option value="250">Latest 250</option></select></div></div><div class="row"><button class="btn gray" id="auditRefresh">Refresh history</button><button class="btn green" id="auditExport">Export history</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Action</th><th>Administrator</th><th>Date</th></tr></thead><tbody id="auditRows"></tbody></table></div><p class="sub" id="auditCount" style="margin:10px 0 0"></p></div></section>
  <section class="sec" id="reports"><h1>School Reports</h1><p class="sub">CSV files contain personal data. Store them securely and delete them when no longer needed.</p>
   <div class="panel"><div class="row" style="margin:0">${["students","teachers","admissions","classes","departments","announcements","activityLogs"].map(n=>`<button class="btn" data-csv="${n}">${n}</button>`).join("")}</div></div></section>
@@ -575,6 +578,44 @@ function wireNotifications(){
  try{onSnapshot(query(collection(db,"admissions"),where("status","==","PENDING")),snap=>{if(!first){toast("New or updated pending admission received.");notificationsLoad();}first=false;},e=>console.warn("Admission notification listener:",e.code));}catch(e){console.warn(e);}
 }
 
+
+/* ---------- private admin task planner ---------- */
+async function tasksLoad(){
+ try{
+  const all=await getAll("adminTasks");
+  R.adminTasks=all.filter(x=>x.createdByUid===me.uid).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  tasksRender();
+ }catch(e){fail(e,"Could not load your tasks. Check Firestore permissions.");}
+}
+function tasksRender(){
+ const rows=R.adminTasks||[],filter=$("taskFilter")?.value||"OPEN";
+ const shown=rows.filter(x=>!filter||x.status===filter);
+ const open=rows.filter(x=>x.status!=="DONE").length,done=rows.filter(x=>x.status==="DONE").length,urgent=rows.filter(x=>x.status!=="DONE"&&x.priority==="URGENT").length;
+ $("taskStats").innerHTML=[["Open tasks",open],["Completed",done],["Urgent open",urgent]].map(([l,n])=>'<div class="stat"><small>'+l+'</small><h2>'+n+'</h2></div>').join("");
+ $("taskRows").innerHTML=shown.map(x=>'<tr><td><strong>'+esc(x.title)+'</strong>'+(x.notes?'<br><small>'+esc(x.notes)+'</small>':'')+'</td><td>'+esc(x.dueDate||"—")+'</td><td><span class="tag '+(x.priority==="URGENT"?"DENIED":x.priority==="HIGH"?"PENDING":"DRAFT")+'">'+esc(x.priority||"NORMAL")+'</span></td><td><span class="tag '+(x.status==="DONE"?"PUBLISHED":"PENDING")+'">'+(x.status==="DONE"?"COMPLETED":"OPEN")+'</span></td><td><button class="btn '+(x.status==="DONE"?"gray":"green")+'" data-task-toggle="'+esc(x.id)+'">'+(x.status==="DONE"?"Reopen":"Complete")+'</button><button class="btn red" data-task-delete="'+esc(x.id)+'">Delete</button></td></tr>').join("")||'<tr><td colspan="5" class="empty">No tasks in this view.</td></tr>';
+}
+function wireTasks(){
+ $("taskFilter").onchange=tasksRender;
+ $("taskRefresh").onclick=tasksLoad;
+ $("taskForm").onsubmit=async ev=>{
+  ev.preventDefault();const title=$("taskTitle").value.trim();if(!title)return toast("Enter a task title.",true);
+  const b=ev.submitter;if(b)b.disabled=true;
+  try{
+   await addDoc(collection(db,"adminTasks"),{title,dueDate:$("taskDue").value,priority:$("taskPriority").value,notes:$("taskNotes").value.trim(),status:"OPEN",createdByUid:me.uid,createdBy:me.email,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+   await log("Created admin task: "+title);ev.target.reset();await tasksLoad();toast("Task added.");
+  }catch(e){fail(e,"Could not add task. Firestore rules may need to allow an administrator to manage their own adminTasks records.");}
+  finally{if(b)b.disabled=false;}
+ };
+ $("taskRows").onclick=async ev=>{
+  const b=ev.target.closest("button");if(!b)return;const item=(R.adminTasks||[]).find(x=>x.id===(b.dataset.taskToggle||b.dataset.taskDelete));if(!item)return;
+  try{
+   if(b.dataset.taskToggle){const status=item.status==="DONE"?"OPEN":"DONE";await updateDoc(doc(db,"adminTasks",item.id),{status,updatedAt:serverTimestamp()});await log((status==="DONE"?"Completed":"Reopened")+" admin task: "+item.title);}
+   else{if(!await ask({title:"Delete this task?",message:item.title,ok:"Delete",danger:1}))return;await deleteDoc(doc(db,"adminTasks",item.id));await log("Deleted admin task: "+item.title);}
+   await tasksLoad();toast("Task list updated.");
+  }catch(e){fail(e,"Could not update the task. Check Firestore permissions.");}
+ };
+}
+
 /* ---------- audit history ---------- */
 async function auditLoad(){
  try{R.auditLogs=await getAll("activityLogs");R.auditLogs.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));auditRender();}
@@ -630,10 +671,10 @@ async function start(user){
   try{ csv(b.dataset.csv+"-report.csv", await getAll(b.dataset.csv)); }catch(er){ fail(er,"Could not download the report."); }
  });
  $("content").addEventListener("input",e=>{if(e.target.id==="actQ") renderActivity();});
- Object.keys(ENT).forEach(wire); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireRevision(); wireEvents(); wireContentEditor(); wireNotifications(); wireAudit();
+ Object.keys(ENT).forEach(wire); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireRevision(); wireEvents(); wireContentEditor(); wireNotifications(); wireTasks(); wireAudit();
  ["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,bump,{passive:true})); bump();
  $("loading").style.display="none"; $("app").style.display="block";
- await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),aLoad(),nLoad(),sLoad(),galleryLoad(),revisionLoad(),eventsLoad(),contentLoad(),notificationsLoad(),auditLoad()]);
+ await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),aLoad(),nLoad(),sLoad(),galleryLoad(),revisionLoad(),eventsLoad(),contentLoad(),notificationsLoad(),tasksLoad(),auditLoad()]);
  rebuildClassForm(); overview();
 }
 
