@@ -902,7 +902,7 @@ footer{background:#102d23;border-top:4px solid #cba65f;padding-top:52px}
 <!-- Firebase: admission tracking and live announcements -->
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,getDoc,collection,query,where,onSnapshot,addDoc,serverTimestamp,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,collection,query,where,onSnapshot,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 
 const firebaseConfig={apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",authDomain:"nakami-friends-school.firebaseapp.com",projectId:"nakami-friends-school",storageBucket:"nakami-friends-school.firebasestorage.app",messagingSenderId:"643103836630",appId:"1:643103836630:web:3db8c49d3912b1600e3c77",measurementId:"G-TZNVT0EFQ0"};
@@ -921,7 +921,7 @@ const $=id=>document.getElementById(id);
 /* ---------- official Super Admin notices ---------- */
 (function(){
  const bell=$("publicNoticeBell"),panel=$("publicNoticePanel"),list=$("publicNoticeList");if(!bell||!panel||!list)return;
- const q=query(collection(db,"schoolNotifications"),where("audience","in",["PUBLIC","ALL"]),where("status","==","PUBLISHED"),orderBy("createdAt","desc"),limit(10));
+ const q=query(collection(db,"schoolNotifications"),where("audience","in",["PUBLIC","ALL"]));
  onSnapshot(q,snap=>{
   const rows=snap.docs.map(d=>d.data());
   list.innerHTML=rows.map(x=>'<article class="public-notice-item"><strong>'+String(x.title||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</strong><p>'+String(x.message||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</p><small>Official school notice · '+(x.createdAt?.toDate?x.createdAt.toDate().toLocaleDateString("en-KE"):"Recently")+'</small></article>').join("")||"<p>No official notices at the moment.</p>";
