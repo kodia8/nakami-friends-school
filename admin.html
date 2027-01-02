@@ -294,8 +294,10 @@ function buildUI(){
   <div class="panel"><form id="taskForm"><div class="grid"><div class="f"><label for="taskTitle">Task title *</label><input id="taskTitle" required maxlength="140" placeholder="e.g. Review new admission applications"></div><div class="f"><label for="taskDue">Due date</label><input id="taskDue" type="date"></div><div class="f"><label for="taskPriority">Priority</label><select id="taskPriority"><option value="NORMAL">Normal</option><option value="HIGH">High</option><option value="URGENT">Urgent</option></select></div></div><div class="f" style="margin-top:12px"><label for="taskNotes">Notes</label><textarea id="taskNotes" maxlength="600" placeholder="Optional details"></textarea></div><div class="row"><button class="btn green">Add task</button><button type="button" class="btn gray" id="taskRefresh">Refresh</button></div></form></div>
   <div class="stats" id="taskStats"></div><div class="panel"><div class="grid"><div class="f"><label for="taskFilter">Show tasks</label><select id="taskFilter"><option value="OPEN">Open tasks</option><option value="DONE">Completed tasks</option><option value="">All tasks</option></select></div></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Task</th><th>Due date</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
  <section class="sec" id="audit"><h1>Administrator Audit History</h1><p class="sub">Review recorded administrative actions. Entries are displayed newest first.</p><div class="panel"><div class="grid"><div class="f"><label for="auditSearch">Search history</label><input id="auditSearch" type="search" placeholder="Search action or administrator"></div><div class="f"><label for="auditLimit">Entries</label><select id="auditLimit"><option value="30">Latest 30</option><option value="100">Latest 100</option><option value="250">Latest 250</option></select></div></div><div class="row"><button class="btn gray" id="auditRefresh">Refresh history</button><button class="btn green" id="auditExport">Export history</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Action</th><th>Administrator</th><th>Date</th></tr></thead><tbody id="auditRows"></tbody></table></div><p class="sub" id="auditCount" style="margin:10px 0 0"></p></div></section>
- <section class="sec" id="reports"><h1>School Reports</h1><p class="sub">CSV files contain personal data. Store them securely and delete them when no longer needed.</p>
-  <div class="panel"><div class="row" style="margin:0">${["students","teachers","admissions","classes","departments","announcements","activityLogs"].map(n=>`<button class="btn" data-csv="${n}">${n}</button>`).join("")}</div></div></section>
+ <section class="sec" id="reports"><h1>Analytics, Reports & Backups</h1><p class="sub">Operational summaries and administrator-only data exports. Backup files contain private school records; store them securely.</p>
+  <div class="stats" id="reportStats"></div>
+  <div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><h3 style="margin:0">School data backup</h3><button class="btn green" id="backupAll">Download full JSON backup</button></div><p class="sub" style="margin:10px 0 0">Exports available school collections to a dated JSON file on this device. This is a downloadable backup, not an automatic cloud backup or restore service.</p></div>
+  <div class="panel"><h3>CSV reports</h3><div class="row" style="margin:0">${["students","teachers","admissions","classes","departments","announcements","activityLogs","publicInquiries","gallery","revisionMaterials","schoolEvents"].map(n=>`<button class="btn" data-csv="${n}">${n}</button>`).join("")}</div></div></section>
  <section class="sec" id="settings"><h1>Settings</h1><p class="sub">Administrator profile and school information.</p>
   <div class="panel"><h3>Profile</h3><form id="pF"><div class="grid"><div class="f"><label for="pU">Username</label><input id="pU" minlength="3" maxlength="30"></div><div class="f"><label for="pE">Email</label><input id="pE" disabled></div></div><div class="row"><button class="btn">Update username</button></div></form></div>
   <div class="panel"><h3>School information</h3><form id="sF"><div class="grid">${[["sN","School name","NAKAMI FRIENDS SENIOR SCHOOL"],["sM","Motto","HADI KILELE"],["sL","Location","KITALE–KISAWAI ROAD"],["sA","Postal address","P.O. BOX 3870–30200, KITALE"],["sP","Principal","Mr Samuel Oriyo"],["sE","Contact email",""],["sT","Contact phone",""]].map(([i,l,v])=>`<div class="f"><label for="${i}">${l}</label><input id="${i}" value="${esc(v)}" maxlength="120"></div>`).join("")}</div><div class="row"><button class="btn">Save school information</button></div></form></div>
@@ -712,6 +714,34 @@ function wireTasks(){
  };
 }
 
+/* ---------- analytics and downloadable backup ---------- */
+const BACKUP_COLLECTIONS = ["students","teachers","classes","departments","admissions","announcements","gallery","revisionMaterials","schoolEvents","siteContent","publicInquiries","schoolMail","activityLogs","adminTasks","schoolSettings"];
+async function reportsLoad(){
+ try{
+  const [students,teachers,admissions,inquiries,gallery,materials,events,news]=await Promise.all([
+   getAll("students"),getAll("teachers"),getAll("admissions"),getAll("publicInquiries"),getAll("gallery"),getAll("revisionMaterials"),getAll("schoolEvents"),getAll("announcements")
+  ]);
+  const pending=admissions.filter(x=>(x.status||"PENDING")==="PENDING").length;
+  const unread=inquiries.filter(x=>x.isRead!==true).length;
+  const values=[["Active students",students.filter(active).length],["Active teachers",teachers.filter(active).length],["Applications",admissions.length],["Pending applications",pending],["Unread enquiries",unread],["Gallery photos",gallery.filter(x=>x.active!==false).length],["Published study files",materials.filter(x=>x.status==="PUBLISHED").length],["Published events",events.filter(x=>x.status==="PUBLISHED").length],["Published announcements",news.filter(x=>x.status==="PUBLISHED").length]];
+  $("reportStats").innerHTML=values.map(([label,value])=>'<div class="stat"><small>'+esc(label)+'</small><h2>'+value+'</h2></div>').join("");
+ }catch(e){fail(e,"Could not calculate school reports. Check administrator read permissions.");}
+}
+async function downloadFullBackup(){
+ const button=$("backupAll");button.disabled=true;button.textContent="Preparing backup...";
+ try{
+  const entries=await Promise.all(BACKUP_COLLECTIONS.map(async name=>[name,await getAll(name)]));
+  const backup={school:"Nakami Friends Senior School",formatVersion:1,createdAt:new Date().toISOString(),createdBy:me.email,collections:Object.fromEntries(entries)};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;
+  a.download="nakami-school-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  await log("Downloaded full school data backup");toast("Backup file downloaded. Store it in a secure location.");
+ }catch(e){fail(e,"Backup failed. No complete backup file was created.");}
+ finally{button.disabled=false;button.textContent="Download full JSON backup";}
+}
+function wireReports(){ $("backupAll").onclick=downloadFullBackup; }
+
 /* ---------- audit history ---------- */
 async function auditLoad(){
  try{R.auditLogs=await getAll("activityLogs");R.auditLogs.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));auditRender();}
@@ -767,10 +797,10 @@ async function start(user){
   try{ csv(b.dataset.csv+"-report.csv", await getAll(b.dataset.csv)); }catch(er){ fail(er,"Could not download the report."); }
  });
  $("content").addEventListener("input",e=>{if(e.target.id==="actQ") renderActivity();});
- Object.keys(ENT).forEach(wire); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireRevision(); wireEvents(); wireContentEditor(); wireNotifications(); wireInquiries(); wireTasks(); wireAudit();
+ Object.keys(ENT).forEach(wire); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireRevision(); wireEvents(); wireContentEditor(); wireNotifications(); wireInquiries(); wireTasks(); wireAudit(); wireReports();
  ["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,bump,{passive:true})); bump();
  $("loading").style.display="none"; $("app").style.display="block";
- await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),aLoad(),nLoad(),sLoad(),galleryLoad(),revisionLoad(),eventsLoad(),contentLoad(),notificationsLoad(),inquiriesLoad(),tasksLoad(),auditLoad()]);
+ await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),aLoad(),nLoad(),sLoad(),galleryLoad(),revisionLoad(),eventsLoad(),contentLoad(),notificationsLoad(),inquiriesLoad(),tasksLoad(),auditLoad(),reportsLoad()]);
  rebuildClassForm(); overview();
 }
 
