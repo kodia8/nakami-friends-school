@@ -237,7 +237,7 @@ function buildUI(){
    <div class="f"><label for="nP">Publish date (empty = now)</label><input type="date" id="nP"></div><div class="f"><label for="nE">Expiry date (optional)</label><input type="date" id="nE"></div></div>
    <div class="f" style="margin-top:12px"><label for="nB">Details *</label><textarea id="nB" required maxlength="3000"></textarea></div>
    <div class="row"><button class="btn green">Save announcement</button></div></form></div>
-  <div class="panel"><div class="tw"><table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Publish date</th><th>Action</th></tr></thead><tbody id="nT2"></tbody></table></div></div></section>
+  <div class="panel"><div class="grid"><div class="f"><label for="nQ">Search announcements</label><input id="nQ" type="search" placeholder="Search title or details"></div><div class="f"><label for="nFilterCategory">Category</label><select id="nFilterCategory"><option value="">All categories</option><option>General</option><option>Admissions</option><option>Academic</option><option>Events</option><option>Notice</option></select></div><div class="f"><label for="nFilterStatus">Status</label><select id="nFilterStatus"><option value="">All statuses</option><option>PUBLISHED</option><option>DRAFT</option><option>SCHEDULED</option></select></div></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Publish date</th><th>Action</th></tr></thead><tbody id="nT2"></tbody></table></div><p class="sub" id="nCount" style="margin:10px 0 0"></p></div></section>
  <section class="sec" id="reports"><h1>School Reports</h1><p class="sub">CSV files contain personal data. Store them securely and delete them when no longer needed.</p>
   <div class="panel"><div class="row" style="margin:0">${["students","teachers","admissions","classes","departments","announcements","activityLogs"].map(n=>`<button class="btn" data-csv="${n}">${n}</button>`).join("")}</div></div></section>
  <section class="sec" id="settings"><h1>Settings</h1><p class="sub">Administrator profile and school information.</p>
@@ -352,9 +352,11 @@ function wireAdmissions(){
 
 /* ---------- announcements ---------- */
 function nRender(){
- const rows = [...(R.announcements||[])].sort((a,b)=>(b.publishAt?.seconds||0)-(a.publishAt?.seconds||0));
+ const q = ($("nQ")?.value||"").trim().toLowerCase(), category = $("nFilterCategory")?.value||"", status = $("nFilterStatus")?.value||"";
+ const rows = [...(R.announcements||[])].filter(i=>(!q||[i.title,i.body,i.category].join(" ").toLowerCase().includes(q))&&(!category||i.category===category)&&(!status||i.status===status)).sort((a,b)=>(b.publishAt?.seconds||0)-(a.publishAt?.seconds||0));
  $("nT2").innerHTML = rows.map(i=>`<tr><td>${esc(i.title)}</td><td>${esc(i.category)}</td><td><span class="tag ${esc(i.status)}">${esc(i.status)}</span></td><td>${esc(dt(i.publishAt))}</td>
-  <td><button class="btn gray" data-p="${esc(i.id)}">${i.status==="PUBLISHED"?"Unpublish":"Publish"}</button><button class="btn red" data-d="${esc(i.id)}">Delete</button></td></tr>`).join("") || '<tr><td colspan="5" class="empty">No announcements yet.</td></tr>';
+  <td><button class="btn gray" data-p="${esc(i.id)}">${i.status==="PUBLISHED"?"Unpublish":"Publish"}</button><button class="btn red" data-d="${esc(i.id)}">Delete</button></td></tr>`).join("") || '<tr><td colspan="5" class="empty">No matching announcements found.</td></tr>';
+ if($("nCount")) $("nCount").textContent = rows.length+" of "+(R.announcements||[]).length+" announcements shown";
 }
 async function nLoad(){
  try{
@@ -365,6 +367,7 @@ async function nLoad(){
  }catch(e){ fail(e,"Could not load announcements."); }
 }
 function wireNews(){
+ ["nQ","nFilterCategory","nFilterStatus"].forEach(id=>{ $(id).oninput = $(id).onchange = nRender; });
  $("nF").onsubmit = async ev => {
   ev.preventDefault(); const p = $("nP").value, x = $("nE").value, pub = p ? new Date(p+"T00:00:00") : new Date();
   if(x && p && x < p) return toast("Expiry date must be after the publish date.",true);
