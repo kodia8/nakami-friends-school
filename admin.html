@@ -596,7 +596,7 @@ function inquiriesRender(){
  const all=R.publicInquiries||[],rows=all.filter(x=>(f==="UNREAD"?x.isRead!==true:!f||x.status===f)&&[x.name,x.email,x.phone,x.subject,x.message].join(" ").toLowerCase().includes(q));
  const counts=[["Unread",all.filter(x=>x.isRead!==true).length],["In progress",all.filter(x=>x.status==="IN_PROGRESS").length],["Email failed",all.filter(x=>["FAILED","NOT_CONFIGURED"].includes(x.emailStatus)).length]];
  $("inquiryStats").innerHTML=counts.map(([l,n])=>'<div class="stat"><small>'+l+'</small><h2>'+n+'</h2></div>').join("");
- $("inquiryRows").innerHTML=rows.map(x=>'<tr><td><strong>'+ (x.isRead===true?'':'● ') +esc(x.name)+'</strong><br><small>'+esc(x.email)+'</small>'+(x.phone?'<br><small>'+esc(x.phone)+'</small>':'')+'</td><td>'+esc(x.subject)+'</td><td>'+esc(dt(x.createdAt))+'</td><td><span class="tag '+(x.status==="RESOLVED"?"PUBLISHED":x.status==="IN_PROGRESS"?"PENDING":x.status==="ARCHIVED"?"DRAFT":"DRAFT")+'">'+esc(x.status||"NEW")+'</span><br><small>Email: '+esc(x.emailStatus||"Legacy")+'</small></td><td><button class="btn gray" data-inquiry-view="'+esc(x.id)+'">Open</button><button class="btn gray" data-inquiry-toggle="'+esc(x.id)+'">'+(x.isRead===true?"Mark unread":"Mark read")+'</button>'+(x.emailStatus==="FAILED"||x.emailStatus==="NOT_CONFIGURED"?'<button class="btn" data-inquiry-resend="'+esc(x.id)+'">Retry email</button>':'')+'<button class="btn red" data-inquiry-delete="'+esc(x.id)+'">Delete</button></td></tr>').join("")||'<tr><td colspan="5" class="empty">No messages match this inbox view.</td></tr>';
+ $("inquiryRows").innerHTML=rows.map(x=>'<tr><td><strong>'+ (x.isRead===true?'':'● ') +esc(x.name)+'</strong><br><small>'+esc(x.email)+'</small>'+(x.phone?'<br><small>'+esc(x.phone)+'</small>':'')+'</td><td>'+esc(x.subject)+'</td><td>'+esc(dt(x.createdAt))+'</td><td><span class="tag '+(x.status==="RESOLVED"?"PUBLISHED":x.status==="IN_PROGRESS"?"PENDING":x.status==="ARCHIVED"?"DRAFT":"DRAFT")+'">'+esc(x.status||"NEW")+'</span><br><small>Email: '+esc(x.emailStatus||"Legacy")+'</small></td><td><button class="btn gray" data-inquiry-view="'+esc(x.id)+'">Open</button><button class="btn gray" data-inquiry-toggle="'+esc(x.id)+'">'+(x.isRead===true?"Mark unread":"Mark read")+'</button>'+'<button class="btn red" data-inquiry-delete="'+esc(x.id)+'">Delete</button></td></tr>').join("")||'<tr><td colspan="5" class="empty">No messages match this inbox view.</td></tr>';
  $("inquiryCount").textContent="Showing "+rows.length+" of "+all.length+" messages";
 }
 function wireInquiries(){
@@ -605,18 +605,12 @@ function wireInquiries(){
  $("inquiryExport").onclick=()=>csv("nakami-school-inbox.csv",R.publicInquiries||[]);
  $("inquiryRows").onclick=async ev=>{
   const b=ev.target.closest("button");if(!b)return;
-  const id=b.dataset.inquiryView||b.dataset.inquiryToggle||b.dataset.inquiryDelete||b.dataset.inquiryResend;
+  const id=b.dataset.inquiryView||b.dataset.inquiryToggle||b.dataset.inquiryDelete;
   const item=(R.publicInquiries||[]).find(x=>x.id===id);if(!item)return;
   try{
    if(b.dataset.inquiryToggle){
     await updateDoc(doc(db,"publicInquiries",item.id),{isRead:item.isRead!==true,readAt:serverTimestamp()});
     await log((item.isRead===true?"Marked unread":"Marked read")+" inbox message from "+item.name);
-   }else if(b.dataset.inquiryResend){
-    const token=await auth.currentUser.getIdToken();
-    const response=await fetch("https://nakami-enquiry-api.onrender.com/api/enquiries/"+encodeURIComponent(item.id)+"/resend",{method:"POST",headers:{Authorization:"Bearer "+token}});
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(result.error||"Email retry failed.");
-    await log("Resent enquiry email for "+item.name);toast("Email notification sent.");
    }else if(b.dataset.inquiryView){
     await updateDoc(doc(db,"publicInquiries",item.id),{isRead:true,readAt:serverTimestamp()});
     const v=await ask({title:"Inbox message",message:"From: "+item.name+" ("+item.email+")"+(item.phone?" · "+item.phone:"")+"\nSubject: "+item.subject+"\nEmail notification: "+(item.emailStatus||"Legacy")+"\n\nMessage:\n"+item.message,fields:[{k:"status",l:"Message status",t:"select",o:["NEW","IN_PROGRESS","RESOLVED","ARCHIVED"],req:1},{k:"adminNote",l:"Private admin note",t:"area",max:800}],data:{status:item.status||"NEW",adminNote:item.adminNote||""},ok:"Save"});
