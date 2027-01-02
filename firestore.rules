@@ -181,7 +181,7 @@ service cloud.firestore {
         && request.resource.data.title is string
         && request.resource.data.title.size() >= 2
         && request.resource.data.title.size() <= 150
-        && request.resource.data.fileSize is number
+        && request.resource.data.fileSize is int
         && request.resource.data.fileSize > 0
         && request.resource.data.fileSize <= 20971520
       );
