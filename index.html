@@ -705,7 +705,7 @@ footer{background:#102d23;border-top:4px solid #cba65f;padding-top:52px}
 <section class="section section-light" id="gallery">
  <div class="container">
   <div class="section-heading"><span class="eyebrow">SCHOOL GALLERY</span><h2>Life at Nakami Friends</h2><div class="gold-line"></div><p>A few moments from our school community. More photographs can be added as school activities take place.</p></div>
-  <div class="gallery-grid" aria-live="polite">
+  <div class="revision-filters" style="margin:0 0 20px"><label>Photo category<select id="galleryCategoryFilter"><option value="">All categories</option><option>Campus</option><option>Learning</option><option>Events</option><option>Achievements</option><option>Community</option></select></label></div><div class="gallery-grid" aria-live="polite">
    <p class="sub gallery-empty">School photographs will appear here when published by an administrator.</p>
   </div> </div>
 </section>
@@ -769,7 +769,7 @@ footer{background:#102d23;border-top:4px solid #cba65f;padding-top:52px}
 <section class="section section-light" id="downloads">
  <div class="container">
   <div class="section-heading"><span class="eyebrow">SCHOOL RESOURCES</span><h2>Download Centre</h2><div class="gold-line"></div><p>Official documents will be listed here when the school makes them available. For a document you need now, please contact the administration.</p></div>
-  <div class="download-box revision-centre"><div class="revision-centre-heading"><div><span class="revision-kicker">LEARNING RESOURCE LIBRARY</span><h3>Revision Materials and Study Resources</h3><p>Browse school-approved notes, past papers, practice questions and study guides. Choose a resource and download its PDF.</p></div><div class="revision-count" id="revisionCount" aria-live="polite">Loading resources</div></div><div class="revision-filters"><label>Search resources<input id="revisionSearch" type="search" placeholder="Search title or subject..." autocomplete="off"></label><label>Grade<select id="revisionGradeFilter"><option value="">All grades</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>All Grades</option></select></label><label>Subject<select id="revisionSubjectFilter"><option value="">All subjects</option></select></label><label>Material type<select id="revisionTypeFilter"><option value="">All types</option><option>Revision Notes</option><option>Past Paper</option><option>Practice Questions</option><option>Study Guide</option><option>Marking Scheme</option></select></label></div><div id="publicRevisionMaterials" class="revision-download-list" aria-live="polite"><p class="empty-message">Loading published revision materials...</p></div></div>
+  <div class="download-box revision-centre"><div class="revision-centre-heading"><div><span class="revision-kicker">LEARNING RESOURCE LIBRARY</span><h3>Revision Materials and Study Resources</h3><p>Browse school-approved notes, past papers, practice questions and study guides. Choose a resource and download its PDF.</p></div><div class="revision-count" id="revisionCount" aria-live="polite">Loading resources</div></div><div class="revision-filters"><label>Search resources<input id="revisionSearch" type="search" placeholder="Search title or subject..." autocomplete="off"></label><label>Grade<select id="revisionGradeFilter"><option value="">All grades</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>All Grades</option></select></label><label>Term<select id="revisionTermFilter"><option value="">All terms</option><option>Term 1</option><option>Term 2</option><option>Term 3</option><option>Full Year</option></select></label><label>Subject<select id="revisionSubjectFilter"><option value="">All subjects</option></select></label><label>Material type<select id="revisionTypeFilter"><option value="">All types</option><option>Revision Notes</option><option>Past Paper</option><option>Practice Questions</option><option>Study Guide</option><option>Marking Scheme</option></select></label></div><div id="publicRevisionMaterials" class="revision-download-list" aria-live="polite"><p class="empty-message">Loading published revision materials...</p></div></div>
  </div>
 </section>
 
@@ -1069,35 +1069,31 @@ onSnapshot(
 
 /* Live school gallery from administrator uploads */
 (function(){
- const grid=document.querySelector("#gallery .gallery-grid");if(!grid)return;
- onSnapshot(collection(db,"gallery"),snapshot=>{
-  const items=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.active!==false).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  grid.replaceChildren();
-  if(!items.length){
-   const empty=document.createElement("p");empty.className="sub gallery-empty";empty.textContent="No photographs are currently published. Please check again later.";
-   grid.append(empty);return;
-  }
+ const grid=document.querySelector("#gallery .gallery-grid");if(!grid)return;const category=document.getElementById("galleryCategoryFilter");let allItems=[];
+ function renderGallery(){const selected=category?.value||"";const items=allItems.filter(x=>!selected||(x.category||"Campus")===selected);grid.replaceChildren();
+  if(!items.length){const empty=document.createElement("p");empty.className="sub gallery-empty";empty.textContent=allItems.length?"No photographs in this category yet.":"No photographs are currently published. Please check again later.";grid.append(empty);return;}
   items.forEach(item=>{
    const card=document.createElement("article");card.className="gallery-card";
    const img=document.createElement("img");img.src=item.imageUrl||"";img.alt=item.title||"School gallery photograph";img.loading="lazy";
    const caption=document.createElement("div");caption.className="gallery-caption";
    const h=document.createElement("h3");h.textContent=item.title||"School photograph";
-   const p=document.createElement("p");p.textContent=item.caption||"Nakami Friends Senior School";
-   caption.append(h,p);card.append(img,caption);grid.append(card);
+   const p=document.createElement("p");p.textContent=item.caption||"Nakami Friends Senior School";const meta=document.createElement("p");meta.className="gallery-category";meta.textContent=item.category||"Campus";caption.append(h,meta,p);if(item.featured){const badge=document.createElement("span");badge.className="gallery-featured";badge.textContent="Featured";caption.append(badge);}card.append(img,caption);grid.append(card);
   });
- },error=>console.warn("Live gallery unavailable:",error.code));
+ }
+ category?.addEventListener("change",renderGallery);
+ onSnapshot(collection(db,"gallery"),snapshot=>{allItems=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.active!==false).sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderGallery();},error=>console.warn("Live gallery unavailable:",error.code));
 })();
 
 /* Published revision library: query published records at source, then filter locally. */
 (function(){
  const list=document.getElementById("publicRevisionMaterials");if(!list)return;
- const search=document.getElementById("revisionSearch"),grade=document.getElementById("revisionGradeFilter"),subject=document.getElementById("revisionSubjectFilter"),type=document.getElementById("revisionTypeFilter"),count=document.getElementById("revisionCount");
+ const search=document.getElementById("revisionSearch"),grade=document.getElementById("revisionGradeFilter"),termFilter=document.getElementById("revisionTermFilter"),subject=document.getElementById("revisionSubjectFilter"),type=document.getElementById("revisionTypeFilter"),count=document.getElementById("revisionCount");
  let published=[];
  const sizeLabel=n=>{if(!Number.isFinite(Number(n))||Number(n)<=0)return "";const v=Number(n);return v<1048576?Math.round(v/1024)+" KB":(v/1048576).toFixed(1)+" MB";};
  const safePdfUrl=value=>{try{const u=new URL(value);return u.protocol==="https:"&&u.hostname==="firebasestorage.googleapis.com"?u.href:"";}catch(e){return "";}};
  function render(){
-  const term=(search?.value||"").trim().toLocaleLowerCase(),g=grade?.value||"",s=subject?.value||"",t=type?.value||"";
-  const items=published.filter(x=>(!g||x.grade===g)&&(!s||x.subject===s)&&(!t||x.type===t)&&(!term||[x.title,x.subject,x.grade,x.type,x.description].join(" ").toLocaleLowerCase().includes(term)));
+  const term=(search?.value||"").trim().toLocaleLowerCase(),g=grade?.value||"",tm=termFilter?.value||"",s=subject?.value||"",t=type?.value||"";
+  const items=published.filter(x=>(!g||x.grade===g)&&(!tm||x.term===tm)&&(!s||x.subject===s)&&(!t||x.type===t)&&(!term||[x.title,x.subject,x.grade,x.term,x.type,x.description].join(" ").toLocaleLowerCase().includes(term)));
   if(count)count.textContent=items.length+" "+(items.length===1?"resource":"resources");
   list.replaceChildren();
   if(!items.length){const p=document.createElement("p");p.className="revision-empty";p.textContent=published.length?"No resources match these filters. Try changing your search.":"No revision materials have been published yet. Please check again later.";list.appendChild(p);return;}
@@ -1105,7 +1101,7 @@ onSnapshot(
    const card=document.createElement("article");card.className="revision-download-item";
    const info=document.createElement("div");info.className="revision-download-info";
    const title=document.createElement("h3");title.textContent=item.title||"Revision material";
-   const meta=document.createElement("p");meta.className="revision-meta";meta.textContent=[item.subject,item.grade,item.type].filter(Boolean).join("  •  ");
+   const meta=document.createElement("p");meta.className="revision-meta";meta.textContent=[item.subject,item.grade,item.term,item.type].filter(Boolean).join("  •  ");
    const desc=document.createElement("p");desc.textContent=item.description||"School learning resource";
    const details=document.createElement("p");details.textContent=[sizeLabel(item.fileSize),item.fileName].filter(Boolean).join("  ·  ");
    info.append(title,meta,desc);if(details.textContent)info.append(details);
@@ -1119,7 +1115,7 @@ onSnapshot(
    card.append(info,actions);list.append(card);
   });
  }
- [search,grade,subject,type].forEach(el=>{if(el)el.addEventListener(el===search?"input":"change",render);});
+ [search,grade,termFilter,subject,type].forEach(el=>{if(el)el.addEventListener(el===search?"input":"change",render);});
  onSnapshot(query(collection(db,"revisionMaterials"),where("status","==","PUBLISHED")),snapshot=>{
   published=snapshot.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
   if(subject){const previous=subject.value,subjects=[...new Set(published.map(x=>x.subject).filter(Boolean))].sort((a,b)=>a.localeCompare(b));subject.replaceChildren(new Option("All subjects",""),...subjects.map(x=>new Option(x,x)));subject.value=subjects.includes(previous)?previous:"";}
