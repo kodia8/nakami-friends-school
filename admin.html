@@ -378,38 +378,40 @@ async function nLoad(){
  }catch(e){ fail(e,"Could not load announcements."); }
 }
 function wireNews(){
- ["nQ","nFilterCategory","nFilterStatus"].forEach(id=>{ $(id).oninput = $(id).onchange = nRender; });
- $("nF").onsubmit = async ev => {
-  ev.preventDefault(); const p = $("nP").value, x = $("nE").value, pub = p ? new Date(p+"T00:00:00") : new Date();
-  if(x && p && x < p) return toast("Expiry date must be after the publish date.",true);
+ ["nQ","nFilterCategory","nFilterStatus"].forEach(id=>{$(id).oninput=$(id).onchange=nRender;});
+ $("nF").onsubmit=async ev=>{
+  ev.preventDefault();const p=$("nP").value,x=$("nE").value,pub=p?new Date(p+"T00:00:00"):new Date();
+  if(x&&p&&x<p)return toast("Expiry date must be after the publish date.",true);
+  if(x&&!p&&new Date(x+"T23:59:59")<new Date())return toast("Expiry date must be in the future.",true);
   try{
-   await addDoc(collection(db,"announcements"),{title:$("nT").value.trim(),category:$("nC").value,body:$("nB").value.trim(),
-    status: pub.getTime()>Date.now()+60000 ? "SCHEDULED" : "PUBLISHED", publishAt:Timestamp.fromDate(pub), expiresAt:x?Timestamp.fromDate(new Date(x+"T23:59:59")):null, createdAt:serverTimestamp(), createdBy:me.email});
-   ev.target.reset(); await log("Saved an announcement"); toast("Announcement saved."); await nLoad(); overview();
-  }catch(e){ fail(e,"Could not save the announcement."); }
+   const status=pub.getTime()>Date.now()+60000?"SCHEDULED":"PUBLISHED";
+   await addDoc(collection(db,"announcements"),{title:$("nT").value.trim(),category:$("nC").value,body:$("nB").value.trim(),status,publishAt:Timestamp.fromDate(pub),expiresAt:x?Timestamp.fromDate(new Date(x+"T23:59:59")):null,createdAt:serverTimestamp(),createdBy:me.email});
+   ev.target.reset();await log("Created "+status.toLowerCase()+" announcement");toast("Announcement saved.");await nLoad();overview();
+  }catch(e){fail(e,"Could not save the announcement.");}
  };
- $("nT2").onclick = async ev => {
-  const b = ev.target.closest("button"); if(!b) return; const id = b.dataset.e||b.dataset.p||b.dataset.d, i = R.announcements.find(x=>x.id===id); if(!i) return;
+ $("nT2").onclick=async ev=>{
+  const b=ev.target.closest("button");if(!b)return;const id=b.dataset.e||b.dataset.p||b.dataset.d,i=(R.announcements||[]).find(x=>x.id===id);if(!i)return;
   try{
    if(b.dataset.e){
-    const dateValue = v => v?.toDate ? v.toDate().toISOString().slice(0,10) : "";
-    const fields = [{k:"title",l:"Title",req:1,max:120},{k:"category",l:"Category",t:"select",o:["General","Admissions","Academic","Events","Notice"],req:1},{k:"body",l:"Details",t:"area",req:1,max:3000},{k:"publishDate",l:"Publish date",t:"date",req:1},{k:"expiryDate",l:"Expiry date",t:"date"}];
-    const v = await ask({title:"Edit announcement",fields,data:{title:i.title||"",category:i.category||"General",body:i.body||"",publishDate:dateValue(i.publishAt),expiryDate:dateValue(i.expiresAt)},ok:"Save changes"});
-    if(!v) return;
-    if(v.expiryDate && v.expiryDate < v.publishDate) return toast("Expiry date must be after the publish date.",true);
-    const publishAt = new Date(v.publishDate+"T00:00:00");
-    const expiresAt = v.expiryDate ? new Date(v.expiryDate+"T23:59:59") : null;
-    const status = i.status==="DRAFT" ? "DRAFT" : publishAt.getTime()>Date.now()+60000 ? "SCHEDULED" : "PUBLISHED";
+    const dateValue=v=>{if(!v)return "";const d=v.toDate?v.toDate():new Date(v);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+    const fields=[{k:"title",l:"Title",req:1,max:120},{k:"category",l:"Category",t:"select",o:["General","Admissions","Academic","Events","Notice"],req:1},{k:"body",l:"Details",t:"area",req:1,max:3000},{k:"publishDate",l:"Publish date",t:"date",req:1},{k:"expiryDate",l:"Expiry date",t:"date"}];
+    const v=await ask({title:"Edit announcement",fields,data:{title:i.title||"",category:i.category||"General",body:i.body||"",publishDate:dateValue(i.publishAt),expiryDate:dateValue(i.expiresAt)},ok:"Save changes"});
+    if(!v)return;if(v.expiryDate&&v.expiryDate<v.publishDate)return toast("Expiry date must be after the publish date.",true);
+    const publishAt=new Date(v.publishDate+"T00:00:00"),expiresAt=v.expiryDate?new Date(v.expiryDate+"T23:59:59"):null;
+    const status=i.status==="DRAFT"?"DRAFT":publishAt.getTime()>Date.now()+60000?"SCHEDULED":"PUBLISHED";
     await updateDoc(doc(db,"announcements",id),{title:v.title.trim(),category:v.category,body:v.body.trim(),publishAt:Timestamp.fromDate(publishAt),expiresAt:expiresAt?Timestamp.fromDate(expiresAt):null,status,updatedAt:serverTimestamp(),updatedBy:me.email});
-    await log("Edited announcement: "+v.title.trim()); toast("Announcement updated.");
-   }else if(b.dataset.p){ const n = i.status==="PUBLISHED"?"DRAFT":"PUBLISHED"; await updateDoc(doc(db,"announcements",id),{status:n}); await log(n==="PUBLISHED"?"Published an announcement":"Unpublished an announcement"); }
-   else{ if(!await ask({title:"Delete this announcement?",message:"This cannot be undone.",ok:"Delete",danger:1})) return; await deleteDoc(doc(db,"announcements",id)); await log("Deleted an announcement"); }
-   await nLoad(); overview();
-  }catch(e){ fail(e,"Could not update the announcement."); }
+    await log("Edited announcement: "+v.title.trim());toast("Announcement updated.");
+   }else if(b.dataset.p){
+    const n=i.status==="PUBLISHED"?"DRAFT":"PUBLISHED";await updateDoc(doc(db,"announcements",id),{status:n,updatedAt:serverTimestamp(),updatedBy:me.email});
+    await log(n==="PUBLISHED"?"Published an announcement":"Unpublished an announcement");toast(n==="PUBLISHED"?"Announcement published.":"Announcement unpublished.");
+   }else{
+    if(!await ask({title:"Delete this announcement?",message:"This cannot be undone.",ok:"Delete",danger:1}))return;
+    await deleteDoc(doc(db,"announcements",id));await log("Deleted an announcement");toast("Announcement deleted.");
+   }
+   await nLoad();overview();
+  }catch(e){fail(e,"Could not update the announcement.");}
  };
 }
-
-
 /* ---------- gallery manager ---------- */
 async function galleryLoad(){
  try{
