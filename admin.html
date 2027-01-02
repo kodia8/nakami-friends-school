@@ -141,7 +141,7 @@ td,th{padding:12px}
 <main class="main">
  <header class="top">
   <div style="display:flex;align-items:center;gap:12px"><button class="btn burger" id="burger">Menu</button><h2 id="title">Overview</h2></div>
-  <div class="who"><strong id="uName">Administrator</strong><br><span id="uMail"></span></div>
+  <div class="who"><button class="notice-bell" id="adminBell" type="button" aria-label="Open notification centre" title="Notification centre">♢ <span id="adminBellCount">0</span></button><strong id="uName">Administrator</strong><br><span id="uMail"></span></div>
  </header>
  <div class="content" id="content"></div>
 </main>
@@ -168,7 +168,7 @@ const GRADES = ["Grade 10","Grade 11","Grade 12"], PHONE = /^[+0-9 ()-]{7,25}$/,
 let me = null, started = false, sel = null; const R = {};
 
 /* ---------- helpers ---------- */
-const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+.notice-bell{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:9px;padding:8px 11px;font-weight:700;margin-right:10px}.notice-bell span{display:inline-block;min-width:18px;padding:2px 5px;border-radius:20px;background:var(--green);color:#fff;font-size:11px}\nconst esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 const dt = v => !v ? "" : v.toDate ? v.toDate().toLocaleString() : (isNaN(new Date(v)) ? String(v) : new Date(v).toLocaleDateString());
 let tt; function toast(m, e){ const t=$("toast"); t.textContent=m; t.className=e?"err":""; t.style.display="block"; clearTimeout(tt); tt=setTimeout(()=>t.style.display="none",4500); }
 const fail = (e, m) => { console.error(e.code || e); toast(m || "Something went wrong. Please try again.", true); };
@@ -308,7 +308,7 @@ function buildUI(){
   <div class="panel"><div class="grid"><div class="f"><label for="eventSearch">Search events</label><input id="eventSearch" type="search" placeholder="Search title, date or location"></div><div class="f"><label for="eventFilter">Filter</label><select id="eventFilter"><option value="">All events</option><option>PUBLISHED</option><option>DRAFT</option></select></div></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Event</th><th>Date</th><th>Time</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody id="eventRows"></tbody></table></div></div></section>
  <section class="sec" id="contentEditor"><h1>Website Content Editor</h1><p class="sub">Update selected homepage wording without changing website code. Changes are published to the public homepage.</p>
   <div class="panel"><form id="contentForm"><div class="f"><label for="homeHeroTitle">Homepage main heading</label><input id="homeHeroTitle" maxlength="140"></div><div class="f" style="margin-top:12px"><label for="homeHeroText">Homepage introduction</label><textarea id="homeHeroText" maxlength="600"></textarea></div><div class="f" style="margin-top:12px"><label for="homeAboutTitle">About section heading</label><input id="homeAboutTitle" maxlength="120"></div><div class="f" style="margin-top:12px"><label for="homeAboutText">About section text</label><textarea id="homeAboutText" maxlength="1500"></textarea></div><div class="row"><button class="btn green">Save homepage content</button><button class="btn gray" type="button" id="contentReload">Reload saved content</button></div></form></div><div class="note">Only the four text fields above are editable here. School identity, contact details and admission information remain in their existing sections.</div></section>
- <section class="sec" id="notifications"><h1>Admin Notifications</h1><p class="sub">Live alerts for new admission submissions and important administrative updates.</p><div class="stats" id="notificationStats"></div><div class="panel"><div class="row"><button class="btn gray" id="notificationRefresh">Refresh alerts</button><button class="btn" data-go="admissions">Open admissions</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Alert</th><th>Details</th><th>Date</th><th>Action</th></tr></thead><tbody id="notificationRows"></tbody></table></div></div></section>
+ <section class="sec" id="notifications"><h1>School Notification Centre</h1><p class="sub">Official school-wide messages. Only Super Admin accounts (ADMIN and IT) can publish notifications.</p><div class="panel"><h3>Send a notification</h3><form id="broadcastForm"><div class="grid"><div class="f"><label for="broadcastTitle">Notification title</label><input id="broadcastTitle" maxlength="120" required placeholder="e.g. Important school notice"></div><div class="f"><label for="broadcastAudience">Send to</label><select id="broadcastAudience"><option value="ALL">Everyone (public and staff)</option><option value="PUBLIC">Public website visitors</option><option value="STAFF">Teachers</option><option value="ADMIN">Administrators</option><option value="IT">IT Support</option></select></div></div><div class="f"><label for="broadcastMessage">Message</label><textarea id="broadcastMessage" maxlength="2000" required placeholder="Write the official message..."></textarea></div><div class="row"><button class="btn green" id="broadcastSend">Publish notification</button></div><p class="sub" id="broadcastStatus" role="status"></p></form></div><div class="stats" id="notificationStats"></div><div class="panel"><div class="row"><button class="btn gray" id="notificationRefresh">Refresh alerts</button><button class="btn" data-go="admissions">Open admissions</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Alert</th><th>Details</th><th>Date</th><th>Action</th></tr></thead><tbody id="notificationRows"></tbody></table></div></div><div class="panel"><h3>Published notifications</h3><div class="tw"><table><thead><tr><th>Title</th><th>Audience</th><th>Message</th><th>Published</th><th>Action</th></tr></thead><tbody id="broadcastRows"></tbody></table></div></div></section>
  <section class="sec" id="inquiries"><h1>School Mailbox</h1><p class="sub">One place to manage enquiries and school correspondence. Email is composed through your device's email application; delivery is not confirmed by this dashboard.</p>
   <div class="row" style="margin:0 0 14px"><button class="btn" data-mail-tab="inbox">Inbox</button><button class="btn gray" data-mail-tab="outbox">Outbox</button><button class="btn gray" data-mail-tab="sent">Sentbox</button></div>
   <div id="mailInbox">
@@ -773,7 +773,27 @@ function wireContentEditor(){
  };
 }
 
-/* ---------- admin notifications ---------- */
+let broadcastItems=[];
+async function broadcastLoad(){
+ try{
+  broadcastItems=await getAll("schoolNotifications");
+  broadcastItems.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+  $("broadcastRows").innerHTML=broadcastItems.map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+esc(x.audience)+'</td><td>'+esc(x.message)+'</td><td>'+esc(dt(x.createdAt))+'</td><td><button class="btn red" data-broadcast-delete="'+esc(x.id)+'">Withdraw</button></td></tr>').join("")||'<tr><td colspan="5" class="empty">No published notifications yet.</td></tr>';
+  $("adminBellCount").textContent=broadcastItems.filter(x=>x.status==="PUBLISHED").length;
+ }catch(e){fail(e,"Could not load published notifications. Check Firestore rules.");}
+}
+function wireBroadcast(){
+ $("broadcastForm").onsubmit=async ev=>{
+  ev.preventDefault();const title=$("broadcastTitle").value.trim(),message=$("broadcastMessage").value.trim(),audience=$("broadcastAudience").value;
+  if(title.length<3||message.length<5)return $("broadcastStatus").textContent="Enter a title and a clear message.";
+  const b=$("broadcastSend");b.disabled=true;$("broadcastStatus").textContent="Publishing...";
+  try{await addDoc(collection(db,"schoolNotifications"),{title,message,audience,status:"PUBLISHED",createdAt:serverTimestamp(),createdBy:me.email,createdByUid:me.uid,createdByRole:sel?.role||"SUPER_ADMIN"});ev.target.reset();$("broadcastStatus").textContent="Notification published successfully.";await broadcastLoad();toast("School notification published.");}
+  catch(e){console.error(e);$("broadcastStatus").textContent="Could not publish. Publish the updated Firestore rules first.";toast("Notification was not published.",true);}
+  finally{b.disabled=false;}
+ };
+ $("broadcastRows").onclick=async ev=>{const b=ev.target.closest("[data-broadcast-delete]");if(!b)return;if(!confirm("Withdraw this notification from all sites?"))return;try{await updateDoc(doc(db,"schoolNotifications",b.dataset.broadcastDelete),{status:"WITHDRAWN",withdrawnAt:serverTimestamp(),withdrawnBy:me.uid});await broadcastLoad();toast("Notification withdrawn.");}catch(e){fail(e,"Could not withdraw notification.");}};
+}
+\n/* ---------- admin notifications ---------- */
 async function notificationsLoad(){
  try{
   const apps=await getAll("admissions"),logs=await getAll("activityLogs");
@@ -783,7 +803,7 @@ async function notificationsLoad(){
  }catch(e){fail(e,"Could not load notifications.");}
 }
 function wireNotifications(){
- $("notificationRefresh").onclick=notificationsLoad;
+ $("notificationRefresh").onclick=notificationsLoad;\n $("adminBell").onclick=()=>show("notifications");
  $("notificationRows").onclick=ev=>{const b=ev.target.closest("[data-notice-admission]");if(!b)return;show("admissions");const row=(R.admissions||[]).find(x=>x.id===b.dataset.noticeAdmission);if(row){const view=document.querySelector(`#aT button[data-v="${CSS.escape(row.id)}"]`);view?.click();}};
  let first=true;
  try{onSnapshot(query(collection(db,"admissions"),where("status","==","PENDING")),snap=>{if(!first){toast("New or updated pending admission received.");notificationsLoad();}first=false;},e=>console.warn("Admission notification listener:",e.code));}catch(e){console.warn(e);}
@@ -946,7 +966,7 @@ async function restoreFullBackup(){
  const input=$("restoreFile"),status=$("restoreStatus"),file=input.files?.[0];if(!file)return toast("Choose a JSON backup file first.",true);
  const button=$("restoreBackup");button.disabled=true;status.textContent="Validating backup file...";const allowed=new Set(BACKUP_COLLECTIONS);
  function revive(v){if(Array.isArray(v))return v.map(revive);if(v&&typeof v==="object"){if(Number.isFinite(v.seconds)&&Number.isFinite(v.nanoseconds))return Timestamp.fromMillis(v.seconds*1000+v.nanoseconds/1e6);const out={};for(const [k,x] of Object.entries(v))out[k]=revive(x);return out;}return v;}
- try{const data=JSON.parse(await file.text());if(data.school!=="Nakami Friends Senior School"||data.formatVersion!==1||!data.collections||typeof data.collections!=="object")throw new Error("This is not a supported Nakami school backup.");const entries=Object.entries(data.collections).filter(([name,rows])=>allowed.has(name)&&Array.isArray(rows));if(!entries.length)throw new Error("No supported school collections were found.");const total=entries.reduce((n,[,rows])=>n+rows.length,0);if(total>10000)throw new Error("Backup contains too many records for one restore.");if(!await ask({title:"Confirm school data restore",message:"This will merge "+total+" records across "+entries.length+" collections. Existing records with matching IDs will be updated. This action cannot be automatically undone. Download a fresh backup first if needed.",ok:"Restore records",danger:1}))return;let batch=writeBatch(db),count=0;for(const [name,rows] of entries){for(const row of rows){if(!row||typeof row.id!=="string"||!row.id||row.id.includes("/"))continue;const payload={...row};delete payload.id;batch.set(doc(db,name,row.id),revive(payload),{merge:true});count++;if(count%450===0){await batch.commit();batch=writeBatch(db);}}}if(count%450)await batch.commit();await log("Restored school data from JSON backup ("+count+" records)");status.textContent="Restore completed: "+count+" records merged. Refreshing dashboard data...";await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),itTicketsLoad(),aLoad(),nLoad(),galleryLoad(),revisionLoad(),eventsLoad(),contentLoad(),notificationsLoad(),inquiriesLoad(),tasksLoad(),auditLoad(),reportsLoad()]);overview();toast("Backup restore completed.");}catch(e){console.error("Backup restore:",e);status.textContent="Restore failed: "+(e.message||"Check the file and Firestore permissions.");toast(status.textContent,true);}finally{button.disabled=false;}
+ try{const data=JSON.parse(await file.text());if(data.school!=="Nakami Friends Senior School"||data.formatVersion!==1||!data.collections||typeof data.collections!=="object")throw new Error("This is not a supported Nakami school backup.");const entries=Object.entries(data.collections).filter(([name,rows])=>allowed.has(name)&&Array.isArray(rows));if(!entries.length)throw new Error("No supported school collections were found.");const total=entries.reduce((n,[,rows])=>n+rows.length,0);if(total>10000)throw new Error("Backup contains too many records for one restore.");if(!await ask({title:"Confirm school data restore",message:"This will merge "+total+" records across "+entries.length+" collections. Existing records with matching IDs will be updated. This action cannot be automatically undone. Download a fresh backup first if needed.",ok:"Restore records",danger:1}))return;let batch=writeBatch(db),count=0;for(const [name,rows] of entries){for(const row of rows){if(!row||typeof row.id!=="string"||!row.id||row.id.includes("/"))continue;const payload={...row};delete payload.id;batch.set(doc(db,name,row.id),revive(payload),{merge:true});count++;if(count%450===0){await batch.commit();batch=writeBatch(db);}}}if(count%450)await batch.commit();await log("Restored school data from JSON backup ("+count+" records)");status.textContent="Restore completed: "+count+" records merged. Refreshing dashboard data...";await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),itTicketsLoad(),aLoad(),nLoad(),galleryLoad(),revisionLoad(),eventsLoad(),contentLoad(),notificationsLoad(),broadcastLoad(),inquiriesLoad(),tasksLoad(),auditLoad(),reportsLoad()]);overview();toast("Backup restore completed.");}catch(e){console.error("Backup restore:",e);status.textContent="Restore failed: "+(e.message||"Check the file and Firestore permissions.");toast(status.textContent,true);}finally{button.disabled=false;}
 }
 
 /* ---------- audit history ---------- */
@@ -1004,7 +1024,7 @@ async function start(user){
   try{ csv(b.dataset.csv+"-report.csv", await getAll(b.dataset.csv)); }catch(er){ fail(er,"Could not download the report."); }
  });
  $("content").addEventListener("input",e=>{if(e.target.id==="actQ") renderActivity();if(e.target.id==="planSearch")renderTeachingPlans();});\n $("content").addEventListener("change",e=>{if(e.target.id==="planStatus")renderTeachingPlans();});\n $("content").addEventListener("click",e=>{if(e.target.closest("#planRefresh"))teachingPlansLoad();if(e.target.closest("#planExport"))csv("teacher-lesson-plans.csv",teachingPlans);});
- Object.keys(ENT).forEach(wire); wireITSupport(); wireStaffAccess(); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireRevision(); wireEvents(); wireContentEditor(); wireNotifications(); wireInquiries(); wireTasks(); wireAudit(); wireReports();
+ Object.keys(ENT).forEach(wire); wireITSupport(); wireStaffAccess(); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireRevision(); wireEvents(); wireContentEditor(); wireNotifications(); wireBroadcast(); wireInquiries(); wireTasks(); wireAudit(); wireReports();
  ["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,bump,{passive:true})); bump();
  $("loading").style.display="none"; $("app").style.display="block";
  await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),teachingPlansLoad(),aLoad(),nLoad(),sLoad(),galleryLoad(),revisionLoad(),eventsLoad(),contentLoad(),notificationsLoad(),inquiriesLoad(),tasksLoad(),auditLoad(),reportsLoad()]);
