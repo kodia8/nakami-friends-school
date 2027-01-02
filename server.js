@@ -72,6 +72,32 @@ async function sendEnquiryEmail(enquiry,id){
   return {sent:true,id:result.id||null};
 }
 
+app.post("/api/enquiry-email",limitPublic,async(req,res)=>{
+  try{
+    const d=req.body||{};
+    if(d.website) return res.status(200).json({ok:true,skipped:true});
+    const enquiry={
+      name:String(d.name||"").trim(),
+      email:String(d.email||"").trim(),
+      phone:String(d.phone||"").trim(),
+      subject:String(d.subject||"").trim(),
+      message:String(d.message||"").trim()
+    };
+    if(enquiry.name.length<2||enquiry.name.length>100||enquiry.email.length>120||
+       !/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(enquiry.email)||
+       enquiry.phone.length>25||enquiry.subject.length<2||enquiry.subject.length>100||
+       enquiry.message.length<10||enquiry.message.length>2000){
+      return res.status(400).json({error:"Please check the enquiry details."});
+    }
+    const mail=await sendEnquiryEmail(enquiry,"website-submission");
+    if(!mail.sent) return res.status(503).json({error:"Email notification is not configured yet."});
+    return res.json({ok:true,emailSent:true});
+  }catch(error){
+    console.error("Enquiry email error:",error.message);
+    return res.status(502).json({error:"The email notification could not be sent."});
+  }
+});
+
 app.post("/api/enquiries",limitPublic,async(req,res)=>{
   try{
     const d=req.body||{};
