@@ -605,6 +605,18 @@ footer{background:#17372c}
     <a href="https://www.google.com/maps/search/?api=1&query=Kitale-Kisawai+Road+Kenya" target="_blank" rel="noopener noreferrer" class="btn btn-navy">VIEW LOCATION</a></div>
    <div class="contact-card"><h3>School Administration</h3><p>For official enquiries, admission assistance and school information, please contact or visit the school administration.</p>
     <p><strong>School Principal:</strong><br>Mr Samuel Oriyo</p><p><strong>Email:</strong><br><a href="mailto:nakamifriends@gmail.com">nakamifriends@gmail.com</a></p><p><strong>School Motto:</strong><br>HADI KILELE</p></div>
+   <div class="contact-card enquiry-card"><h3>Send an Enquiry</h3><p>Complete this form and the school administration will review your message.</p>
+    <form id="publicEnquiryForm" novalidate>
+     <div class="f"><label for="enquiryName">Your name *</label><input id="enquiryName" name="name" maxlength="100" autocomplete="name" required></div>
+     <div class="f"><label for="enquiryEmail">Email address *</label><input id="enquiryEmail" name="email" type="email" maxlength="120" autocomplete="email" required></div>
+     <div class="f"><label for="enquiryPhone">Phone number</label><input id="enquiryPhone" name="phone" type="tel" maxlength="25" autocomplete="tel"></div>
+     <div class="f"><label for="enquirySubject">Enquiry subject *</label><select id="enquirySubject" name="subject" required><option value="">Choose a subject</option><option>Admissions</option><option>School information</option><option>Learning and revision materials</option><option>School events</option><option>Other</option></select></div>
+     <div class="f"><label for="enquiryMessage">Your message *</label><textarea id="enquiryMessage" name="message" rows="5" maxlength="2000" required placeholder="Write your question or message..."></textarea></div>
+     <div class="f" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="enquiryWebsite">Leave this field empty</label><input id="enquiryWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+     <p id="enquiryStatus" class="sub" role="status" aria-live="polite"></p>
+     <button class="btn btn-navy" id="enquirySubmit" type="submit">SEND ENQUIRY</button>
+     <p class="sub">Your contact details and message are sent to the school for the purpose of responding to your enquiry.</p>
+    </form></div>
   </div>
  </div>
 </section>
@@ -702,7 +714,7 @@ footer{background:#17372c}
 <!-- Firebase: admission tracking and live announcements -->
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,getDoc,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,collection,query,where,onSnapshot,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 
 const firebaseConfig={apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",authDomain:"nakami-friends-school.firebaseapp.com",projectId:"nakami-friends-school",storageBucket:"nakami-friends-school.firebasestorage.app",messagingSenderId:"643103836630",appId:"1:643103836630:web:3db8c49d3912b1600e3c77",measurementId:"G-TZNVT0EFQ0"};
@@ -716,6 +728,30 @@ if(!RECAPTCHA_SITE_KEY.startsWith("PASTE_")){
 }
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
+
+
+/* ---------- Public enquiries ---------- */
+(function(){
+ const form=$("publicEnquiryForm");if(!form)return;
+ const status=$("enquiryStatus"),button=$("enquirySubmit");
+ const emailPattern=/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/;
+ form.addEventListener("submit",async ev=>{
+  ev.preventDefault();status.textContent="";
+  if($("enquiryWebsite").value.trim())return;
+  const data={name:$("enquiryName").value.trim(),email:$("enquiryEmail").value.trim(),phone:$("enquiryPhone").value.trim(),subject:$("enquirySubject").value,message:$("enquiryMessage").value.trim()};
+  if(data.name.length<2||data.name.length>100)return status.textContent="Enter your name (2–100 characters).";
+  if(!emailPattern.test(data.email)||data.email.length>120)return status.textContent="Enter a valid email address.";
+  if(data.phone.length>25||data.message.length<10||data.message.length>2000||!data.subject)return status.textContent="Complete the required fields. Your message must be at least 10 characters.";
+  button.disabled=true;button.textContent="SENDING...";
+  try{
+   await addDoc(collection(db,"publicInquiries"),{...data,status:"NEW",createdAt:serverTimestamp(),source:"public-website"});
+   form.reset();status.textContent="Thank you. Your enquiry has been sent to the school administration.";
+  }catch(error){
+   console.warn("Enquiry submission failed:",error.code||error.message);
+   status.textContent="We could not send your enquiry right now. Please email nakamifriends@gmail.com.";
+  }finally{button.disabled=false;button.textContent="SEND ENQUIRY";}
+ });
+})();
 
 /* ---------- Dates ---------- */
 const toDate=v=>{if(!v)return null;if(typeof v.toDate==="function")return v.toDate();const d=new Date(v);return isNaN(d)?null:d};
