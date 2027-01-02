@@ -549,17 +549,27 @@ function make(tag,cls,text){
  return n;
 }
 
-function render(docs){
- const now=new Date();
- const items=docs.map(x=>({id:x.id,...x.data()})).filter(i=>{
-  if(i.status!=="PUBLISHED")return false;
-  const p=toDate(i.publishAt),x=toDate(i.expiresAt);
-  return !(p&&p>now)&&!(x&&x<=now);
- }).sort((a,b)=>(toDate(b.publishAt||b.createdAt)?.getTime()||0)-(toDate(a.publishAt||a.createdAt)?.getTime()||0));
+let publishedAnnouncements=[];
+const searchInput=$("newsSearch"),categorySelect=$("newsCategory"),newsCount=$("newsCount");
 
- if(!items.length){note("There are currently no published announcements.");return}
+function renderFilteredAnnouncements(){
+ const term=(searchInput?.value||"").trim().toLocaleLowerCase();
+ const category=(categorySelect?.value||"").trim().toLocaleLowerCase();
+ const items=publishedAnnouncements.filter(i=>{
+  const searchable=[i.title,i.body,i.category].join(" ").toLocaleLowerCase();
+  const matchesText=!term||searchable.includes(term);
+  const matchesCategory=!category||(i.category||"General").toLocaleLowerCase()===category;
+  return matchesText&&matchesCategory;
+ });
 
+ if(newsCount)newsCount.textContent=items.length+" announcement"+(items.length===1?"":"s")+" found";
  area.replaceChildren();
+ if(!items.length){
+  const message=make("div","empty-message",publishedAnnouncements.length?"No announcements match your search. Try another keyword or category.":"There are currently no published announcements.");
+  area.appendChild(message);
+  return;
+ }
+
  items.forEach(i=>{
   const card=document.createElement("article");
   card.className="announcement-card";
@@ -573,10 +583,23 @@ function render(docs){
  });
 }
 
+function render(docs){
+ const now=new Date();
+ publishedAnnouncements=docs.map(x=>({id:x.id,...x.data()})).filter(i=>{
+  if(i.status!=="PUBLISHED")return false;
+  const p=toDate(i.publishAt),x=toDate(i.expiresAt);
+  return !(p&&p>now)&&!(x&&x<=now);
+ }).sort((a,b)=>(toDate(b.publishAt||b.createdAt)?.getTime()||0)-(toDate(a.publishAt||a.createdAt)?.getTime()||0));
+ renderFilteredAnnouncements();
+}
+
+searchInput?.addEventListener("input",renderFilteredAnnouncements);
+categorySelect?.addEventListener("change",renderFilteredAnnouncements);
+
 onSnapshot(
  query(collection(db,"announcements"),where("status","==","PUBLISHED")),
  snapshot=>render(snapshot.docs),
- error=>{console.error("Announcements error:",error.code||error.message);note("School announcements are temporarily unavailable.")}
+ error=>{console.error("Announcements error:",error.code||error.message);if(newsCount)newsCount.textContent="";note("School announcements are temporarily unavailable.")}
 );
 
 /* Accessible gallery lightbox */
