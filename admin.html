@@ -230,7 +230,7 @@ const ENT = {
   fields:[{k:"name",l:"Department name",req:1,max:80},{k:"head",l:"Head of department",max:100},{k:"description",l:"Description",max:200}]}
 };
 
-const SECTIONS = [["overview","Overview"],["itSupport","IT Support Desk"],["staffAccess","Staff access"],["admissions","Admissions"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["departments","Departments"],["announcements","Announcements"],["gallery","Gallery manager"],["revision","Revision materials"],["events","Events calendar"],["contentEditor","Website content"],["notifications","Admin notifications"],["inquiries","Public enquiries"],["tasks","Admin task planner"],["audit","Audit history"],["reports","Reports"],["settings","Settings"]];
+const SECTIONS = [["overview","Overview"],["itSupport","IT Support Desk"],["teachingPlans","Teaching Plans"],["staffAccess","Staff access"],["admissions","Admissions"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["departments","Departments"],["announcements","Announcements"],["gallery","Gallery manager"],["revision","Revision materials"],["events","Events calendar"],["contentEditor","Website content"],["notifications","Admin notifications"],["inquiries","Public enquiries"],["tasks","Admin task planner"],["audit","Audit history"],["reports","Reports"],["settings","Settings"]];
 
 function buildUI(){
  $("nav").innerHTML = SECTIONS.map(([id,l],i)=>`<button class="nav${i?"":" on"}" data-s="${id}">${l}</button>`).join("");
@@ -274,7 +274,7 @@ function buildUI(){
   <div class="panel"><h3>IT quick diagnostics</h3><p class="sub">Run basic browser and portal checks before troubleshooting a reported issue.</p><div class="row"><button class="btn" type="button" id="itRunDiagnostics">Run diagnostics</button><button class="btn gray" type="button" id="itCopyDiagnostics">Copy report</button></div><pre id="itDiagnostics" style="white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:8px;background:var(--surface);min-height:90px">Diagnostics have not been run yet.</pre></div>
   <div class="note">IT and Administrator accounts have Super Admin access. IT can review and update the technical support queue. Keep ticket notes free of passwords, private credentials and sensitive personal information.</div>
  </section>
- <section class="sec" id="staffAccess"><h1>User Accounts & Access</h1><p class="sub">Manage usernames, portal roles, teaching permissions and account access for existing school accounts.</p>
+<section class="sec" id="teachingPlans"><h1>Teacher lesson plans</h1><p class="sub">Review lesson plans submitted by teachers, monitor preparation and export the plan register.</p><div class="stats" id="lessonPlanStats"></div><div class="panel"><div class="grid"><div class="f"><label for="planSearch">Search teacher, topic or subject</label><input id="planSearch" type="search" placeholder="Search lesson plans"></div><div class="f"><label for="planStatus">Status</label><select id="planStatus"><option value="">All statuses</option><option>PLANNED</option><option>COMPLETED</option></select></div></div><div class="row"><button class="btn gray" id="planRefresh" type="button">Refresh</button><button class="btn green" id="planExport" type="button">Export lesson plans</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Date</th><th>Teacher</th><th>Subject</th><th>Grade</th><th>Topic</th><th>Status</th><th>Objectives</th></tr></thead><tbody id="planRows"><tr><td colspan="7" class="empty">Loading lesson plans...</td></tr></tbody></table></div><p class="sub" id="planCount" style="margin-top:10px"></p></div></section>\n <section class="sec" id="staffAccess"><h1>User Accounts & Access</h1><p class="sub">Manage usernames, portal roles, teaching permissions and account access for existing school accounts.</p>
   <div class="panel"><h3>Create a new school account</h3><p class="sub">Create an Authentication account and school profile. A secure password-setup email is sent to the user; passwords are never shown or stored here.</p>
    <form id="accountCreateForm"><div class="grid">
     <div class="f"><label for="accName">Full name *</label><input id="accName" required maxlength="100" autocomplete="name"></div>
@@ -340,10 +340,22 @@ function show(id){
  document.querySelectorAll(".nav[data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===id));
  $("title").textContent = SECTIONS.find(s=>s[0]===id)[1]; $("side").classList.remove("open");
  if(id==="staffAccess") staffAccessLoad();
- if(id==="itSupport") itTicketsLoad();
+ if(id==="itSupport") itTicketsLoad();\n if(id==="teachingPlans") teachingPlansLoad();
 }
 
-/* ---------- generic entity logic ---------- */
+let teachingPlans=[];
+function renderTeachingPlans(){
+ const q=($("planSearch")?.value||"").toLowerCase(),st=$("planStatus")?.value||"";
+ const rows=teachingPlans.filter(x=>(!st||x.status===st)&&[x.teacherName,x.teacherEmail,x.topic,x.subject,x.grade].join(" ").toLowerCase().includes(q));
+ $("lessonPlanStats").innerHTML='<div class="stat"><small>Total plans</small><h2>'+teachingPlans.length+'</h2></div><div class="stat"><small>Planned</small><h2>'+teachingPlans.filter(x=>x.status==="PLANNED").length+'</h2></div><div class="stat"><small>Completed</small><h2>'+teachingPlans.filter(x=>x.status==="COMPLETED").length+'</h2></div>';
+ $("planRows").innerHTML=rows.map(x=>'<tr><td>'+esc(x.lessonDate)+'</td><td>'+esc(x.teacherName||x.teacherEmail)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.grade)+'</td><td>'+esc(x.topic)+'</td><td><span class="tag '+(x.status==="COMPLETED"?"PUBLISHED":"PENDING")+'">'+esc(x.status)+'</span></td><td>'+esc(x.objectives)+'</td></tr>').join("")||'<tr><td colspan="7" class="empty">No lesson plans found.</td></tr>';
+ $("planCount").textContent=rows.length+" of "+teachingPlans.length+" plans shown";
+}
+async function teachingPlansLoad(){
+ try{teachingPlans=await getAll("teacherLessonPlans");teachingPlans.sort((x,y)=>String(y.lessonDate||"").localeCompare(String(x.lessonDate||"")));renderTeachingPlans();}
+ catch(e){fail(e,"Could not load teacher lesson plans. Publish the updated Firestore rules first.");}
+}
+\n/* ---------- generic entity logic ---------- */
 function render(k){
  const e = ENT[k], q = $("q_"+k).value.toLowerCase(), all = $("i_"+k).value === "1";
  const rows = (R[k]||[]).filter(r => (all || active(r)) && e.find.some(f => String(r[f]||"").toLowerCase().includes(q)));
@@ -991,11 +1003,11 @@ async function start(user){
   if(!b) return;
   try{ csv(b.dataset.csv+"-report.csv", await getAll(b.dataset.csv)); }catch(er){ fail(er,"Could not download the report."); }
  });
- $("content").addEventListener("input",e=>{if(e.target.id==="actQ") renderActivity();});
+ $("content").addEventListener("input",e=>{if(e.target.id==="actQ") renderActivity();if(e.target.id==="planSearch")renderTeachingPlans();});\n $("content").addEventListener("change",e=>{if(e.target.id==="planStatus")renderTeachingPlans();});\n $("content").addEventListener("click",e=>{if(e.target.closest("#planRefresh"))teachingPlansLoad();if(e.target.closest("#planExport"))csv("teacher-lesson-plans.csv",teachingPlans);});
  Object.keys(ENT).forEach(wire); wireITSupport(); wireStaffAccess(); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireRevision(); wireEvents(); wireContentEditor(); wireNotifications(); wireInquiries(); wireTasks(); wireAudit(); wireReports();
  ["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,bump,{passive:true})); bump();
  $("loading").style.display="none"; $("app").style.display="block";
- await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),aLoad(),nLoad(),sLoad(),galleryLoad(),revisionLoad(),eventsLoad(),contentLoad(),notificationsLoad(),inquiriesLoad(),tasksLoad(),auditLoad(),reportsLoad()]);
+ await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),teachingPlansLoad(),aLoad(),nLoad(),sLoad(),galleryLoad(),revisionLoad(),eventsLoad(),contentLoad(),notificationsLoad(),inquiriesLoad(),tasksLoad(),auditLoad(),reportsLoad()]);
  rebuildClassForm(); overview();
 }
 
