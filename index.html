@@ -324,6 +324,26 @@ footer{background:#091c32;border-top:4px solid #0866ff}
  .gallery-card img{transition:none}
 }
 
+
+/* Major school hub and accessibility utilities */
+.community-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.community-card{display:flex;flex-direction:column;align-items:flex-start;min-height:220px;padding:26px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 30px #092b520a;transition:transform .2s,box-shadow .2s}
+.community-card:hover,.community-card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px #092b521a}
+.community-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:#946b0b}
+.community-card h3{font-family:'Playfair Display',serif;color:var(--navy);font-size:22px;margin:10px 0}
+.community-card p{font-size:13px;color:var(--muted);margin-bottom:18px}
+.community-action{margin-top:auto;color:var(--blue);font-size:12px;font-weight:800}
+#accessTools{position:fixed;left:16px;bottom:16px;z-index:1200;display:flex;gap:7px;align-items:center;padding:8px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 28px #061d3830}
+#accessTools button{border:0;background:var(--navy);color:#fff;border-radius:7px;min-width:38px;height:38px;padding:0 10px;font-weight:800}
+#accessTools button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#accessTools .tool-label{font-size:11px;font-weight:800;color:var(--navy);padding:0 5px}
+body.high-contrast{background:#fff!important;color:#000!important}
+body.high-contrast p,body.high-contrast a,body.high-contrast h1,body.high-contrast h2,body.high-contrast h3{color:#000!important}
+body.high-contrast .section-light,body.high-contrast .feature-card,body.high-contrast .community-card{background:#fff!important;border:2px solid #000!important}
+@media(max-width:850px){.community-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.community-grid{grid-template-columns:1fr}.community-card{min-height:185px}#accessTools{left:8px;bottom:8px;gap:4px;padding:6px}#accessTools .tool-label{display:none}#accessTools button{min-width:35px;height:35px;padding:0 8px}}
+@media print{#accessTools{display:none}.community-card{break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -343,7 +363,7 @@ footer{background:#091c32;border-top:4px solid #0866ff}
   <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">MENU</button>
   <nav id="navigation" aria-label="Main">
    <a href="#home">Home</a><a href="#about">About</a><a href="#tracking">Admission Tracking</a><a href="#facilities">Facilities</a>
-   <a href="#gallery">Gallery</a><a href="#announcements">News</a><a href="#events">Events</a><a href="#faqs">FAQs</a><a href="#admissions">Admissions</a><a href="#contact">Contact</a>
+   <a href="#gallery">Gallery</a><a href="#announcements">News</a><a href="#events">Events</a><a href="#faqs">FAQs</a><a href="#community">School Hub</a><a href="#admissions">Admissions</a><a href="#contact">Contact</a>
   </nav>
  </div>
 </header>
@@ -482,6 +502,21 @@ footer{background:#091c32;border-top:4px solid #0866ff}
  </div>
 </section>
 
+
+<section class="section section-light" id="community">
+ <div class="container">
+  <div class="section-heading"><span class="eyebrow">ONE SCHOOL COMMUNITY</span><h2>Student, Parent & Visitor Hub</h2><div class="gold-line"></div><p>Find the key school information and services in one convenient place.</p></div>
+  <div class="community-grid">
+   <a class="community-card" href="application.html"><span class="community-kicker">ADMISSIONS</span><h3>Join Nakami</h3><p>Open the online admission application and submit your details for review.</p><span class="community-action">Start application →</span></a>
+   <a class="community-card" href="#tracking"><span class="community-kicker">APPLICATION SUPPORT</span><h3>Track an Application</h3><p>Use your application reference number to check the latest admission decision.</p><span class="community-action">Check status →</span></a>
+   <a class="community-card" href="#announcements"><span class="community-kicker">SCHOOL UPDATES</span><h3>News & Announcements</h3><p>Read published notices and use the filters to find relevant school updates.</p><span class="community-action">Read updates →</span></a>
+   <a class="community-card" href="#faqs"><span class="community-kicker">HELP & GUIDANCE</span><h3>Frequently Asked Questions</h3><p>Find answers to common questions about the school and admission process.</p><span class="community-action">Visit help centre →</span></a>
+   <a class="community-card" href="#downloads"><span class="community-kicker">SCHOOL RESOURCES</span><h3>Download Centre</h3><p>Check the official resource area and contact the administration for documents.</p><span class="community-action">View resources →</span></a>
+   <a class="community-card" href="#contact"><span class="community-kicker">GET IN TOUCH</span><h3>Contact the School</h3><p>Find the school address and official administration contact information.</p><span class="community-action">Contact Nakami →</span></a>
+  </div>
+ </div>
+</section>
+
 <section class="section section-light" id="downloads">
  <div class="container">
   <div class="section-heading"><span class="eyebrow">SCHOOL RESOURCES</span><h2>Download Centre</h2><div class="gold-line"></div><p>School documents and resources will be made available here when published by the administration.</p></div>
@@ -524,6 +559,7 @@ footer{background:#091c32;border-top:4px solid #0866ff}
   <div class="footer-bottom"><p>&copy; <span id="currentYear"></span> Nakami Friends Senior School. All Rights Reserved.</p></div>
  </div>
 </footer>
+<div id="accessTools" role="group" aria-label="Accessibility and page tools"><span class="tool-label">PAGE TOOLS</span><button type="button" id="fontDown" aria-label="Decrease page size">A−</button><button type="button" id="fontUp" aria-label="Increase page size">A+</button><button type="button" id="contrastToggle" aria-pressed="false" aria-label="Toggle high contrast">Contrast</button><button type="button" id="printPage" aria-label="Print this page">Print</button></div>
 <button id="toTop" aria-label="Back to top">&#8593;</button><div id="galleryViewer" role="dialog" aria-modal="true" aria-label="School gallery image viewer"><button type="button" id="galleryClose" aria-label="Close image viewer">&times;</button><figure><img id="galleryLarge" alt=""><figcaption id="galleryCaption"></figcaption></figure></div>
 
 <!-- Page behaviour (menu, loader, gallery fallback). Kept separate from the Firebase script so it always runs. -->
@@ -750,5 +786,17 @@ onSnapshot(
  document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
 })();
 </script>
+
+/* Accessible page controls: text scaling, contrast and print */
+(function(){
+ const body=document.body;
+ let scale=1;
+ const apply=()=>{body.style.zoom=String(scale)};
+ document.getElementById("fontDown")?.addEventListener("click",()=>{scale=Math.max(.9,Math.round((scale-.1)*10)/10);apply()});
+ document.getElementById("fontUp")?.addEventListener("click",()=>{scale=Math.min(1.3,Math.round((scale+.1)*10)/10);apply()});
+ document.getElementById("contrastToggle")?.addEventListener("click",e=>{const on=body.classList.toggle("high-contrast");e.currentTarget.setAttribute("aria-pressed",String(on))});
+ document.getElementById("printPage")?.addEventListener("click",()=>window.print());
+})();
+
 </body>
 </html>
