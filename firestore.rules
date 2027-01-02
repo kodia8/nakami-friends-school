@@ -244,6 +244,23 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
+    // IT support tickets: IT staff can create and manage their own technical tickets.
+    // Administrators can review all tickets. IT accounts cannot access school records.
+    match /itSupportTickets/{ticketId} {
+      allow create: if isIT()
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.createdBy == request.auth.token.email
+        && request.resource.data.status == 'OPEN'
+        && request.resource.data.keys().hasOnly(['title', 'category', 'description', 'priority', 'status', 'createdByUid', 'createdBy', 'createdAt', 'updatedAt', 'technicianNote']);
+      allow get, list: if isAdmin() || (isIT() && resource.data.createdByUid == request.auth.uid);
+      allow update: if isAdmin() || (isIT()
+        && resource.data.createdByUid == request.auth.uid
+        && request.resource.data.createdByUid == resource.data.createdByUid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'technicianNote'])
+        && request.resource.data.status in ['OPEN', 'IN_PROGRESS', 'RESOLVED']);
+      allow delete: if isAdmin();
+    }
+
     // Deny every collection not explicitly listed above.
     match /{document=**} {
       allow read, write: if false;
