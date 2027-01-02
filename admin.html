@@ -271,6 +271,7 @@ function buildUI(){
   <div class="row"><button class="btn green">Submit support ticket</button><button class="btn gray" type="button" id="itRefresh">Refresh tickets</button><button class="btn gray" type="button" id="itExport">Export tickets</button></div><p class="sub" id="itStatus" style="margin:10px 0 0"></p></form></div>
   <div class="panel"><div class="grid"><div class="f"><label for="itSearch">Search tickets</label><input id="itSearch" type="search" placeholder="Search title, category or requester"></div><div class="f"><label for="itFilter">Filter status</label><select id="itFilter"><option value="">All statuses</option><option>OPEN</option><option>IN_PROGRESS</option><option>RESOLVED</option></select></div></div>
   <div class="tw" style="margin-top:14px"><table><thead><tr><th>Issue</th><th>Category</th><th>Priority</th><th>Requester</th><th>Status</th><th>Created</th><th>Action</th></tr></thead><tbody id="itTicketRows"></tbody></table></div><p class="sub" id="itTicketCount" style="margin:10px 0 0"></p></div>
+  <div class="panel"><h3>IT quick diagnostics</h3><p class="sub">Run basic browser and portal checks before troubleshooting a reported issue.</p><div class="row"><button class="btn" type="button" id="itRunDiagnostics">Run diagnostics</button><button class="btn gray" type="button" id="itCopyDiagnostics">Copy report</button></div><pre id="itDiagnostics" style="white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:8px;background:var(--surface);min-height:90px">Diagnostics have not been run yet.</pre></div>
   <div class="note">IT and Administrator accounts have Super Admin access. IT can review and update the technical support queue. Keep ticket notes free of passwords, private credentials and sensitive personal information.</div>
  </section>
  <section class="sec" id="staffAccess"><h1>User Accounts & Access</h1><p class="sub">Manage usernames, portal roles, teaching permissions and account access for existing school accounts.</p>
@@ -454,6 +455,14 @@ function itTicketsRender(){
  $("itTicketCount").textContent=rows.length+" tickets shown";
 }
 function wireITSupport(){
+ let itDiagnosticReport="Diagnostics have not been run yet.";
+ $("itRunDiagnostics").onclick=async()=>{
+  const lines=["NAKAMI IT DIAGNOSTIC REPORT","Time: "+new Date().toLocaleString(),"Browser: "+navigator.userAgent,"Online: "+(navigator.onLine?"Yes":"No"),"Secure context: "+(window.isSecureContext?"Yes":"No"),"Signed-in account: "+(me?.email||"Not available"),"Portal role: "+(me?.role||"Not available"),"Firebase project: "+(typeof db!=="undefined"?"Configured":"Not available")];
+  try{const p=await getDoc(doc(db,"users",me.uid));lines.push("Own user profile read: "+(p.exists()?"Successful":"Profile missing"));}catch(e){lines.push("Own user profile read: Failed ("+(e.code||"unknown")+")");}
+  try{await getAll("itSupportTickets");lines.push("IT ticket collection read: Successful");}catch(e){lines.push("IT ticket collection read: Failed ("+(e.code||"unknown")+")");}
+  itDiagnosticReport=lines.join("\n");$("itDiagnostics").textContent=itDiagnosticReport;toast("Diagnostics completed.");
+ };
+ $("itCopyDiagnostics").onclick=()=>{if(navigator.clipboard?.writeText){navigator.clipboard.writeText(itDiagnosticReport).then(()=>toast("Diagnostic report copied.")).catch(()=>toast("Could not copy the report.",true));}else toast("Clipboard is not available in this browser.",true);};
  $("itTicketForm").onsubmit=async ev=>{
   ev.preventDefault();
   const title=$("itTitle").value.trim(),category=$("itCategory").value,priority=$("itPriority").value,description=$("itDescription").value.trim();
@@ -489,7 +498,7 @@ function wireStaffAccess(){
    const u=(R.userProfiles||[]).find(x=>x.id===reset.dataset.staffReset);
    if(!u?.email||!EMAIL.test(u.email))return toast("This account has no valid email address for password recovery.",true);
    if(!await ask({title:"Send password reset",message:"Send a secure password-reset email to "+u.email+"? The user will choose a new password using the link.",ok:"Send reset email"}))return;
-   try{await sendPasswordResetEmail(auth,u.email);await log("Sent password reset email for "+u.email);toast("Password reset email sent to "+u.email+".");}
+   try{await sendPasswordResetEmail(auth,u.email);await log("Sent password reset email for "+u.email);toast("Password reset link sent to "+u.email+". Ask the user to check Inbox and Spam, then open the link to choose a new password.");}
    catch(e){console.error("Password reset:",e.code||e);fail(e,"Could not send the password reset email. Check Firebase Authentication email settings.");}
    return;
   }
