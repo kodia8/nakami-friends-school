@@ -278,9 +278,9 @@ function buildUI(){
  <section class="sec" id="contentEditor"><h1>Website Content Editor</h1><p class="sub">Update selected homepage wording without changing website code. Changes are published to the public homepage.</p>
   <div class="panel"><form id="contentForm"><div class="f"><label for="homeHeroTitle">Homepage main heading</label><input id="homeHeroTitle" maxlength="140"></div><div class="f" style="margin-top:12px"><label for="homeHeroText">Homepage introduction</label><textarea id="homeHeroText" maxlength="600"></textarea></div><div class="f" style="margin-top:12px"><label for="homeAboutTitle">About section heading</label><input id="homeAboutTitle" maxlength="120"></div><div class="f" style="margin-top:12px"><label for="homeAboutText">About section text</label><textarea id="homeAboutText" maxlength="1500"></textarea></div><div class="row"><button class="btn green">Save homepage content</button><button class="btn gray" type="button" id="contentReload">Reload saved content</button></div></form></div><div class="note">Only the four text fields above are editable here. School identity, contact details and admission information remain in their existing sections.</div></section>
  <section class="sec" id="notifications"><h1>Admin Notifications</h1><p class="sub">Live alerts for new admission submissions and important administrative updates.</p><div class="stats" id="notificationStats"></div><div class="panel"><div class="row"><button class="btn gray" id="notificationRefresh">Refresh alerts</button><button class="btn" data-go="admissions">Open admissions</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Alert</th><th>Details</th><th>Date</th><th>Action</th></tr></thead><tbody id="notificationRows"></tbody></table></div></div></section>
- <section class="sec" id="inquiries"><h1>Public Enquiries</h1><p class="sub">Review questions sent through the public Nakami website. Treat contact details as confidential school information.</p>
+ <section class="sec" id="inquiries"><h1>School Inbox</h1><p class="sub">Messages submitted through the public Nakami website. Unread messages are highlighted. Contact details are confidential school information.</p>
   <div class="stats" id="inquiryStats"></div>
-  <div class="panel"><div class="grid"><div class="f"><label for="inquirySearch">Search enquiries</label><input id="inquirySearch" type="search" placeholder="Name, email, phone or message"></div><div class="f"><label for="inquiryFilter">Status</label><select id="inquiryFilter"><option value="">All enquiries</option><option>NEW</option><option>IN_PROGRESS</option><option>RESOLVED</option></select></div></div><div class="row"><button class="btn gray" id="inquiryRefresh">Refresh enquiries</button><button class="btn green" id="inquiryExport">Export CSV</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Sender</th><th>Subject</th><th>Received</th><th>Status</th><th>Actions</th></tr></thead><tbody id="inquiryRows"></tbody></table></div><p class="sub" id="inquiryCount" style="margin:10px 0 0"></p></div></section>
+  <div class="panel"><div class="grid"><div class="f"><label for="inquirySearch">Search enquiries</label><input id="inquirySearch" type="search" placeholder="Name, email, phone or message"></div><div class="f"><label for="inquiryFilter">Status</label><select id="inquiryFilter"><option value="">All messages</option><option value="UNREAD">Unread messages</option><option>NEW</option><option>IN_PROGRESS</option><option>RESOLVED</option><option>ARCHIVED</option></select></div></div><div class="row"><button class="btn gray" id="inquiryRefresh">Refresh enquiries</button><button class="btn green" id="inquiryExport">Export CSV</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Sender</th><th>Subject</th><th>Received</th><th>Status</th><th>Actions</th></tr></thead><tbody id="inquiryRows"></tbody></table></div><p class="sub" id="inquiryCount" style="margin:10px 0 0"></p></div></section>
  <section class="sec" id="tasks"><h1>Admin Task Planner</h1><p class="sub">Create private reminders for your own school administration work. Tasks are visible only to the administrator who created them in this dashboard.</p>
   <div class="panel"><form id="taskForm"><div class="grid"><div class="f"><label for="taskTitle">Task title *</label><input id="taskTitle" required maxlength="140" placeholder="e.g. Review new admission applications"></div><div class="f"><label for="taskDue">Due date</label><input id="taskDue" type="date"></div><div class="f"><label for="taskPriority">Priority</label><select id="taskPriority"><option value="NORMAL">Normal</option><option value="HIGH">High</option><option value="URGENT">Urgent</option></select></div></div><div class="f" style="margin-top:12px"><label for="taskNotes">Notes</label><textarea id="taskNotes" maxlength="600" placeholder="Optional details"></textarea></div><div class="row"><button class="btn green">Add task</button><button type="button" class="btn gray" id="taskRefresh">Refresh</button></div></form></div>
   <div class="stats" id="taskStats"></div><div class="panel"><div class="grid"><div class="f"><label for="taskFilter">Show tasks</label><select id="taskFilter"><option value="OPEN">Open tasks</option><option value="DONE">Completed tasks</option><option value="">All tasks</option></select></div></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Task</th><th>Due date</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
@@ -583,41 +583,53 @@ function wireNotifications(){
 
 
 
-/* ---------- public enquiry management ---------- */
+/* ---------- school inbox ---------- */
 async function inquiriesLoad(){
  try{
   R.publicInquiries=await getAll("publicInquiries");
   R.publicInquiries.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
   inquiriesRender();
- }catch(e){fail(e,"Could not load public enquiries. Check Firestore administrator read permissions.");}
+ }catch(e){fail(e,"Could not load the school inbox. Check Firestore administrator read permissions.");}
 }
 function inquiriesRender(){
  const q=($("inquirySearch")?.value||"").trim().toLowerCase(),f=$("inquiryFilter")?.value||"";
- const all=R.publicInquiries||[],rows=all.filter(x=>(!f||x.status===f)&&[x.name,x.email,x.phone,x.subject,x.message].join(" ").toLowerCase().includes(q));
- const counts=[["New",all.filter(x=>!x.status||x.status==="NEW").length],["In progress",all.filter(x=>x.status==="IN_PROGRESS").length],["Resolved",all.filter(x=>x.status==="RESOLVED").length]];
+ const all=R.publicInquiries||[],rows=all.filter(x=>(f==="UNREAD"?x.isRead!==true:!f||x.status===f)&&[x.name,x.email,x.phone,x.subject,x.message].join(" ").toLowerCase().includes(q));
+ const counts=[["Unread",all.filter(x=>x.isRead!==true).length],["In progress",all.filter(x=>x.status==="IN_PROGRESS").length],["Email failed",all.filter(x=>["FAILED","NOT_CONFIGURED"].includes(x.emailStatus)).length]];
  $("inquiryStats").innerHTML=counts.map(([l,n])=>'<div class="stat"><small>'+l+'</small><h2>'+n+'</h2></div>').join("");
- $("inquiryRows").innerHTML=rows.map(x=>'<tr><td><strong>'+esc(x.name)+'</strong><br><small>'+esc(x.email)+'</small>'+(x.phone?'<br><small>'+esc(x.phone)+'</small>':'')+'</td><td>'+esc(x.subject)+'</td><td>'+esc(dt(x.createdAt))+'</td><td><span class="tag '+(x.status==="RESOLVED"?"PUBLISHED":x.status==="IN_PROGRESS"?"PENDING":"DRAFT")+'">'+esc(x.status||"NEW")+'</span></td><td><button class="btn gray" data-inquiry-view="'+esc(x.id)+'">View</button><button class="btn red" data-inquiry-delete="'+esc(x.id)+'">Delete</button></td></tr>').join("")||'<tr><td colspan="5" class="empty">No enquiries match this view.</td></tr>';
- $("inquiryCount").textContent="Showing "+rows.length+" of "+all.length+" enquiries";
+ $("inquiryRows").innerHTML=rows.map(x=>'<tr><td><strong>'+ (x.isRead===true?'':'● ') +esc(x.name)+'</strong><br><small>'+esc(x.email)+'</small>'+(x.phone?'<br><small>'+esc(x.phone)+'</small>':'')+'</td><td>'+esc(x.subject)+'</td><td>'+esc(dt(x.createdAt))+'</td><td><span class="tag '+(x.status==="RESOLVED"?"PUBLISHED":x.status==="IN_PROGRESS"?"PENDING":x.status==="ARCHIVED"?"DRAFT":"DRAFT")+'">'+esc(x.status||"NEW")+'</span><br><small>Email: '+esc(x.emailStatus||"Legacy")+'</small></td><td><button class="btn gray" data-inquiry-view="'+esc(x.id)+'">Open</button><button class="btn gray" data-inquiry-toggle="'+esc(x.id)+'">'+(x.isRead===true?"Mark unread":"Mark read")+'</button>'+(x.emailStatus==="FAILED"||x.emailStatus==="NOT_CONFIGURED"?'<button class="btn" data-inquiry-resend="'+esc(x.id)+'">Retry email</button>':'')+'<button class="btn red" data-inquiry-delete="'+esc(x.id)+'">Delete</button></td></tr>').join("")||'<tr><td colspan="5" class="empty">No messages match this inbox view.</td></tr>';
+ $("inquiryCount").textContent="Showing "+rows.length+" of "+all.length+" messages";
 }
 function wireInquiries(){
  $("inquirySearch").oninput=inquiriesRender;$("inquiryFilter").onchange=inquiriesRender;
  $("inquiryRefresh").onclick=inquiriesLoad;
- $("inquiryExport").onclick=()=>csv("nakami-public-enquiries.csv",R.publicInquiries||[]);
+ $("inquiryExport").onclick=()=>csv("nakami-school-inbox.csv",R.publicInquiries||[]);
  $("inquiryRows").onclick=async ev=>{
   const b=ev.target.closest("button");if(!b)return;
-  const item=(R.publicInquiries||[]).find(x=>x.id===(b.dataset.inquiryView||b.dataset.inquiryDelete));if(!item)return;
+  const id=b.dataset.inquiryView||b.dataset.inquiryToggle||b.dataset.inquiryDelete||b.dataset.inquiryResend;
+  const item=(R.publicInquiries||[]).find(x=>x.id===id);if(!item)return;
   try{
-   if(b.dataset.inquiryView){
-    const v=await ask({title:"Review public enquiry",message:"From: "+item.name+" ("+item.email+")"+(item.phone?" · "+item.phone:"")+"\nSubject: "+item.subject+"\n\nMessage: "+item.message,fields:[{k:"status",l:"Enquiry status",t:"select",o:["NEW","IN_PROGRESS","RESOLVED"],req:1},{k:"adminNote",l:"Private admin note",t:"area",max:800}],data:{status:item.status||"NEW",adminNote:item.adminNote||""},ok:"Save review"});
-    if(!v)return;
-    await updateDoc(doc(db,"publicInquiries",item.id),{status:v.status,adminNote:v.adminNote,reviewedAt:serverTimestamp(),reviewedBy:me.email});
-    await log("Reviewed public enquiry from "+item.name);toast("Enquiry updated.");
+   if(b.dataset.inquiryToggle){
+    await updateDoc(doc(db,"publicInquiries",item.id),{isRead:item.isRead!==true,readAt:serverTimestamp()});
+    await log((item.isRead===true?"Marked unread":"Marked read")+" inbox message from "+item.name);
+   }else if(b.dataset.inquiryResend){
+    const token=await auth.currentUser.getIdToken();
+    const response=await fetch("https://nakami-enquiry-api.onrender.com/api/enquiries/"+encodeURIComponent(item.id)+"/resend",{method:"POST",headers:{Authorization:"Bearer "+token}});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||"Email retry failed.");
+    await log("Resent enquiry email for "+item.name);toast("Email notification sent.");
+   }else if(b.dataset.inquiryView){
+    await updateDoc(doc(db,"publicInquiries",item.id),{isRead:true,readAt:serverTimestamp()});
+    const v=await ask({title:"Inbox message",message:"From: "+item.name+" ("+item.email+")"+(item.phone?" · "+item.phone:"")+"\nSubject: "+item.subject+"\nEmail notification: "+(item.emailStatus||"Legacy")+"\n\nMessage:\n"+item.message,fields:[{k:"status",l:"Message status",t:"select",o:["NEW","IN_PROGRESS","RESOLVED","ARCHIVED"],req:1},{k:"adminNote",l:"Private admin note",t:"area",max:800}],data:{status:item.status||"NEW",adminNote:item.adminNote||""},ok:"Save"});
+    if(v){
+     await updateDoc(doc(db,"publicInquiries",item.id),{status:v.status,adminNote:v.adminNote,reviewedAt:serverTimestamp(),reviewedBy:me.email,isRead:true});
+     await log("Updated inbox message from "+item.name);
+    }
    }else{
-    if(!await ask({title:"Delete this enquiry?",message:"This permanently removes the enquiry record from the dashboard.",ok:"Delete",danger:1}))return;
-    await deleteDoc(doc(db,"publicInquiries",item.id));await log("Deleted public enquiry from "+item.name);toast("Enquiry deleted.");
+    if(!await ask({title:"Delete this message?",message:"This permanently removes the enquiry record from the school inbox.",ok:"Delete",danger:1}))return;
+    await deleteDoc(doc(db,"publicInquiries",item.id));await log("Deleted inbox message from "+item.name);
    }
    await inquiriesLoad();
-  }catch(e){fail(e,"Could not update the enquiry. Check Firestore permissions.");}
+  }catch(e){fail(e,"Inbox action failed: "+(e.message||"Check Firestore and email API permissions."));}
  };
 }
 
