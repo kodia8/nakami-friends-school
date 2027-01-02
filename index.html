@@ -230,6 +230,20 @@ footer{border-top:4px solid var(--gold)}
 .feature-card:hover,.facility-card:hover,.gallery-card:hover{box-shadow:0 14px 35px #092b521c}
 @media(max-width:850px){nav{top:74px;max-height:calc(100dvh - 74px);overflow:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Searchable FAQ centre */
+.faq-search-wrap{max-width:760px;margin:0 auto 22px}
+.faq-search-wrap label{display:block;color:var(--navy);font-size:12px;font-weight:800;margin-bottom:7px}
+.faq-search-wrap input{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--dark);font:inherit}
+.faq-count{font-size:12px;color:var(--muted);margin-top:8px}
+.faq-list{max-width:850px;margin:auto;display:grid;gap:12px}
+.faq-item{background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:9px;padding:0 18px;box-shadow:0 8px 22px #092b5208}
+.faq-item summary{list-style:none;cursor:pointer;color:var(--navy);font-weight:800;padding:18px 32px 18px 0;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";position:absolute;right:2px;top:13px;color:#8a6408;font-size:25px;font-weight:500}
+.faq-item[open] summary:after{content:"−"}
+.faq-item p{padding:0 0 18px;color:var(--muted);font-size:14px}
+.faq-no-results{max-width:850px;margin:12px auto;padding:18px;text-align:center;color:var(--muted);background:var(--light);border-radius:8px}
 </style>
 </head>
 <body>
@@ -249,7 +263,7 @@ footer{border-top:4px solid var(--gold)}
   <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">MENU</button>
   <nav id="navigation" aria-label="Main">
    <a href="#home">Home</a><a href="#about">About</a><a href="#tracking">Admission Tracking</a><a href="#facilities">Facilities</a>
-   <a href="#gallery">Gallery</a><a href="#announcements">News</a><a href="#admissions">Admissions</a><a href="#contact">Contact</a>
+   <a href="#gallery">Gallery</a><a href="#announcements">News</a><a href="#events">Events</a><a href="#faqs">FAQs</a><a href="#admissions">Admissions</a><a href="#contact">Contact</a>
    <a href="login.html" class="admin-link" rel="nofollow">ADMIN LOGIN</a>
   </nav>
  </div>
@@ -364,6 +378,23 @@ footer{border-top:4px solid var(--gold)}
  </div>
 </section>
 
+<section class="section" id="faqs">
+ <div class="container">
+  <div class="section-heading"><span class="eyebrow">HELP AND INFORMATION</span><h2>Frequently Asked Questions</h2><div class="gold-line"></div><p>Quick answers to common questions from parents, guardians and prospective learners.</p></div>
+  <div class="faq-search-wrap"><label for="faqSearch">Search school FAQs</label><input id="faqSearch" type="search" placeholder="Search admissions, applications, contact..." autocomplete="off"><p id="faqCount" class="faq-count" aria-live="polite">Showing all questions</p></div>
+  <div class="faq-list" id="faqList">
+   <details class="faq-item"><summary>How do I apply for admission?</summary><p>Open the online admissions page using the Apply for Admission button, complete the application form and submit it. Contact the school administration if you need assistance.</p></details>
+   <details class="faq-item"><summary>How can I check my admission application?</summary><p>Use the Admission Tracking section on this website and enter the eight-character reference number issued after submitting your application.</p></details>
+   <details class="faq-item"><summary>What should I do if I lose my application reference?</summary><p>Contact the school administration using the official email address or visit the school. Do not share your application reference publicly.</p></details>
+   <details class="faq-item"><summary>Where can I find school announcements?</summary><p>Visit the News and Announcements section. Published notices appear there, and you can search by keyword or filter by category.</p></details>
+   <details class="faq-item"><summary>How do I get information about school events?</summary><p>Check the Events and Activities section and the latest official announcements on this website for updates confirmed by the school.</p></details>
+   <details class="faq-item"><summary>How can I request official school documents?</summary><p>Visit the Download Centre information or contact the school administration to request official documents and guidance.</p></details>
+   <details class="faq-item"><summary>How do I contact the school?</summary><p>Email nakamifriends@gmail.com or visit the school along Kitale–Kisawai Road, Kitale. The postal address is P.O. Box 3870–30200, Kitale.</p></details>
+  </div>
+  <p class="faq-no-results" id="faqNoResults" hidden>No matching questions found. Try another search or contact the school.</p>
+ </div>
+</section>
+
 <section class="admissions-banner" id="admissions">
  <div class="container">
   <span class="eyebrow">JOIN OUR SCHOOL</span><h2>Admissions Are Welcome</h2>
@@ -464,6 +495,31 @@ footer{border-top:4px solid var(--gold)}
  }
  window.addEventListener("load",function(){setTimeout(hideLoader,400)});
  setTimeout(hideLoader,3500);
+})();
+</script>
+
+<script>
+/* Searchable, keyboard-accessible FAQ centre */
+(function(){
+ const search=document.getElementById("faqSearch");
+ const list=document.getElementById("faqList");
+ const count=document.getElementById("faqCount");
+ const empty=document.getElementById("faqNoResults");
+ if(!search||!list)return;
+ const items=Array.from(list.querySelectorAll(".faq-item"));
+ function filterFaqs(){
+  const term=search.value.trim().toLocaleLowerCase();
+  let visible=0;
+  items.forEach(item=>{
+   const match=item.textContent.toLocaleLowerCase().includes(term);
+   item.hidden=!match;
+   if(!match)item.open=false;
+   if(match)visible++;
+  });
+  if(count)count.textContent="Showing "+visible+" of "+items.length+" questions";
+  if(empty)empty.hidden=visible!==0;
+ }
+ search.addEventListener("input",filterFaqs);
 })();
 </script>
 
