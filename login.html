@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Administrator Login | Nakami Friends Senior School</title>
+<title>School Portal Login | Nakami Friends Senior School</title>
 <link rel="icon" href="school-logo.jpg" type="image/jpeg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -36,11 +36,11 @@ a{color:#174a78}
 <div class="login-box">
  <div class="school-mark"><img src="school-logo.jpg" alt="Nakami Friends Senior School official logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="mark-fallback" aria-hidden="true">NF</span></div>
  <h1>NAKAMI FRIENDS</h1>
- <p class="subtitle">Administrator Secure Login</p>
+ <p class="subtitle">Secure School Portal Login</p>
 
  <form id="loginForm" novalidate>
   <label for="email">Email Address</label>
-  <input type="email" id="email" required autocomplete="username" placeholder="Enter administrator email">
+  <input type="email" id="email" required autocomplete="username" placeholder="Enter your school account email">
 
   <label for="password">Password</label>
   <div class="pw-wrap">
@@ -50,7 +50,7 @@ a{color:#174a78}
 
   <div class="forgot"><a href="#" id="forgotPassword">Forgot Password?</a></div>
 
-  <button type="submit" id="loginButton">ADMIN LOGIN</button>
+  <button type="submit" id="loginButton">SIGN IN</button>
  </form>
 
  <div id="message" role="status" aria-live="polite"></div>
@@ -134,7 +134,7 @@ form.addEventListener("submit", async event => {
 
  button.disabled = true;
  button.textContent = "VERIFYING...";
- showMessage("Checking administrator account...");
+ showMessage("Checking your school account...");
 
  try{
   // Session only: signed out when the tab or browser closes.
@@ -145,20 +145,21 @@ form.addEventListener("submit", async event => {
   const profile = await getDoc(doc(db, "users", user.uid));
   const data = profile.exists() ? profile.data() : null;
 
-  const ok = data
-   && data.role === "ADMIN"
+  const emailMatches = data
    && data.active === true
    && String(data.email || "").toLowerCase() === String(user.email || "").toLowerCase();
+  const role = data?.role;
+  const allowed = emailMatches && (role === "ADMIN" || role === "STAFF");
 
-  if(!ok){
+  if(!allowed){
    await signOut(auth);
    throw new Error("ACCESS_DENIED");
   }
 
   failures = 0;
   passwordInput.value = "";
-  showMessage("Verified. Opening dashboard...", "green");
-  window.location.replace("/admin.html");
+  showMessage("Verified. Opening your dashboard...", "green");
+  window.location.replace(role === "STAFF" ? "/teacher.html" : "/admin.html");
 
  }catch(error){
   // Details go to the console for you, never to the screen.
@@ -179,7 +180,7 @@ form.addEventListener("submit", async event => {
   }
   passwordInput.value = "";
   button.disabled = false;
-  button.textContent = "ADMIN LOGIN";
+  button.textContent = "SIGN IN";
  }
 });
 
