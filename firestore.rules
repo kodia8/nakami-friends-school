@@ -335,8 +335,7 @@ service cloud.firestore {
     // authenticated roles can read ALL and notices addressed to their role.
     match /schoolNotifications/{noticeId} {
       allow get, list: if isSuperAdmin()
-        || (resource.data.status == 'PUBLISHED'
-          && ((resource.data.audience in ['PUBLIC', 'ALL'])
+        || (((resource.data.audience in ['PUBLIC', 'ALL'])
             || (activeUser() && (resource.data.audience == 'ALL'
               || resource.data.audience == userData().role))));
       allow create: if isSuperAdmin()
@@ -354,10 +353,8 @@ service cloud.firestore {
         && request.resource.data.status == 'PUBLISHED'
         && request.resource.data.createdByUid == request.auth.uid
         && request.resource.data.createdBy == request.auth.token.email;
-      allow update: if isSuperAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['status', 'withdrawnAt', 'withdrawnBy'])
-        && request.resource.data.status == 'WITHDRAWN';
+      // Notifications are immutable after publishing; withdrawing one deletes it.
+      allow update: if false;
       allow delete: if isSuperAdmin();
     }
 
