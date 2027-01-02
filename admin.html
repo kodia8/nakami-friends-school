@@ -278,9 +278,18 @@ function buildUI(){
  <section class="sec" id="contentEditor"><h1>Website Content Editor</h1><p class="sub">Update selected homepage wording without changing website code. Changes are published to the public homepage.</p>
   <div class="panel"><form id="contentForm"><div class="f"><label for="homeHeroTitle">Homepage main heading</label><input id="homeHeroTitle" maxlength="140"></div><div class="f" style="margin-top:12px"><label for="homeHeroText">Homepage introduction</label><textarea id="homeHeroText" maxlength="600"></textarea></div><div class="f" style="margin-top:12px"><label for="homeAboutTitle">About section heading</label><input id="homeAboutTitle" maxlength="120"></div><div class="f" style="margin-top:12px"><label for="homeAboutText">About section text</label><textarea id="homeAboutText" maxlength="1500"></textarea></div><div class="row"><button class="btn green">Save homepage content</button><button class="btn gray" type="button" id="contentReload">Reload saved content</button></div></form></div><div class="note">Only the four text fields above are editable here. School identity, contact details and admission information remain in their existing sections.</div></section>
  <section class="sec" id="notifications"><h1>Admin Notifications</h1><p class="sub">Live alerts for new admission submissions and important administrative updates.</p><div class="stats" id="notificationStats"></div><div class="panel"><div class="row"><button class="btn gray" id="notificationRefresh">Refresh alerts</button><button class="btn" data-go="admissions">Open admissions</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Alert</th><th>Details</th><th>Date</th><th>Action</th></tr></thead><tbody id="notificationRows"></tbody></table></div></div></section>
- <section class="sec" id="inquiries"><h1>School Inbox</h1><p class="sub">Messages submitted through the public Nakami website. Unread messages are highlighted. Contact details are confidential school information.</p>
-  <div class="stats" id="inquiryStats"></div>
-  <div class="panel"><div class="grid"><div class="f"><label for="inquirySearch">Search enquiries</label><input id="inquirySearch" type="search" placeholder="Name, email, phone or message"></div><div class="f"><label for="inquiryFilter">Status</label><select id="inquiryFilter"><option value="">All messages</option><option value="UNREAD">Unread messages</option><option>NEW</option><option>IN_PROGRESS</option><option>RESOLVED</option><option>ARCHIVED</option></select></div></div><div class="row"><button class="btn gray" id="inquiryRefresh">Refresh enquiries</button><button class="btn green" id="inquiryExport">Export CSV</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Sender</th><th>Subject</th><th>Received</th><th>Status</th><th>Actions</th></tr></thead><tbody id="inquiryRows"></tbody></table></div><p class="sub" id="inquiryCount" style="margin:10px 0 0"></p></div></section>
+ <section class="sec" id="inquiries"><h1>School Mailbox</h1><p class="sub">One place to manage enquiries and school correspondence. Email is composed through your device's email application; delivery is not confirmed by this dashboard.</p>
+  <div class="row" style="margin:0 0 14px"><button class="btn" data-mail-tab="inbox">Inbox</button><button class="btn gray" data-mail-tab="outbox">Outbox</button><button class="btn gray" data-mail-tab="sent">Sentbox</button></div>
+  <div id="mailInbox">
+   <div class="stats" id="inquiryStats"></div>
+   <div class="panel"><div class="grid"><div class="f"><label for="inquirySearch">Search enquiries</label><input id="inquirySearch" type="search" placeholder="Name, email, phone or message"></div><div class="f"><label for="inquiryFilter">Status</label><select id="inquiryFilter"><option value="">All messages</option><option value="UNREAD">Unread messages</option><option>NEW</option><option>IN_PROGRESS</option><option>RESOLVED</option><option>ARCHIVED</option></select></div></div><div class="row"><button class="btn gray" id="inquiryRefresh">Refresh inbox</button><button class="btn green" id="inquiryExport">Export CSV</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Sender</th><th>Subject</th><th>Received</th><th>Status</th><th>Actions</th></tr></thead><tbody id="inquiryRows"></tbody></table></div><p class="sub" id="inquiryCount" style="margin:10px 0 0"></p></div>
+  </div>
+  <div id="mailOutbox" style="display:none">
+   <div class="panel"><h3>Compose school email</h3><form id="mailCompose"><div class="grid"><div class="f"><label for="mailTo">Recipient email *</label><input id="mailTo" type="email" required maxlength="120"></div><div class="f"><label for="mailSubject">Subject *</label><input id="mailSubject" required maxlength="160"></div></div><div class="f" style="margin-top:12px"><label for="mailBody">Message *</label><textarea id="mailBody" required maxlength="5000"></textarea></div><div class="row"><button class="btn green">Save to Outbox</button></div></form></div>
+   <div class="panel"><h3>Outbox — awaiting manual sending</h3><div class="tw"><table><thead><tr><th>Recipient</th><th>Subject</th><th>Created</th><th>Actions</th></tr></thead><tbody id="mailOutRows"></tbody></table></div></div>
+  </div>
+  <div id="mailSent" style="display:none"><div class="panel"><h3>Sentbox</h3><p class="sub">These are messages you manually confirmed as sent after using your email application.</p><div class="tw"><table><thead><tr><th>Recipient</th><th>Subject</th><th>Sent date</th><th>Action</th></tr></thead><tbody id="mailSentRows"></tbody></table></div><div class="row"><button class="btn green" id="mailExport">Export sentbox</button></div></div></div>
+ </section>
  <section class="sec" id="tasks"><h1>Admin Task Planner</h1><p class="sub">Create private reminders for your own school administration work. Tasks are visible only to the administrator who created them in this dashboard.</p>
   <div class="panel"><form id="taskForm"><div class="grid"><div class="f"><label for="taskTitle">Task title *</label><input id="taskTitle" required maxlength="140" placeholder="e.g. Review new admission applications"></div><div class="f"><label for="taskDue">Due date</label><input id="taskDue" type="date"></div><div class="f"><label for="taskPriority">Priority</label><select id="taskPriority"><option value="NORMAL">Normal</option><option value="HIGH">High</option><option value="URGENT">Urgent</option></select></div></div><div class="f" style="margin-top:12px"><label for="taskNotes">Notes</label><textarea id="taskNotes" maxlength="600" placeholder="Optional details"></textarea></div><div class="row"><button class="btn green">Add task</button><button type="button" class="btn gray" id="taskRefresh">Refresh</button></div></form></div>
   <div class="stats" id="taskStats"></div><div class="panel"><div class="grid"><div class="f"><label for="taskFilter">Show tasks</label><select id="taskFilter"><option value="OPEN">Open tasks</option><option value="DONE">Completed tasks</option><option value="">All tasks</option></select></div></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Task</th><th>Due date</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
@@ -583,50 +592,89 @@ function wireNotifications(){
 
 
 
-/* ---------- school inbox ---------- */
+/* ---------- school mailbox: Firestore-backed inbox, outbox and sentbox ---------- */
+function mailTab(tab){
+ const map={inbox:"mailInbox",outbox:"mailOutbox",sent:"mailSent"};
+ Object.entries(map).forEach(([k,id])=>$(id).style.display=k===tab?"block":"none");
+ document.querySelectorAll("[data-mail-tab]").forEach(b=>{const on=b.dataset.mailTab===tab;b.classList.toggle("gray",!on);});
+ if(tab==="outbox"||tab==="sent")mailLoad();
+}
 async function inquiriesLoad(){
  try{
   R.publicInquiries=await getAll("publicInquiries");
   R.publicInquiries.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
-  inquiriesRender();
+  inquiriesRender();await mailLoad();
  }catch(e){fail(e,"Could not load the school inbox. Check Firestore administrator read permissions.");}
 }
 function inquiriesRender(){
  const q=($("inquirySearch")?.value||"").trim().toLowerCase(),f=$("inquiryFilter")?.value||"";
  const all=R.publicInquiries||[],rows=all.filter(x=>(f==="UNREAD"?x.isRead!==true:!f||x.status===f)&&[x.name,x.email,x.phone,x.subject,x.message].join(" ").toLowerCase().includes(q));
- const counts=[["Unread",all.filter(x=>x.isRead!==true).length],["In progress",all.filter(x=>x.status==="IN_PROGRESS").length],["Email failed",all.filter(x=>["FAILED","NOT_CONFIGURED"].includes(x.emailStatus)).length]];
+ const counts=[["Unread",all.filter(x=>x.isRead!==true).length],["In progress",all.filter(x=>x.status==="IN_PROGRESS").length],["Total enquiries",all.length]];
  $("inquiryStats").innerHTML=counts.map(([l,n])=>'<div class="stat"><small>'+l+'</small><h2>'+n+'</h2></div>').join("");
- $("inquiryRows").innerHTML=rows.map(x=>'<tr><td><strong>'+ (x.isRead===true?'':'● ') +esc(x.name)+'</strong><br><small>'+esc(x.email)+'</small>'+(x.phone?'<br><small>'+esc(x.phone)+'</small>':'')+'</td><td>'+esc(x.subject)+'</td><td>'+esc(dt(x.createdAt))+'</td><td><span class="tag '+(x.status==="RESOLVED"?"PUBLISHED":x.status==="IN_PROGRESS"?"PENDING":x.status==="ARCHIVED"?"DRAFT":"DRAFT")+'">'+esc(x.status||"NEW")+'</span><br><small>Email: '+esc(x.emailStatus||"Legacy")+'</small></td><td><button class="btn gray" data-inquiry-view="'+esc(x.id)+'">Open</button><button class="btn gray" data-inquiry-toggle="'+esc(x.id)+'">'+(x.isRead===true?"Mark unread":"Mark read")+'</button>'+'<button class="btn red" data-inquiry-delete="'+esc(x.id)+'">Delete</button></td></tr>').join("")||'<tr><td colspan="5" class="empty">No messages match this inbox view.</td></tr>';
+ $("inquiryRows").innerHTML=rows.map(x=>'<tr><td><strong>'+ (x.isRead===true?'':'● ') +esc(x.name)+'</strong><br><small>'+esc(x.email)+'</small>'+(x.phone?'<br><small>'+esc(x.phone)+'</small>':'')+'</td><td>'+esc(x.subject)+'</td><td>'+esc(dt(x.createdAt))+'</td><td><span class="tag '+(x.status==="RESOLVED"?"PUBLISHED":x.status==="IN_PROGRESS"?"PENDING":"DRAFT")+'">'+esc(x.status||"NEW")+'</span></td><td><button class="btn gray" data-inquiry-view="'+esc(x.id)+'">Open</button><button class="btn" data-inquiry-reply="'+esc(x.id)+'">Reply</button><button class="btn gray" data-inquiry-toggle="'+esc(x.id)+'">'+(x.isRead===true?"Mark unread":"Mark read")+'</button><button class="btn red" data-inquiry-delete="'+esc(x.id)+'">Delete</button></td></tr>').join("")||'<tr><td colspan="5" class="empty">No messages match this inbox view.</td></tr>';
  $("inquiryCount").textContent="Showing "+rows.length+" of "+all.length+" messages";
+}
+async function mailLoad(){
+ try{
+  R.schoolMail=(await getAll("schoolMail")).filter(x=>x.createdByUid===me.uid).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  const out=R.schoolMail.filter(x=>x.status==="OUTBOX"),sent=R.schoolMail.filter(x=>x.status==="SENT");
+  $("mailOutRows").innerHTML=out.map(x=>'<tr><td>'+esc(x.to)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(dt(x.createdAt))+'</td><td><button class="btn" data-mail-open="'+esc(x.id)+'">Open email draft</button><button class="btn green" data-mail-sent="'+esc(x.id)+'">Mark sent</button><button class="btn red" data-mail-delete="'+esc(x.id)+'">Delete</button></td></tr>').join("")||'<tr><td colspan="4" class="empty">Outbox is empty.</td></tr>';
+  $("mailSentRows").innerHTML=sent.map(x=>'<tr><td>'+esc(x.to)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(dt(x.sentAt||x.updatedAt))+'</td><td><button class="btn gray" data-mail-view="'+esc(x.id)+'">View</button></td></tr>').join("")||'<tr><td colspan="4" class="empty">No sent messages recorded yet.</td></tr>';
+ }catch(e){fail(e,"Could not load Outbox and Sentbox. Check Firestore permissions.");}
+}
+function openMailDraft(x){
+ const url="mailto:"+encodeURIComponent(x.to)+"?subject="+encodeURIComponent(x.subject)+"&body="+encodeURIComponent(x.body||"");
+ window.location.href=url;
 }
 function wireInquiries(){
  $("inquirySearch").oninput=inquiriesRender;$("inquiryFilter").onchange=inquiriesRender;
  $("inquiryRefresh").onclick=inquiriesLoad;
  $("inquiryExport").onclick=()=>csv("nakami-school-inbox.csv",R.publicInquiries||[]);
+ $("mailExport").onclick=()=>csv("nakami-school-sentbox.csv",(R.schoolMail||[]).filter(x=>x.status==="SENT"));
+ document.querySelectorAll("[data-mail-tab]").forEach(b=>b.onclick=()=>mailTab(b.dataset.mailTab));
+ $("mailCompose").onsubmit=async ev=>{
+  ev.preventDefault();const to=$("mailTo").value.trim(),subject=$("mailSubject").value.trim(),body=$("mailBody").value.trim();
+  if(!EMAIL.test(to)||!subject||!body)return toast("Enter a valid recipient, subject and message.",true);
+  try{await addDoc(collection(db,"schoolMail"),{to,subject,body,status:"OUTBOX",createdByUid:me.uid,createdBy:me.email,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});ev.target.reset();await mailLoad();toast("Saved to Outbox. Open the email draft to send it.");}
+  catch(e){fail(e,"Could not save to Outbox. Check Firestore rules for schoolMail.");}
+ };
  $("inquiryRows").onclick=async ev=>{
   const b=ev.target.closest("button");if(!b)return;
-  const id=b.dataset.inquiryView||b.dataset.inquiryToggle||b.dataset.inquiryDelete;
+  const id=b.dataset.inquiryView||b.dataset.inquiryToggle||b.dataset.inquiryDelete||b.dataset.inquiryReply;
   const item=(R.publicInquiries||[]).find(x=>x.id===id);if(!item)return;
   try{
    if(b.dataset.inquiryToggle){
     await updateDoc(doc(db,"publicInquiries",item.id),{isRead:item.isRead!==true,readAt:serverTimestamp()});
     await log((item.isRead===true?"Marked unread":"Marked read")+" inbox message from "+item.name);
+   }else if(b.dataset.inquiryReply){
+    const subject=/^re:/i.test(item.subject||"")?item.subject:"Re: "+(item.subject||"School enquiry");
+    const body="Dear "+(item.name||"Parent/Guardian")+",\n\nThank you for contacting Nakami Friends Senior School.\n\n\nRegards,\nSchool Administration";
+    await addDoc(collection(db,"schoolMail"),{to:item.email,subject,body,status:"OUTBOX",replyToInquiryId:item.id,createdByUid:me.uid,createdBy:me.email,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+    await mailLoad();mailTab("outbox");openMailDraft({to:item.email,subject,body});
    }else if(b.dataset.inquiryView){
     await updateDoc(doc(db,"publicInquiries",item.id),{isRead:true,readAt:serverTimestamp()});
-    const v=await ask({title:"Inbox message",message:"From: "+item.name+" ("+item.email+")"+(item.phone?" · "+item.phone:"")+"\nSubject: "+item.subject+"\nEmail notification: "+(item.emailStatus||"Legacy")+"\n\nMessage:\n"+item.message,fields:[{k:"status",l:"Message status",t:"select",o:["NEW","IN_PROGRESS","RESOLVED","ARCHIVED"],req:1},{k:"adminNote",l:"Private admin note",t:"area",max:800}],data:{status:item.status||"NEW",adminNote:item.adminNote||""},ok:"Save"});
-    if(v){
-     await updateDoc(doc(db,"publicInquiries",item.id),{status:v.status,adminNote:v.adminNote,reviewedAt:serverTimestamp(),reviewedBy:me.email,isRead:true});
-     await log("Updated inbox message from "+item.name);
-    }
+    const v=await ask({title:"Inbox message",message:"From: "+item.name+" ("+item.email+")"+(item.phone?" · "+item.phone:"")+"\nSubject: "+item.subject+"\n\nMessage:\n"+item.message,fields:[{k:"status",l:"Message status",t:"select",o:["NEW","IN_PROGRESS","RESOLVED","ARCHIVED"],req:1},{k:"adminNote",l:"Private admin note",t:"area",max:800}],data:{status:item.status||"NEW",adminNote:item.adminNote||""},ok:"Save"});
+    if(v){await updateDoc(doc(db,"publicInquiries",item.id),{status:v.status,adminNote:v.adminNote,reviewedAt:serverTimestamp(),reviewedBy:me.email,isRead:true});await log("Updated inbox message from "+item.name);}
    }else{
     if(!await ask({title:"Delete this message?",message:"This permanently removes the enquiry record from the school inbox.",ok:"Delete",danger:1}))return;
     await deleteDoc(doc(db,"publicInquiries",item.id));await log("Deleted inbox message from "+item.name);
    }
    await inquiriesLoad();
-  }catch(e){fail(e,"Inbox action failed: "+(e.message||"Check Firestore and email API permissions."));}
+  }catch(e){fail(e,"Inbox action failed: "+(e.message||"Check Firestore permissions."));}
  };
+ $("mailOutRows").onclick=async ev=>{
+  const b=ev.target.closest("button");if(!b)return;const item=(R.schoolMail||[]).find(x=>x.id===(b.dataset.mailOpen||b.dataset.mailSent||b.dataset.mailDelete));if(!item)return;
+  try{
+   if(b.dataset.mailOpen){openMailDraft(item);return;}
+   if(b.dataset.mailSent){
+    if(!await ask({title:"Confirm email was sent?",message:"Only confirm after you have sent the message in your email application. This dashboard cannot verify delivery.",ok:"Confirm sent"}))return;
+    await updateDoc(doc(db,"schoolMail",item.id),{status:"SENT",sentAt:serverTimestamp(),updatedAt:serverTimestamp()});await log("Marked school email sent to "+item.to);toast("Recorded in Sentbox."); 
+   }else{if(!await ask({title:"Delete this Outbox message?",ok:"Delete",danger:1}))return;await deleteDoc(doc(db,"schoolMail",item.id));}
+   await mailLoad();
+  }catch(e){fail(e,"Could not update the mailbox record.");}
+ };
+ $("mailSentRows").onclick=async ev=>{const b=ev.target.closest("button");if(!b)return;const item=(R.schoolMail||[]).find(x=>x.id===b.dataset.mailView);if(item)await ask({title:item.subject,message:"To: "+item.to+"\nSent: "+dt(item.sentAt||item.updatedAt)+"\n\n"+item.body,ok:"Close"});};
 }
-
 /* ---------- private admin task planner ---------- */
 async function tasksLoad(){
  try{
