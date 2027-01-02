@@ -161,6 +161,8 @@ const IDLE_MIN = 15;
 const app = initializeApp(cfg);
 if(!RECAPTCHA_SITE_KEY.startsWith("PASTE_")) initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});
 const auth = getAuth(app), db = getFirestore(app), storage = getStorage(app);
+const provisionApp = initializeApp(cfg,"nakami-account-provisioner");
+const provisionAuth = getAuth(provisionApp);
 const $ = id => document.getElementById(id);
 const GRADES = ["Grade 10","Grade 11","Grade 12"], PHONE = /^[+0-9 ()-]{7,25}$/, EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 let me = null, started = false, sel = null; const R = {};
@@ -377,8 +379,6 @@ async function createSchoolAccount(ev){
  if(role==="STAFF"&&(!subjects.length||!grades.length)){toast("Teachers need at least one subject and one grade.",true);return;}
  button.disabled=true;button.textContent="CREATING ACCOUNT...";status.textContent="Creating account and preparing secure password setup...";
  let createdUser=null;
- const provisionApp=initializeApp(cfg,"nakami-account-provisioner");
- const provisionAuth=getAuth(provisionApp);
  try{
   if(provisionAuth.currentUser) await signOut(provisionAuth);
   const randomPassword=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("")+"Aa1!";
