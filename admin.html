@@ -341,7 +341,8 @@ function show(id){
  document.querySelectorAll(".nav[data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===id));
  $("title").textContent = SECTIONS.find(s=>s[0]===id)[1]; $("side").classList.remove("open");
  if(id==="staffAccess") staffAccessLoad();
- if(id==="itSupport") itTicketsLoad();\n if(id==="teachingPlans") teachingPlansLoad();
+ if(id==="itSupport") itTicketsLoad();
+ if(id==="teachingPlans") teachingPlansLoad();
 }
 
 let teachingPlans=[];
@@ -804,7 +805,8 @@ async function notificationsLoad(){
  }catch(e){fail(e,"Could not load notifications.");}
 }
 function wireNotifications(){
- $("notificationRefresh").onclick=notificationsLoad;\n $("adminBell").onclick=()=>show("notifications");
+ $("notificationRefresh").onclick=notificationsLoad;
+ $("adminBell").onclick=()=>show("notifications");
  $("notificationRows").onclick=ev=>{const b=ev.target.closest("[data-notice-admission]");if(!b)return;show("admissions");const row=(R.admissions||[]).find(x=>x.id===b.dataset.noticeAdmission);if(row){const view=document.querySelector(`#aT button[data-v="${CSS.escape(row.id)}"]`);view?.click();}};
  let first=true;
  try{onSnapshot(query(collection(db,"admissions"),where("status","==","PENDING")),snap=>{if(!first){toast("New or updated pending admission received.");notificationsLoad();}first=false;},e=>console.warn("Admission notification listener:",e.code));}catch(e){console.warn(e);}
@@ -1024,7 +1026,9 @@ async function start(user){
   if(!b) return;
   try{ csv(b.dataset.csv+"-report.csv", await getAll(b.dataset.csv)); }catch(er){ fail(er,"Could not download the report."); }
  });
- $("content").addEventListener("input",e=>{if(e.target.id==="actQ") renderActivity();if(e.target.id==="planSearch")renderTeachingPlans();});\n $("content").addEventListener("change",e=>{if(e.target.id==="planStatus")renderTeachingPlans();});\n $("content").addEventListener("click",e=>{if(e.target.closest("#planRefresh"))teachingPlansLoad();if(e.target.closest("#planExport"))csv("teacher-lesson-plans.csv",teachingPlans);});
+ $("content").addEventListener("input",e=>{if(e.target.id==="actQ") renderActivity();if(e.target.id==="planSearch")renderTeachingPlans();});
+ $("content").addEventListener("change",e=>{if(e.target.id==="planStatus")renderTeachingPlans();});
+ $("content").addEventListener("click",e=>{if(e.target.closest("#planRefresh"))teachingPlansLoad();if(e.target.closest("#planExport"))csv("teacher-lesson-plans.csv",teachingPlans);});
  Object.keys(ENT).forEach(wire); wireITSupport(); wireStaffAccess(); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireRevision(); wireEvents(); wireContentEditor(); wireNotifications(); wireBroadcast(); wireInquiries(); wireTasks(); wireAudit(); wireReports();
  ["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,bump,{passive:true})); bump();
  $("loading").style.display="none"; $("app").style.display="block";
