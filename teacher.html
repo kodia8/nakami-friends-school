@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Teacher Portal | Nakami Friends Senior School</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#203329;font:15px Arial,sans-serif}header{background:#214b3b;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}header h1{font-size:19px;margin:0}header p{margin:5px 0 0;color:#d6e8dc;font-size:12px}.wrap{max-width:1100px;margin:25px auto;padding:0 16px}.welcome,.panel,.stat{background:#fff;border:1px solid #e0e9e2;border-radius:13px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px #17372c08}.welcome h2{margin:0 0 6px;color:#214b3b}.muted{color:#64756b;font-size:13px;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat small{color:#64756b}.stat strong{display:block;font-size:26px;margin-top:8px;color:#214b3b}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-weight:bold;font-size:13px;color:#46594e}input,select,textarea{width:100%;padding:11px;border:1px solid #d6e2d9;border-radius:8px;font:inherit;background:white}textarea{min-height:80px}.btn{border:0;border-radius:8px;padding:11px 15px;background:#397456;color:#fff;font-weight:bold;cursor:pointer}.btn.gray{background:#64748b}.btn.red{background:#b83232}.btn:disabled{opacity:.55}.actions{display:flex;gap:8px;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e6ece7;font-size:13px}th{background:#eff5f0;color:#214b3b}.tag{display:inline-block;border-radius:20px;padding:4px 9px;background:#e4f5e9;color:#17663c;font-size:11px;font-weight:bold}.tag.DRAFT{background:#edf0f3;color:#52606d}#message{margin-top:10px;font-size:13px;min-height:18px}.top-actions{display:flex;gap:8px;align-items:center}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.wrap{margin:16px auto}.welcome,.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><div><h1>NAKAMI FRIENDS SENIOR SCHOOL</h1><p>Teacher workspace · Revision Centre</p></div><div class="top-actions"><span id="teacherEmail" style="font-size:12px"></span><button class="btn gray" id="logout">Sign out</button></div></header>
+<main class="wrap">
+ <section class="welcome"><h2 id="greeting">Teacher Dashboard</h2><p class="muted">Upload revision materials for your assigned subjects and grades. You can manage only materials uploaded from your account.</p><p class="muted" id="assignments"></p></section>
+ <section class="stats"><div class="stat"><small>Your materials</small><strong id="totalCount">—</strong></div><div class="stat"><small>Published</small><strong id="publishedCount">—</strong></div><div class="stat"><small>Drafts</small><strong id="draftCount">—</strong></div></section>
+ <section class="panel"><h2>Upload revision material</h2><p class="muted">PDF files only · Maximum 20 MB. Choose only a subject and grade assigned to your account.</p>
+  <form id="uploadForm"><div class="grid">
+   <div class="field"><label for="title">Material title</label><input id="title" required maxlength="150" placeholder="e.g. Algebra revision questions"></div>
+   <div class="field"><label for="subject">Assigned subject</label><select id="subject" required></select></div>
+   <div class="field"><label for="grade">Assigned grade</label><select id="grade" required></select></div>
+   <div class="field"><label for="term">Term</label><select id="term"><option>Term 1</option><option>Term 2</option><option>Term 3</option><option>Full Year</option></select></div>
+   <div class="field"><label for="type">Material type</label><select id="type"><option>Revision Notes</option><option>Past Paper</option><option>Practice Questions</option><option>Study Guide</option><option>Marking Scheme</option></select></div>
+   <div class="field"><label for="status">Publishing status</label><select id="status"><option value="DRAFT">Save as draft</option><option value="PUBLISHED">Publish to public website</option></select></div>
+  </div>
+  <div class="field"><label for="description">Description</label><textarea id="description" maxlength="500"></textarea></div>
+  <div class="field"><label for="pdf">PDF file</label><input id="pdf" type="file" accept="application/pdf,.pdf" required></div>
+  <div class="actions"><button class="btn" id="uploadButton" type="submit">Upload material</button><button class="btn gray" type="reset">Clear form</button></div><p id="message" role="status"></p></form>
+ </section>
+ <section class="panel"><h2>My revision materials</h2><p class="muted">Only your own uploads are listed here. Published materials appear on the public school's revision page.</p><div class="table-wrap"><table><thead><tr><th>Title</th><th>Subject</th><th>Grade</th><th>Term</th><th>Status</th><th>Actions</th></tr></thead><tbody id="materials"><tr><td colspan="6">Loading materials…</td></tr></tbody></table></div></section>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut,setPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,collection,query,where,getDocs,addDoc,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getStorage,ref as storageRef,uploadBytes,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+const firebaseConfig={apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",authDomain:"nakami-friends-school.firebaseapp.com",projectId:"nakami-friends-school",storageBucket:"nakami-friends-school.firebasestorage.app",messagingSenderId:"643103836630",appId:"1:643103836630:web:3db8c49d3912b1600e3c77"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const $=id=>document.getElementById(id);let me=null,profile=null,items=[];
+const say=(t,bad=false)=>{$("message").textContent=t;$("message").style.color=bad?"#b83232":"#17663c";};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fail=(e,msg)=>{console.error(msg,e.code||e);say(msg+" "+(e.code||""),true);};
+$("logout").onclick=async()=>{await signOut(auth);location.replace("/login.html");};
+function render(){
+ $("totalCount").textContent=items.length;$("publishedCount").textContent=items.filter(x=>x.status==="PUBLISHED").length;$("draftCount").textContent=items.filter(x=>x.status==="DRAFT").length;
+ $("materials").innerHTML=items.map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.grade)+'</td><td>'+esc(x.term)+'</td><td><span class="tag '+(x.status==="DRAFT"?"DRAFT":"")+'">'+esc(x.status)+'</span></td><td><div class="actions"><button class="btn gray" data-toggle="'+esc(x.id)+'">'+(x.status==="PUBLISHED"?"Unpublish":"Publish")+'</button><button class="btn gray" data-edit="'+esc(x.id)+'">Edit</button><button class="btn red" data-delete="'+esc(x.id)+'">Delete</button></div></td></tr>').join("")||'<tr><td colspan="6">No materials uploaded yet.</td></tr>';
+}
+async function load(){
+ const snap=await getDocs(query(collection(db,"revisionMaterials"),where("createdByUid","==",me.uid)));
+ items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));render();
+}
+async function start(user){
+ const snap=await getDoc(doc(db,"users",user.uid));profile=snap.exists()?snap.data():null;
+ if(!profile||profile.role!=="STAFF"||profile.active!==true||String(profile.email||"").toLowerCase()!==String(user.email||"").toLowerCase()){await signOut(auth);location.replace("/login.html");return;}
+ me=user;$("teacherEmail").textContent=user.email;$("greeting").textContent="Welcome, "+(profile.username||"Teacher");
+ const subjects=Array.isArray(profile.subjects)?profile.subjects:[],grades=Array.isArray(profile.grades)?profile.grades:[];
+ $("assignments").textContent="Assigned subjects: "+subjects.join(", ")+" · Assigned grades: "+grades.join(", ");
+ $("subject").innerHTML=subjects.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+ $("grade").innerHTML=grades.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+ if(!subjects.length||!grades.length){say("Your account has no assigned subjects or grades. Contact the administrator.",true);$("uploadButton").disabled=true;}
+ await load();
+}
+$("uploadForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();const file=$("pdf").files[0];if(!file)return say("Choose a PDF file.",true);
+ if(file.size>20*1024*1024)return say("The PDF must be 20 MB or smaller.",true);
+ if(await file.slice(0,5).text()!=="%PDF-")return say("The selected file is not a valid PDF.",true);
+ const title=$("title").value.trim(),subject=$("subject").value,grade=$("grade").value;if(!title||!subject||!grade)return say("Complete the title, subject and grade.",true);
+ const btn=$("uploadButton");btn.disabled=true;say("Uploading PDF…");let path="";
+ try{
+  path="school-revision-materials/"+me.uid+"/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"-").slice(-80);
+  await uploadBytes(storageRef(storage,path),file,{contentType:"application/pdf",customMetadata:{uploadedBy:me.uid}});
+  const url=await getDownloadURL(storageRef(storage,path));
+  await addDoc(collection(db,"revisionMaterials"),{title,subject,grade,term:$("term").value,type:$("type").value,description:$("description").value.trim(),downloadUrl:url,storagePath:path,fileName:file.name,fileSize:file.size,status:$("status").value,createdAt:serverTimestamp(),createdBy:me.email,createdByUid:me.uid,updatedAt:serverTimestamp(),updatedBy:me.email,updatedByUid:me.uid});
+  ev.target.reset();say("Revision material uploaded successfully.");await load();
+ }catch(e){if(path){try{await deleteObject(storageRef(storage,path));}catch(_){}}fail(e,"Upload failed. Firebase Storage permissions may need to be configured.");}
+ finally{btn.disabled=false;}
+});
+$("materials").addEventListener("click",async ev=>{
+ const b=ev.target.closest("button");if(!b)return;const item=items.find(x=>x.id===(b.dataset.toggle||b.dataset.edit||b.dataset.delete));if(!item)return;
+ try{
+  if(b.dataset.toggle){await updateDoc(doc(db,"revisionMaterials",item.id),{status:item.status==="PUBLISHED"?"DRAFT":"PUBLISHED",updatedAt:serverTimestamp(),updatedBy:me.email,updatedByUid:me.uid});}
+  else if(b.dataset.edit){const title=prompt("Update material title",item.title||"");if(title===null)return;if(!title.trim())return say("Title cannot be empty.",true);await updateDoc(doc(db,"revisionMaterials",item.id),{title:title.trim(),updatedAt:serverTimestamp(),updatedBy:me.email,updatedByUid:me.uid});}
+  else{if(!confirm("Delete this revision material?"))return;await deleteDoc(doc(db,"revisionMaterials",item.id));if(item.storagePath){try{await deleteObject(storageRef(storage,item.storagePath));}catch(e){console.warn("Storage delete:",e.code);}}}
+  await load();say("Your revision materials have been updated.");
+ }catch(e){fail(e,"Could not update this material. Check Firestore and Storage permissions.");}
+});
+await setPersistence(auth,browserSessionPersistence);
+onAuthStateChanged(auth,user=>{if(!user){location.replace("/login.html");return;}start(user).catch(e=>{console.error(e);say("Could not open your teacher dashboard.",true);});});
+</script>
+</body></html>
