@@ -29,6 +29,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 a{color:#174a78}
 .footer{text-align:center;font-size:12px;color:#5b6b80;margin-top:25px}
 .school-mark{border:2px solid #edc65b;box-shadow:0 12px 30px #092b5225}
+.role-picker{margin:0 0 18px}.role-label{font-size:11px;letter-spacing:1px;font-weight:800;color:#63758a;margin-bottom:9px}.role-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.role-option{margin:0;padding:13px 10px;background:#f4f7fa;border:1px solid #d8e1ea;border-radius:9px;color:#173a5b;text-align:left;min-height:76px}.role-option strong,.role-option span{display:block}.role-option strong{font-size:14px}.role-option span{font-size:11px;font-weight:normal;color:#64748b;margin-top:5px;line-height:1.35}.role-option.selected{background:#eaf3ed;border:2px solid #397456;color:#214b3b;padding:12px 9px}.role-hint{font-size:12px;color:#64748b;margin-top:8px;min-height:17px}.role-hint.error{color:#b00020}
 </style>
 </head>
 <body>
@@ -39,6 +40,15 @@ a{color:#174a78}
  <p class="subtitle">Secure School Portal Login</p>
 
  <form id="loginForm" novalidate>
+  <div class="role-picker" aria-label="Choose portal account type">
+   <p class="role-label">WHO ARE YOU LOGGING IN AS?</p>
+   <div class="role-options">
+    <button type="button" class="role-option" data-role="ADMIN" aria-pressed="false"><strong>Administrator</strong><span>School management portal</span></button>
+    <button type="button" class="role-option" data-role="STAFF" aria-pressed="false"><strong>Teacher</strong><span>Teaching and revision portal</span></button>
+   </div>
+   <p id="roleHint" class="role-hint">Choose Administrator or Teacher to continue.</p>
+  </div>
+
   <label for="email">Email Address</label>
   <input type="email" id="email" required autocomplete="username" placeholder="Enter your school account email">
 
@@ -98,6 +108,13 @@ const passwordInput = $("password");
 const message = $("message");
 const button = $("loginButton");
 const forgotLink = $("forgotPassword");
+let selectedRole = "";
+document.querySelectorAll("[data-role]").forEach(option=>option.addEventListener("click",()=>{
+ selectedRole=option.dataset.role;
+ document.querySelectorAll("[data-role]").forEach(x=>{const active=x===option;x.classList.toggle("selected",active);x.setAttribute("aria-pressed",String(active));});
+ $("roleHint").textContent=selectedRole==="ADMIN"?"Administrator access selected.":"Teacher access selected.";
+ $("roleHint").classList.remove("error");
+}));
 
 const GENERIC = "Sign-in failed. Check your details or contact the school administrator.";
 let failures = 0;
@@ -127,6 +144,7 @@ form.addEventListener("submit", async event => {
 
  const email = emailInput.value.trim();
  const password = passwordInput.value;
+ if(!selectedRole){ $("roleHint").textContent="Please choose Administrator or Teacher first."; $("roleHint").classList.add("error"); return; }
  if(!email || !password){
   showMessage("Enter your email and password.", "#b00020");
   return;
@@ -149,7 +167,7 @@ form.addEventListener("submit", async event => {
    && data.active === true
    && String(data.email || "").toLowerCase() === String(user.email || "").toLowerCase();
   const role = data?.role;
-  const allowed = emailMatches && (role === "ADMIN" || role === "STAFF");
+  const allowed = emailMatches && role === selectedRole;
 
   if(!allowed){
    await signOut(auth);
@@ -158,7 +176,7 @@ form.addEventListener("submit", async event => {
 
   failures = 0;
   passwordInput.value = "";
-  showMessage("Verified. Opening your dashboard...", "green");
+  showMessage("Verified. Opening your "+(role==="STAFF"?"teacher":"administrator")+" dashboard...", "green");
   window.location.replace(role === "STAFF" ? "/teacher.html" : "/admin.html");
 
  }catch(error){
