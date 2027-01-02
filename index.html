@@ -735,7 +735,7 @@ const $=id=>document.getElementById(id);
  const form=$("publicEnquiryForm");if(!form)return;
  const status=$("enquiryStatus"),button=$("enquirySubmit");
  const ENQUIRY_API="https://nakami-enquiry-api.onrender.com/api/enquiries";
- const emailPattern=/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/;
+ const emailPattern=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
  form.addEventListener("submit",async ev=>{
   ev.preventDefault();status.textContent="";
   const website=$("enquiryWebsite").value.trim();
