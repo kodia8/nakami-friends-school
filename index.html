@@ -744,20 +744,19 @@ const $=id=>document.getElementById(id);
   if(data.phone.length>25||data.message.length<10||data.message.length>2000||!data.subject)return status.textContent="Complete the required fields. Your message must be at least 10 characters.";
   button.disabled=true;button.textContent="SAVING...";
   try{
-   const response=await fetch("https://nakami-enquiry-api.onrender.com/api/enquiries",{
-    method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)
+   await addDoc(collection(db,"publicInquiries"),{
+    ...data,
+    status:"NEW",
+    isRead:false,
+    emailStatus:"NOT_CONFIGURED",
+    source:"public-website",
+    createdAt:serverTimestamp()
    });
-   const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||"The enquiry service is unavailable.");
    form.reset();
-   if(result.emailSent){
-    status.textContent="Thank you. Your enquiry has been sent to the school and saved in the admin Inbox.";
-   }else{
-    status.textContent="Your enquiry was saved in the admin Inbox, but the email notification was not delivered. Please contact nakamifriends@gmail.com directly.";
-   }
+   status.textContent="Thank you. Your enquiry has been saved in the school admin Inbox. Email notifications are not enabled, so for an urgent response contact nakamifriends@gmail.com.";
   }catch(error){
-   console.error("Enquiry submission failed:",error);
-   status.textContent="We could not submit your enquiry. Please email nakamifriends@gmail.com directly.";
+   console.error("Enquiry save failed:",error.code||error.message);
+   status.textContent="We could not save your enquiry. Please try again or email nakamifriends@gmail.com directly.";
   }finally{button.disabled=false;button.textContent="SEND ENQUIRY";}
  });
 })();
