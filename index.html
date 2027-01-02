@@ -800,6 +800,52 @@ onSnapshot(
  error=>{console.error("Announcements error:",error.code||error.message);if(newsCount)newsCount.textContent="";note("School announcements are temporarily unavailable.")}
 );
 
+
+/* Live school gallery from administrator uploads */
+(function(){
+ const grid=document.querySelector("#gallery .gallery-grid");if(!grid)return;
+ onSnapshot(collection(db,"gallery"),snapshot=>{
+  const items=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.active!==false).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  if(!items.length)return;
+  grid.replaceChildren();
+  items.forEach(item=>{
+   const card=document.createElement("article");card.className="gallery-card";
+   const img=document.createElement("img");img.src=item.imageUrl||"";img.alt=item.title||"School gallery photograph";img.loading="lazy";
+   const caption=document.createElement("div");caption.className="gallery-caption";
+   const h=document.createElement("h3");h.textContent=item.title||"School photograph";
+   const p=document.createElement("p");p.textContent=item.caption||"Nakami Friends Senior School";
+   caption.append(h,p);card.append(img,caption);grid.append(card);
+  });
+ },error=>console.warn("Live gallery unavailable:",error.code));
+})();
+
+/* Live school events */
+(function(){
+ const box=document.querySelector("#events .events-box");if(!box)return;
+ onSnapshot(collection(db,"schoolEvents"),snapshot=>{
+  const today=new Date().toISOString().slice(0,10);
+  const events=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.status==="PUBLISHED"&&x.date>=today).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+  box.replaceChildren();
+  if(!events.length){const h=document.createElement("h3");h.textContent="School Events and Activities";const p=document.createElement("p");p.textContent="There are no upcoming public events at the moment. Please check official school announcements for updates.";box.append(h,p);return;}
+  events.forEach(item=>{const article=document.createElement("article");article.style.cssText="text-align:left;padding:14px 0;border-bottom:1px solid var(--border)";
+   const h=document.createElement("h3");h.textContent=item.title||"School event";
+   const meta=document.createElement("p");meta.textContent=[item.date,item.time,item.location].filter(Boolean).join(" · ");
+   const desc=document.createElement("p");desc.textContent=item.description||"";
+   article.append(h,meta,desc);box.append(article);
+  });
+ },error=>console.warn("Live events unavailable:",error.code));
+})();
+
+/* Homepage content managed from the admin portal */
+getDoc(doc(db,"siteContent","homepage")).then(snap=>{
+ if(!snap.exists())return;const d=snap.data();
+ const heroTitle=document.querySelector(".hero h1"),heroText=document.querySelector(".hero-content>p"),aboutTitle=document.querySelector("#about .about-panel h2"),aboutText=document.querySelector("#about .about-panel>p");
+ if(heroTitle&&d.heroTitle){heroTitle.textContent=d.heroTitle;}
+ if(heroText&&d.heroText){heroText.textContent=d.heroText;}
+ if(aboutTitle&&d.aboutTitle){aboutTitle.textContent=d.aboutTitle;}
+ if(aboutText&&d.aboutText){aboutText.textContent=d.aboutText;}
+ }).catch(e=>console.warn("Homepage content unavailable:",e.code));
+
 /* Accessible gallery lightbox */
 (function(){
  const viewer=document.getElementById("galleryViewer"),large=document.getElementById("galleryLarge"),caption=document.getElementById("galleryCaption"),close=document.getElementById("galleryClose");
