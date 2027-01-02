@@ -289,6 +289,46 @@ service cloud.firestore {
       allow delete: if isSuperAdmin();
     }
 
+
+    // Teacher lesson plans: teachers manage only their own plans and only
+    // for subjects and grades assigned in their user profile.
+    match /teacherLessonPlans/{planId} {
+      allow get, list: if isSuperAdmin()
+        || (isStaff() && resource.data.teacherUid == request.auth.uid);
+      allow create: if isStaff()
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.teacherEmail == request.auth.token.email
+        && assignedSubject(request.resource.data.subject)
+        && assignedGrade(request.resource.data.grade)
+        && request.resource.data.status == 'PLANNED'
+        && request.resource.data.keys().hasOnly([
+          'teacherUid', 'teacherEmail', 'lessonDate', 'subject', 'grade',
+          'topic', 'duration', 'objectives', 'activities', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.lessonDate is string
+        && request.resource.data.topic is string
+        && request.resource.data.topic.size() >= 2
+        && request.resource.data.topic.size() <= 140
+        && request.resource.data.objectives is string
+        && request.resource.data.objectives.size() <= 1200
+        && request.resource.data.activities is string
+        && request.resource.data.activities.size() <= 2000;
+      allow update: if isSuperAdmin() || (
+        isStaff()
+        && resource.data.teacherUid == request.auth.uid
+        && request.resource.data.teacherUid == resource.data.teacherUid
+        && request.resource.data.teacherEmail == resource.data.teacherEmail
+        && request.resource.data.subject == resource.data.subject
+        && request.resource.data.grade == resource.data.grade
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['PLANNED', 'COMPLETED']
+      );
+      allow delete: if isSuperAdmin()
+        || (isStaff() && resource.data.teacherUid == request.auth.uid);
+    }
+
     // Deny every collection not explicitly listed above.
     match /{document=**} {
       allow read, write: if false;
