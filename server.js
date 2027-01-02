@@ -110,8 +110,8 @@ app.post("/api/enquiries/:id/resend",async(req,res)=>{
   try{
     const token=String(req.headers.authorization||"").replace(/^Bearer\s+/i,"");
     if(!token) return res.status(401).json({error:"Sign-in required."});
-    const user=await admin.auth().verifyIdToken(token);
     const db=getDb();
+    const user=await admin.auth().verifyIdToken(token);
     const profile=await db.collection("users").doc(user.uid).get();
     if(!profile.exists||profile.data().role!=="ADMIN"||profile.data().active!==true||profile.data().email!==user.email){
       return res.status(403).json({error:"Administrator access required."});
