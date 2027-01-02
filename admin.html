@@ -261,7 +261,7 @@ function buildUI(){
  ${ent}
  <section class="sec" id="announcements"><h1>News and Announcements</h1><p class="sub">Publish announcements on the public website. Future-dated items stay hidden until their date.</p>
   <div class="panel"><form id="nF"><div class="grid"><div class="f"><label for="nT">Title *</label><input id="nT" required maxlength="120"></div>
-   <div class="f"><label for="nC">Category</label><select id="nC"><option>General</option><option>Admissions</option><option>Academic</option><option>Events</option><option>Notice</option></select></div>
+   <div class="f"><label for="nC">Category</label><select id="nC"><option>General</option><option>Admissions</option><option>Academic</option><option>Events</option><option>Notice</option></select></div><div class="f"><label for="nAudience">Audience</label><select id="nAudience"><option value="EVERYONE">Everyone</option><option value="PARENTS">Parents and guardians</option><option value="STUDENTS">Students</option><option value="STAFF">Staff</option></select></div>
    <div class="f"><label for="nP">Publish date (empty = now)</label><input type="date" id="nP"></div><div class="f"><label for="nE">Expiry date (optional)</label><input type="date" id="nE"></div></div>
    <div class="f" style="margin-top:12px"><label for="nB">Details *</label><textarea id="nB" required maxlength="3000"></textarea></div>
    <div class="row"><button class="btn green">Save announcement</button></div></form></div>
@@ -432,7 +432,7 @@ function wireNews(){
   if(x&&!p&&new Date(x+"T23:59:59")<new Date())return toast("Expiry date must be in the future.",true);
   try{
    const status=pub.getTime()>Date.now()+60000?"SCHEDULED":"PUBLISHED";
-   await addDoc(collection(db,"announcements"),{title:$("nT").value.trim(),category:$("nC").value,body:$("nB").value.trim(),status,publishAt:Timestamp.fromDate(pub),expiresAt:x?Timestamp.fromDate(new Date(x+"T23:59:59")):null,createdAt:serverTimestamp(),createdBy:me.email});
+   await addDoc(collection(db,"announcements"),{title:$("nT").value.trim(),category:$("nC").value,audience:$("nAudience").value,body:$("nB").value.trim(),status,publishAt:Timestamp.fromDate(pub),expiresAt:x?Timestamp.fromDate(new Date(x+"T23:59:59")):null,createdAt:serverTimestamp(),createdBy:me.email});
    ev.target.reset();await log("Created "+status.toLowerCase()+" announcement");toast("Announcement saved.");await nLoad();overview();
   }catch(e){fail(e,"Could not save the announcement.");}
  };
@@ -441,12 +441,12 @@ function wireNews(){
   try{
    if(b.dataset.e){
     const dateValue=v=>{if(!v)return "";const d=v.toDate?v.toDate():new Date(v);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
-    const fields=[{k:"title",l:"Title",req:1,max:120},{k:"category",l:"Category",t:"select",o:["General","Admissions","Academic","Events","Notice"],req:1},{k:"body",l:"Details",t:"area",req:1,max:3000},{k:"publishDate",l:"Publish date",t:"date",req:1},{k:"expiryDate",l:"Expiry date",t:"date"}];
-    const v=await ask({title:"Edit announcement",fields,data:{title:i.title||"",category:i.category||"General",body:i.body||"",publishDate:dateValue(i.publishAt),expiryDate:dateValue(i.expiresAt)},ok:"Save changes"});
+    const fields=[{k:"title",l:"Title",req:1,max:120},{k:"category",l:"Category",t:"select",o:["General","Admissions","Academic","Events","Notice"],req:1},{k:"audience",l:"Audience",t:"select",o:["EVERYONE","PARENTS","STUDENTS","STAFF"],req:1},{k:"body",l:"Details",t:"area",req:1,max:3000},{k:"publishDate",l:"Publish date",t:"date",req:1},{k:"expiryDate",l:"Expiry date",t:"date"}];
+    const v=await ask({title:"Edit announcement",fields,data:{title:i.title||"",category:i.category||"General",audience:i.audience||"EVERYONE",body:i.body||"",publishDate:dateValue(i.publishAt),expiryDate:dateValue(i.expiresAt)},ok:"Save changes"});
     if(!v)return;if(v.expiryDate&&v.expiryDate<v.publishDate)return toast("Expiry date must be after the publish date.",true);
     const publishAt=new Date(v.publishDate+"T00:00:00"),expiresAt=v.expiryDate?new Date(v.expiryDate+"T23:59:59"):null;
     const status=i.status==="DRAFT"?"DRAFT":publishAt.getTime()>Date.now()+60000?"SCHEDULED":"PUBLISHED";
-    await updateDoc(doc(db,"announcements",id),{title:v.title.trim(),category:v.category,body:v.body.trim(),publishAt:Timestamp.fromDate(publishAt),expiresAt:expiresAt?Timestamp.fromDate(expiresAt):null,status,updatedAt:serverTimestamp(),updatedBy:me.email});
+    await updateDoc(doc(db,"announcements",id),{title:v.title.trim(),category:v.category,audience:v.audience||"EVERYONE",body:v.body.trim(),publishAt:Timestamp.fromDate(publishAt),expiresAt:expiresAt?Timestamp.fromDate(expiresAt):null,status,updatedAt:serverTimestamp(),updatedBy:me.email});
     await log("Edited announcement: "+v.title.trim());toast("Announcement updated.");
    }else if(b.dataset.p){
     const n=i.status==="PUBLISHED"?"DRAFT":"PUBLISHED";await updateDoc(doc(db,"announcements",id),{status:n,updatedAt:serverTimestamp(),updatedBy:me.email});
