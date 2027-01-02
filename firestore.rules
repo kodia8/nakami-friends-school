@@ -27,7 +27,7 @@ service cloud.firestore {
     function isAdmin()    { return hasRole('ADMIN'); }
     function isAcademic() { return hasRole('ACADEMIC'); }
     function isIT()       { return hasRole('IT'); }
-    // ADMIN and IT are both full super-administrator roles.
+    // ADMIN and IT are equal full super-administrator roles with the same permissions.
     function isSuperAdmin() { return isAdmin() || isIT(); }
     function isStaff()    { return hasRole('STAFF'); }
 
@@ -54,7 +54,7 @@ service cloud.firestore {
     match /users/{userId} {
       allow get: if signedIn() && (request.auth.uid == userId || isSuperAdmin());
       allow list: if isSuperAdmin();
-      // Only an authenticated active administrator can create user profiles.
+      // Both ADMIN and IT are equal Super Admins and can create user profiles.
       // Firebase Authentication accounts are created separately by the secured admin workflow.
       allow create: if isSuperAdmin()
         && request.resource.data.keys().hasOnly([
@@ -74,7 +74,6 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 120
         && request.resource.data.role in ['ADMIN', 'ACADEMIC', 'IT', 'STAFF']
-        && (isAdmin() || request.resource.data.role != 'ADMIN')
         && request.resource.data.active == true
         && request.resource.data.subjects is list
         && request.resource.data.grades is list
@@ -87,7 +86,6 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['role', 'active', 'username', 'subjects', 'grades', 'staffType', 'permissions'])
         && request.resource.data.role in ['ADMIN', 'ACADEMIC', 'IT', 'STAFF']
-        && (isAdmin() || (resource.data.role != 'ADMIN' && request.resource.data.role != 'ADMIN'))
         && request.resource.data.active is bool
         && (!('subjects' in request.resource.data) || request.resource.data.subjects is list)
         && (!('grades' in request.resource.data) || request.resource.data.grades is list)
