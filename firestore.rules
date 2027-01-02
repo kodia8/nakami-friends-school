@@ -329,6 +329,38 @@ service cloud.firestore {
         || (isStaff() && resource.data.teacherUid == request.auth.uid);
     }
 
+
+    // School-wide notifications: only ADMIN and IT Super Admin may publish
+    // or withdraw. Public visitors can read PUBLIC/ALL published notices;
+    // authenticated roles can read ALL and notices addressed to their role.
+    match /schoolNotifications/{noticeId} {
+      allow get, list: if isSuperAdmin()
+        || (resource.data.status == 'PUBLISHED'
+          && ((resource.data.audience in ['PUBLIC', 'ALL'])
+            || (activeUser() && (resource.data.audience == 'ALL'
+              || resource.data.audience == userData().role))));
+      allow create: if isSuperAdmin()
+        && request.resource.data.keys().hasOnly([
+          'title', 'message', 'audience', 'status', 'createdAt',
+          'createdBy', 'createdByUid', 'createdByRole'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 5
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.audience in ['ALL', 'PUBLIC', 'STAFF', 'ADMIN', 'IT']
+        && request.resource.data.status == 'PUBLISHED'
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.createdBy == request.auth.token.email;
+      allow update: if isSuperAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'withdrawnAt', 'withdrawnBy'])
+        && request.resource.data.status == 'WITHDRAWN';
+      allow delete: if isSuperAdmin();
+    }
+
     // Deny every collection not explicitly listed above.
     match /{document=**} {
       allow read, write: if false;
