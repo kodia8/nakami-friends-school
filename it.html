@@ -1,1 +1,101 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>IT Portal Redirect | Nakami Friends Senior School</title><meta http-equiv="refresh" content="0;url=/admin.html"><script>location.replace("/admin.html");</script></head><body><p>Opening the shared Nakami portal. <a href="/admin.html">Continue to the shared dashboard</a>.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>IT Operations | Nakami Friends Senior School</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f7f4;color:#203329}
+header{background:linear-gradient(120deg,#17372c,#285a45);color:white;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:21px;margin:0}header p{margin:5px 0 0;color:#d4e5da;font-size:13px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;background:#397456;color:#fff;font-weight:bold}
+button.gray{background:#64748b}button.red{background:#b93832}button:disabled{opacity:.55}
+main{max-width:1250px;margin:auto;padding:22px}.who{font-size:13px;color:#e2eee6}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}nav button{background:#e3eee6;color:#214b3b}nav button.active{background:#397456;color:white}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:16px}
+.stat,.panel{background:white;border:1px solid #dce7df;border-radius:12px;padding:17px;margin-bottom:15px}
+.stat small{color:#63756a}.stat strong{display:block;font-size:27px;color:#214b3b;margin-top:7px}
+h2{font-size:18px;color:#214b3b;margin:0 0 12px}.muted{color:#63756a;font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:bold;color:#53675b;margin:0 0 6px}
+input,select,textarea{width:100%;border:1px solid #d5e1d8;border-radius:8px;padding:11px;background:#fff;color:#203329}
+textarea{min-height:100px;resize:vertical}.field{margin-bottom:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px;border-bottom:1px solid #e5ece7;font-size:13px}th{background:#eff5f0;color:#214b3b}
+#message{margin:12px 0;font-size:13px;color:#214b3b;white-space:pre-wrap}.danger{color:#a52b25}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#e9f1eb;font-size:11px;font-weight:bold}
+section{display:none}section.active{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f2;padding:13px;border-radius:8px;min-height:75px}
+@media(max-width:600px){main{padding:13px}header{padding:17px}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div><h1>NAKAMI FRIENDS · IT OPERATIONS</h1><p>Technical services, account support and school system operations</p></div><div class="who"><strong id="itName">IT Support</strong><br><span id="itEmail"></span><div class="actions"><button class="gray" id="signOut">Sign out</button></div></div></header>
+<main>
+<nav>
+<button class="active" data-tab="overview">Overview</button>
+<button data-tab="tickets">Support tickets</button>
+<button data-tab="accounts">Account assistance</button>
+<button data-tab="diagnostics">System diagnostics</button>
+</nav>
+<div id="message" role="status"></div>
+<section id="overview" class="active">
+<h2>IT service overview</h2><p class="muted">Manage technical requests, help staff regain account access, and run basic portal checks.</p>
+<div class="stats" id="stats"></div>
+<div class="grid">
+<div class="panel"><h2>Ticket management</h2><p class="muted">Review incoming school IT issues, update progress and record resolution notes.</p><button data-open="tickets">Open support desk</button></div>
+<div class="panel"><h2>Account assistance</h2><p class="muted">Find staff profiles and send secure Firebase password-reset emails. Passwords are never visible here.</p><button data-open="accounts">Open account support</button></div>
+<div class="panel"><h2>System diagnostics</h2><p class="muted">Check browser connectivity, secure connection and access to the school IT ticket service.</p><button data-open="diagnostics">Run system checks</button></div>
+</div>
+</section>
+<section id="tickets">
+<h2>Technical support desk</h2><p class="muted">Never include passwords, recovery codes or private credentials in ticket descriptions.</p>
+<div class="panel"><h2>Log a technical issue</h2>
+<form id="ticketForm"><div class="grid">
+<div class="field"><label for="ticketTitle">Issue title *</label><input id="ticketTitle" maxlength="120" required></div>
+<div class="field"><label for="ticketCategory">Category *</label><select id="ticketCategory" required><option value="">Choose category</option><option>Account and login</option><option>Website or portal</option><option>Computer or device</option><option>Network and internet</option><option>Email</option><option>Printer and peripherals</option><option>Data and backup</option><option>Security concern</option><option>Other</option></select></div>
+<div class="field"><label for="ticketPriority">Priority</label><select id="ticketPriority"><option>LOW</option><option selected>MEDIUM</option><option>HIGH</option><option>URGENT</option></select></div>
+</div><div class="field"><label for="ticketDescription">Issue details *</label><textarea id="ticketDescription" maxlength="2000" required></textarea></div><button>Submit ticket</button></form></div>
+<div class="panel"><div class="grid"><div class="field"><label for="ticketSearch">Search tickets</label><input id="ticketSearch" placeholder="Title, category or requester"></div><div class="field"><label for="ticketFilter">Status</label><select id="ticketFilter"><option value="">All statuses</option><option>OPEN</option><option>IN_PROGRESS</option><option>RESOLVED</option></select></div></div>
+<div class="actions"><button class="gray" id="refreshTickets">Refresh</button><button class="gray" id="exportTickets">Export CSV</button></div>
+<div class="table-wrap"><table><thead><tr><th>Issue</th><th>Category</th><th>Priority</th><th>Requester</th><th>Status</th><th>Created</th><th>Action</th></tr></thead><tbody id="ticketRows"></tbody></table></div></div>
+</section>
+<section id="accounts">
+<h2>Account assistance</h2><p class="muted">Search school user profiles and send a password-reset link to the registered email. This does not reveal or change a user's existing password.</p>
+<div class="panel"><div class="grid"><div class="field"><label for="accountSearch">Find staff account</label><input id="accountSearch" placeholder="Search name, username or email"></div></div><div class="actions"><button id="refreshAccounts" class="gray">Refresh accounts</button></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="accountRows"></tbody></table></div></div>
+</section>
+<section id="diagnostics">
+<h2>System diagnostics</h2><p class="muted">Basic checks only. These checks do not scan devices or guarantee that every school service is operational.</p>
+<div class="panel"><div class="actions"><button id="runChecks">Run diagnostics</button><button class="gray" id="copyChecks">Copy report</button></div><pre id="diagnosticReport">No diagnostics have been run yet.</pre></div>
+<div class="panel"><h2>IT operational checklist</h2><ul class="muted"><li>Confirm the affected user's role and active account status.</li><li>Check whether the issue affects one user or multiple users.</li><li>Record the affected service, device type and approximate time.</li><li>Do not request or store passwords or authentication codes.</li><li>Escalate suspected security incidents to the school administrator.</li></ul></div>
+</section>
+</main>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signOut,sendPasswordResetEmail,setPersistence,browserSessionPersistence}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,getDocs,collection,addDoc,updateDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",authDomain:"nakami-friends-school.firebaseapp.com",projectId:"nakami-friends-school",storageBucket:"nakami-friends-school.firebasestorage.app",messagingSenderId:"643103836630",appId:"1:643103836630:web:3db8c49d3912b1600e3c77"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+let me=null,profile=null,tickets=[],users=[],report="";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date=v=>v?.toDate?v.toDate().toLocaleString():"—";
+function say(s,bad=false){$("message").textContent=s;$("message").className=bad?"danger":""}
+function show(tab){document.querySelectorAll("section").forEach(x=>x.classList.toggle("active",x.id===tab));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab))}
+document.querySelectorAll("[data-tab]").forEach(x=>x.onclick=()=>show(x.dataset.tab));
+document.querySelectorAll("[data-open]").forEach(x=>x.onclick=()=>show(x.dataset.open));
+async function loadTickets(){try{tickets=(await getDocs(collection(db,"itSupportTickets"))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderTickets();renderStats()}catch(e){say("Could not load tickets: "+(e.code||e.message),true)}}
+function renderStats(){const a=tickets;$("stats").innerHTML=[["All tickets",a.length],["Open",a.filter(x=>x.status==="OPEN").length],["In progress",a.filter(x=>x.status==="IN_PROGRESS").length],["Resolved",a.filter(x=>x.status==="RESOLVED").length]].map(([k,v])=>'<div class="stat"><small>'+k+'</small><strong>'+v+'</strong></div>').join("")}
+function renderTickets(){const q=$("ticketSearch").value.toLowerCase(),s=$("ticketFilter").value;const rows=tickets.filter(t=>(!s||t.status===s)&&[t.title,t.category,t.description,t.createdBy].join(" ").toLowerCase().includes(q));$("ticketRows").innerHTML=rows.map(t=>'<tr><td>'+esc(t.title)+'</td><td>'+esc(t.category)+'</td><td>'+esc(t.priority)+'</td><td>'+esc(t.createdBy)+'</td><td><span class="pill">'+esc(t.status)+'</span></td><td>'+esc(date(t.createdAt))+'</td><td><button data-update="'+esc(t.id)+'">Update</button></td></tr>').join("")||'<tr><td colspan="7">No tickets found.</td></tr>'}
+async function loadAccounts(){try{users=(await getDocs(collection(db,"users"))).docs.map(d=>({id:d.id,...d.data()}));renderAccounts()}catch(e){say("Could not load accounts: "+(e.code||e.message),true)}}
+function renderAccounts(){const q=$("accountSearch").value.toLowerCase();const rows=users.filter(u=>[u.name,u.username,u.email,u.role].join(" ").toLowerCase().includes(q));$("accountRows").innerHTML=rows.map(u=>'<tr><td>'+esc(u.name)+'</td><td>'+esc(u.username)+'</td><td>'+esc(u.email)+'</td><td>'+esc(u.role)+'</td><td>'+ (u.active===true?"Active":"Inactive")+'</td><td><button data-reset="'+esc(u.email)+'">Send reset</button></td></tr>').join("")||'<tr><td colspan="6">No matching accounts.</td></tr>'}
+$("ticketForm").onsubmit=async e=>{e.preventDefault();try{await addDoc(collection(db,"itSupportTickets"),{title:$("ticketTitle").value.trim(),category:$("ticketCategory").value,priority:$("ticketPriority").value,description:$("ticketDescription").value.trim(),status:"OPEN",createdByUid:me.uid,createdBy:me.email,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),technicianNote:""});$("ticketForm").reset();say("Ticket submitted.");await loadTickets()}catch(er){say("Ticket submission failed: "+(er.code||er.message),true)}};
+$("ticketRows").onclick=async e=>{const b=e.target.closest("[data-update]");if(!b)return;const t=tickets.find(x=>x.id===b.dataset.update);const status=prompt("Enter status: OPEN, IN_PROGRESS or RESOLVED",t.status);if(!status)return;if(!["OPEN","IN_PROGRESS","RESOLVED"].includes(status))return say("Invalid ticket status.",true);const note=prompt("Technician note (do not include passwords):",t.technicianNote||"");try{await updateDoc(doc(db,"itSupportTickets",t.id),{status,technicianNote:note,updatedAt:serverTimestamp()});say("Ticket updated.");await loadTickets()}catch(er){say("Update failed: "+(er.code||er.message),true)}};
+$("accountRows").onclick=async e=>{const b=e.target.closest("[data-reset]");if(!b)return;if(!confirm("Send a password-reset email to "+b.dataset.reset+"?"))return;try{await sendPasswordResetEmail(auth,b.dataset.reset);say("Password-reset email sent to "+b.dataset.reset)}catch(er){say("Could not send reset email: "+(er.code||er.message),true)}};
+$("ticketSearch").oninput=renderTickets;$("ticketFilter").onchange=renderTickets;$("refreshTickets").onclick=loadTickets;$("refreshAccounts").onclick=loadAccounts;$("accountSearch").oninput=renderAccounts;
+$("exportTickets").onclick=()=>{const keys=["title","category","priority","createdBy","status","description"];const rows=[keys.join(","),...tickets.map(t=>keys.map(k=>'"'+String(t[k]??"").replace(/"/g,'""')+'"').join(","))];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));a.download="nakami-it-tickets.csv";a.click();URL.revokeObjectURL(a.href)};
+$("runChecks").onclick=async()=>{const lines=["NAKAMI IT SYSTEM CHECK","Time: "+new Date().toLocaleString(),"Internet browser online: "+(navigator.onLine?"Yes":"No"),"Secure HTTPS context: "+(isSecureContext?"Yes":"No"),"Signed-in IT account: "+me.email,"Firebase project: nakami-friends-school"];try{await getDocs(collection(db,"itSupportTickets"));lines.push("Ticket service access: Successful")}catch(e){lines.push("Ticket service access: Failed ("+(e.code||"unknown")+")")}try{const p=await getDoc(doc(db,"users",me.uid));lines.push("IT profile: "+(p.exists()?"Available":"Missing"))}catch(e){lines.push("IT profile read: Failed")}report=lines.join("\n");$("diagnosticReport").textContent=report;say("Diagnostics completed.")};
+$("copyChecks").onclick=async()=>{if(!report)return say("Run diagnostics first.",true);try{await navigator.clipboard.writeText(report);say("Diagnostic report copied.")}catch(e){say("Copy is not available in this browser.",true)}};
+$("signOut").onclick=async()=>{await signOut(auth);location.replace("/login.html")};
+await setPersistence(auth,browserSessionPersistence);
+onAuthStateChanged(auth,async user=>{if(!user){location.replace("/login.html");return}try{const p=await getDoc(doc(db,"users",user.uid));profile=p.exists()?p.data():null;if(!profile||profile.role!=="IT"||profile.active!==true||String(profile.email||"").toLowerCase()!==String(user.email||"").toLowerCase()){await signOut(auth);location.replace("/login.html");return}me=user;$("itName").textContent=(profile.username||profile.name||"IT Support")+" · IT Super Admin";$("itEmail").textContent=user.email;await Promise.all([loadTickets(),loadAccounts()])}catch(e){say("Could not verify IT access: "+(e.code||e.message),true)}});
+</script>
+</body></html>
