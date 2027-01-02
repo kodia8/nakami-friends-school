@@ -29,7 +29,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 a{color:#174a78}
 .footer{text-align:center;font-size:12px;color:#5b6b80;margin-top:25px}
 .school-mark{border:2px solid #edc65b;box-shadow:0 12px 30px #092b5225}
-.role-picker{margin:0 0 18px}.role-label{font-size:11px;letter-spacing:1px;font-weight:800;color:#63758a;margin-bottom:9px}.role-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.role-option{margin:0;padding:13px 10px;background:#f4f7fa;border:1px solid #d8e1ea;border-radius:9px;color:#173a5b;text-align:left;min-height:76px}.role-option strong,.role-option span{display:block}.role-option strong{font-size:14px}.role-option span{font-size:11px;font-weight:normal;color:#64748b;margin-top:5px;line-height:1.35}.role-option.selected{background:#eaf3ed;border:2px solid #397456;color:#214b3b;padding:12px 9px}.role-hint{font-size:12px;color:#64748b;margin-top:8px;min-height:17px}.role-hint.error{color:#b00020}
+.role-picker{margin:0 0 18px}.role-label{font-size:11px;letter-spacing:1px;font-weight:800;color:#63758a;margin-bottom:9px}.role-options{display:grid;grid-template-columns:1fr;gap:8px}.role-option{margin:0;padding:13px 10px;background:#f4f7fa;border:1px solid #d8e1ea;border-radius:9px;color:#173a5b;text-align:left;min-height:76px}.role-option strong,.role-option span{display:block}.role-option strong{font-size:14px}.role-option span{font-size:11px;font-weight:normal;color:#64748b;margin-top:5px;line-height:1.35}.role-option.selected{background:#eaf3ed;border:2px solid #397456;color:#214b3b;padding:12px 9px}.role-hint{font-size:12px;color:#64748b;margin-top:8px;min-height:17px}.role-hint.error{color:#b00020}
 </style>
 </head>
 <body>
@@ -47,7 +47,7 @@ a{color:#174a78}
     <button type="button" class="role-option" data-role="STAFF" aria-pressed="false"><strong>Teacher</strong><span>Teaching and revision portal</span></button>
     <button type="button" class="role-option" data-role="IT" aria-pressed="false"><strong>IT Support</strong><span>Technology and system operations</span></button>
    </div>
-   <p id="roleHint" class="role-hint">Choose Administrator or Teacher to continue.</p>
+   <p id="roleHint" class="role-hint">Select your account type before signing in.</p>
   </div>
 
   <label for="email">Email Address</label>
@@ -145,7 +145,7 @@ form.addEventListener("submit", async event => {
 
  const email = emailInput.value.trim();
  const password = passwordInput.value;
- if(!selectedRole){ $("roleHint").textContent="Please choose Administrator or Teacher first."; $("roleHint").classList.add("error"); return; }
+ if(!selectedRole){ $("roleHint").textContent="Please select Administrator, Teacher, or IT Support first."; $("roleHint").classList.add("error"); return; }
  if(!email || !password){
   showMessage("Enter your email and password.", "#b00020");
   return;
