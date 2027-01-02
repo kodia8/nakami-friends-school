@@ -259,9 +259,10 @@ function buildUI(){
    <div class="f" style="margin-top:12px"><label for="dN">Private notes</label><textarea id="dN" maxlength="1000"></textarea></div>
    <div class="row"><button class="btn green" id="aSave">Save decision</button><button class="btn" id="aReg">Register as student</button><button class="btn gray" onclick="print()">Print</button><button class="btn red" id="aClose">Close</button></div></div></section>
  ${ent}
- <section class="sec" id="staffAccess"><h1>Staff Account Access</h1><p class="sub">Assign portal roles and teaching permissions to existing Firebase user profiles. Create the user's Authentication account and profile document first; this page does not create passwords or Auth accounts.</p>
-  <div class="note w">For a teacher to sign in, their Firebase Authentication account must already exist and their users/{uid} profile must contain the same email, active: true, role: STAFF, and assigned subjects and grades.</div>
-  <div class="panel"><div class="grid"><div class="f"><label for="staffSearch">Find user by name or email</label><input id="staffSearch" type="search" placeholder="Search existing user profiles"></div></div><div class="row"><button class="btn gray" id="staffRefresh" type="button">Refresh user list</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Subjects</th><th>Grades</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffRows"></tbody></table></div><p class="sub" id="staffCount" style="margin:10px 0 0"></p></div>
+ <section class="sec" id="staffAccess"><h1>User Accounts & Access</h1><p class="sub">Manage usernames, portal roles, teaching permissions and account access for existing school accounts.</p>
+  <div class="note">Set each user\u2019s login username and role here. Use \u201cSend password reset\u201d to let the account owner securely create a new password. Existing passwords are never displayed or stored in this dashboard.</div>
+  <div class="note w">This page manages existing Firebase Authentication accounts. Creating brand-new login accounts requires a secured server-side account-provisioning service; do not enter or share passwords in this dashboard.</div>
+  <div class="panel"><div class="grid"><div class="f"><label for="staffSearch">Find user by username, name or email</label><input id="staffSearch" type="search" placeholder="Search existing user profiles"></div></div><div class="row"><button class="btn gray" id="staffRefresh" type="button">Refresh user list</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Subjects</th><th>Grades</th><th>Status</th><th>Account actions</th></tr></thead><tbody id="staffRows"></tbody></table></div><p class="sub" id="staffCount" style="margin:10px 0 0"></p></div>
  </section>
  <section class="sec" id="announcements"><h1>News and Announcements</h1><p class="sub">Publish announcements on the public website. Future-dated items stay hidden until their date.</p>
   <div class="panel"><form id="nF"><div class="grid"><div class="f"><label for="nT">Title *</label><input id="nT" required maxlength="120"></div>
@@ -360,30 +361,44 @@ async function staffAccessLoad(){
 function staffAccessRender(){
  const q=($("staffSearch")?.value||"").trim().toLowerCase();
  const rows=(R.userProfiles||[]).filter(x=>[x.username,x.name,x.email,x.role].join(" ").toLowerCase().includes(q));
- $("staffRows").innerHTML=rows.map(x=>'<tr><td>'+esc(x.username||x.name||"—")+'</td><td>'+esc(x.email||"Email missing")+'</td><td>'+esc(x.role||"UNASSIGNED")+'</td><td>'+esc(Array.isArray(x.subjects)?x.subjects.join(", "):"—")+'</td><td>'+esc(Array.isArray(x.grades)?x.grades.join(", "):"—")+'</td><td><span class="tag '+(x.active===true?"PUBLISHED":"INACTIVE")+'">'+(x.active===true?"ACTIVE":"INACTIVE")+'</span></td><td><button class="btn" data-staff-edit="'+esc(x.id)+'">Assign access</button></td></tr>').join("")||'<tr><td colspan="7" class="empty">No user profiles found. A Firebase Auth user and matching users/{uid} document are required first.</td></tr>';
+ $("staffRows").innerHTML=rows.map(x=>'<tr><td>'+esc(x.username||x.name||"—")+'</td><td>'+esc(x.email||"Email missing")+'</td><td>'+esc(x.role||"UNASSIGNED")+'</td><td>'+esc(Array.isArray(x.subjects)?x.subjects.join(", "):"—")+'</td><td>'+esc(Array.isArray(x.grades)?x.grades.join(", "):"—")+'</td><td><span class="tag '+(x.active===true?"PUBLISHED":"INACTIVE")+'">'+(x.active===true?"ACTIVE":"INACTIVE")+'</span></td><td><button class="btn" data-staff-edit="'+esc(x.id)+'">Edit username & role</button><button class="btn gray" data-staff-reset="'+esc(x.id)+'">Send password reset</button></td></tr>').join("")||'<tr><td colspan="7" class="empty">No user profiles found.</td></tr>';
  $("staffCount").textContent="Showing "+rows.length+" of "+(R.userProfiles||[]).length+" user profiles";
 }
 function wireStaffAccess(){
  $("staffSearch").oninput=staffAccessRender;
  $("staffRefresh").onclick=staffAccessLoad;
  $("staffRows").onclick=async ev=>{
+  const reset=ev.target.closest("[data-staff-reset]");
+  if(reset){
+   const u=(R.userProfiles||[]).find(x=>x.id===reset.dataset.staffReset);
+   if(!u?.email||!EMAIL.test(u.email))return toast("This account has no valid email address for password recovery.",true);
+   if(!await ask({title:"Send password reset",message:"Send a secure password-reset email to "+u.email+"? The user will choose a new password using the link.",ok:"Send reset email"}))return;
+   try{await sendPasswordResetEmail(auth,u.email);await log("Sent password reset email for "+u.email);toast("Password reset email sent to "+u.email+".");}
+   catch(e){console.error("Password reset:",e.code||e);fail(e,"Could not send the password reset email. Check Firebase Authentication email settings.");}
+   return;
+  }
   const b=ev.target.closest("[data-staff-edit]");if(!b)return;
   const u=(R.userProfiles||[]).find(x=>x.id===b.dataset.staffEdit);if(!u)return;
-  const v=await ask({title:"Assign school portal access",message:"The email must match the user's Firebase Authentication email. Use comma-separated subject and grade names.",fields:[
+  const v=await ask({title:"Manage user account",message:"Set the login username and portal role. Usernames must be unique. Passwords are changed through the secure reset-email action.",fields:[
+   {k:"username",l:"Login username",req:1,max:30},
    {k:"role",l:"Portal role",t:"select",o:["STAFF","ACADEMIC","IT","ADMIN"],req:1},
    {k:"active",l:"Account status",t:"select",o:["true","false"],req:1},
    {k:"subjects",l:"Assigned subjects (comma-separated)",max:500},
    {k:"grades",l:"Assigned grades (comma-separated)",max:300},
    {k:"staffType",l:"Staff type",max:60}
-  ],data:{role:u.role||"STAFF",active:u.active===false?"false":"true",subjects:Array.isArray(u.subjects)?u.subjects.join(", "):"",grades:Array.isArray(u.grades)?u.grades.join(", "):"",staffType:u.staffType||"Teacher"},ok:"Save access"});
+  ],data:{username:u.username||"",role:u.role||"STAFF",active:u.active===false?"false":"true",subjects:Array.isArray(u.subjects)?u.subjects.join(", "):"",grades:Array.isArray(u.grades)?u.grades.join(", "):"",staffType:u.staffType||"Teacher"},ok:"Save user account"});
   if(!v)return;
+  const username=v.username.trim();
+  if(username.length<3||username.length>30)return toast("Username must be 3 to 30 characters.",true);
+  const duplicate=(R.userProfiles||[]).some(x=>x.id!==u.id&&String(x.username||"").toLowerCase()===username.toLowerCase());
+  if(duplicate)return toast("That username is already assigned to another account.",true);
   const subjects=v.subjects.split(",").map(x=>x.trim()).filter(Boolean);
   const grades=v.grades.split(",").map(x=>x.trim()).filter(Boolean);
   if(v.role==="STAFF"&&(!u.email||!subjects.length||!grades.length)){toast("A teacher needs an email, at least one subject and at least one grade.",true);return;}
   try{
-   await updateDoc(doc(db,"users",u.id),{role:v.role,active:v.active==="true",subjects,grades,staffType:v.staffType.trim()});
-   await log("Updated portal access for "+(u.email||u.id)+" to "+v.role);
-   toast("User access updated.");await staffAccessLoad();
+   await updateDoc(doc(db,"users",u.id),{username,role:v.role,active:v.active==="true",subjects,grades,staffType:v.staffType.trim()});
+   await log("Updated user account "+(u.email||u.id)+": username "+username+", role "+v.role);
+   toast("Username and access updated.");await staffAccessLoad();
   }catch(e){fail(e,"Could not update this user profile. Check Firestore rules and confirm this is an existing users document.");}
  };
 }
