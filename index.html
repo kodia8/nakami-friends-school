@@ -714,7 +714,7 @@ footer{background:#17372c}
 <!-- Firebase: admission tracking and live announcements -->
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,getDoc,collection,query,where,onSnapshot,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 
 const firebaseConfig={apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",authDomain:"nakami-friends-school.firebaseapp.com",projectId:"nakami-friends-school",storageBucket:"nakami-friends-school.firebasestorage.app",messagingSenderId:"643103836630",appId:"1:643103836630:web:3db8c49d3912b1600e3c77",measurementId:"G-TZNVT0EFQ0"};
@@ -734,25 +734,32 @@ const $=id=>document.getElementById(id);
 (function(){
  const form=$("publicEnquiryForm");if(!form)return;
  const status=$("enquiryStatus"),button=$("enquirySubmit");
+ const ENQUIRY_API="https://nakami-enquiry-api.onrender.com/api/enquiries";
  const emailPattern=/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/;
  form.addEventListener("submit",async ev=>{
   ev.preventDefault();status.textContent="";
-  if($("enquiryWebsite").value.trim())return;
-  const data={name:$("enquiryName").value.trim(),email:$("enquiryEmail").value.trim(),phone:$("enquiryPhone").value.trim(),subject:$("enquirySubject").value,message:$("enquiryMessage").value.trim()};
+  const website=$("enquiryWebsite").value.trim();
+  if(website)return;
+  const data={name:$("enquiryName").value.trim(),email:$("enquiryEmail").value.trim(),phone:$("enquiryPhone").value.trim(),subject:$("enquirySubject").value,message:$("enquiryMessage").value.trim(),website};
   if(data.name.length<2||data.name.length>100)return status.textContent="Enter your name (2–100 characters).";
   if(!emailPattern.test(data.email)||data.email.length>120)return status.textContent="Enter a valid email address.";
   if(data.phone.length>25||data.message.length<10||data.message.length>2000||!data.subject)return status.textContent="Complete the required fields. Your message must be at least 10 characters.";
   button.disabled=true;button.textContent="SENDING...";
   try{
-   await addDoc(collection(db,"publicInquiries"),{...data,status:"NEW",createdAt:serverTimestamp(),source:"public-website"});
-   form.reset();status.textContent="Thank you. Your enquiry has been sent to the school administration.";
+   const response=await fetch(ENQUIRY_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok||!result.ok)throw new Error(result.error||"The enquiry could not be submitted.");
+   form.reset();
+   status.textContent=result.emailSent
+    ?"Thank you. Your enquiry has reached the school inbox and an email notification has been sent."
+    :"Thank you. Your enquiry has reached the school inbox. Email notifications are not fully configured yet; you may also contact nakamifriends@gmail.com.";
   }catch(error){
-   console.warn("Enquiry submission failed:",error.code||error.message);
-   status.textContent="We could not send your enquiry right now. Please email nakamifriends@gmail.com.";
+   console.warn("Enquiry submission failed:",error.message);
+   status.textContent=error.message||"We could not send your enquiry right now. Please email nakamifriends@gmail.com.";
   }finally{button.disabled=false;button.textContent="SEND ENQUIRY";}
  });
 })();
-
+ 
 /* ---------- Dates ---------- */
 const toDate=v=>{if(!v)return null;if(typeof v.toDate==="function")return v.toDate();const d=new Date(v);return isNaN(d)?null:d};
 const fmt=v=>{const d=toDate(v);return d?d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"School Announcement"};
