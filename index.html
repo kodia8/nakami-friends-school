@@ -1039,7 +1039,7 @@ function renderFilteredAnnouncements(){
   card.className="announcement-card";
   card.append(
    make("div","announcement-date",fmt(i.publishAt||i.createdAt)),
-   make("div","announcement-category",i.category||"School News"),
+   make("div","announcement-category",(i.category||"School News")+" · "+({EVERYONE:"Everyone",PARENTS:"Parents and guardians",STUDENTS:"Students",STAFF:"Staff"}[i.audience||"EVERYONE"])),
    make("h3","",i.title||"School Announcement"),
    make("p","",i.body||"")
   );
