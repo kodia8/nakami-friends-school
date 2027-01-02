@@ -212,10 +212,11 @@ function buildUI(){
    <div class="tw" style="margin-top:14px"><table><thead><tr>${e.head.map(h=>`<th>${h}</th>`).join("")}<th>Status</th><th>Action</th></tr></thead><tbody id="t_${k}"></tbody></table></div>
    <div class="row"><button class="btn green" data-csv="${k}">Download CSV</button><span id="n_${k}" class="sub" style="margin:0"></span></div></div></section>`).join("");
  $("content").innerHTML = `
- <section class="sec on" id="overview"><h1>Administration Overview</h1><p class="sub">Monitor the main activities of the school.</p>
+ <section class="sec on" id="overview"><h1>Administration Overview</h1><p class="sub">A central view of school records, admissions and recent administrative work.</p>
   <div class="stats" id="stats"></div>
+  <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h3 style="margin-bottom:4px">Quick actions</h3><p class="sub" style="margin:0">Open a frequently used administration area.</p></div></div><div class="row" style="margin-top:12px"><button class="btn" data-go="admissions">Review admissions</button><button class="btn" data-go="students">Manage students</button><button class="btn" data-go="teachers">Manage teachers</button><button class="btn" data-go="announcements">Publish announcement</button><button class="btn gray" data-go="reports">Open reports</button><button class="btn gray" data-go="settings">Portal settings</button></div></div>
   <div class="two"><div class="panel"><h3>Admissions by status</h3><div id="chA"></div></div><div class="panel"><h3>Students per grade</h3><div id="chS"></div></div></div>
-  <div class="panel"><h3>Recent activity</h3><div class="tw"><table><thead><tr><th>Activity</th><th>User</th><th>Date</th></tr></thead><tbody id="act"></tbody></table></div></div></section>
+  <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Recent activity</h3><div class="row" style="margin:0"><input id="actQ" aria-label="Search activity log" placeholder="Search activity or administrator" style="width:min(260px,100%)"><button class="btn gray" id="actRefresh">Refresh</button><button class="btn green" id="actExport">Export activity</button></div></div><div class="tw" style="margin-top:12px"><table><thead><tr><th>Activity</th><th>User</th><th>Date</th></tr></thead><tbody id="act"></tbody></table></div><p class="sub" id="actCount" style="margin:10px 0 0"></p></div></section>
  <section class="sec" id="admissions"><h1>Admissions Management</h1><p class="sub">Review applications and manage decisions.</p>
   <div class="panel"><div class="grid"><div class="f"><label for="aq">Search applicant</label><input id="aq" placeholder="Name or reference"></div>
    <div class="f"><label for="ag">Grade</label><select id="ag"><option value="">All grades</option>${GRADES.map(g=>`<option>${g}</option>`).join("")}</select></div>
@@ -298,8 +299,16 @@ async function overview(){
   $("chA").innerHTML = bars({Pending:c("PENDING"),Accepted:c("ACCEPTED"),Denied:c("DENIED")});
   $("chS").innerHTML = bars(Object.fromEntries(GRADES.map(g=>[g,st.filter(s=>s.grade===g).length])));
   ac.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  $("act").innerHTML = ac.slice(0,12).map(i=>`<tr><td>${esc(i.activity)}</td><td>${esc(i.user)}</td><td>${esc(dt(i.createdAt))}</td></tr>`).join("") || '<tr><td colspan="3" class="empty">No activity yet.</td></tr>';
+  R.activityLogs = ac;
+  renderActivity();
  }catch(e){ console.error(e.code); }
+}
+
+function renderActivity(){
+ const q = ($("actQ")?.value||"").trim().toLowerCase();
+ const rows = (R.activityLogs||[]).filter(i=>[i.activity,i.user].join(" ").toLowerCase().includes(q));
+ $("act").innerHTML = rows.slice(0,30).map(i=>`<tr><td>${esc(i.activity)}</td><td>${esc(i.user)}</td><td>${esc(dt(i.createdAt))}</td></tr>`).join("") || '<tr><td colspan="3" class="empty">No matching activity found.</td></tr>';
+ $("actCount").textContent = "Showing "+Math.min(rows.length,30)+" of "+rows.length+" matching entries";
 }
 
 /* ---------- admissions ---------- */
@@ -406,7 +415,16 @@ async function start(user){
  $("burger").onclick = () => $("side").classList.toggle("open");
  $("theme").onclick = () => setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
  $("logout").onclick = async () => { await signOut(auth); location.href = "login.html"; };
- $("content").addEventListener("click", async e => { const b = e.target.closest("[data-csv]"); if(!b) return; try{ csv(b.dataset.csv+"-report.csv", await getAll(b.dataset.csv)); }catch(er){ fail(er,"Could not download the report."); } });
+ $("content").addEventListener("click", async e => {
+  const go = e.target.closest("[data-go]");
+  if(go){ show(go.dataset.go); return; }
+  if(e.target.closest("#actRefresh")){ try{ R.activityLogs=await getAll("activityLogs"); R.activityLogs.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); renderActivity(); toast("Activity log refreshed."); }catch(er){ fail(er,"Could not refresh activity."); } return; }
+  if(e.target.closest("#actExport")){ csv("nakami-activity-report.csv",R.activityLogs||[]); return; }
+  const b = e.target.closest("[data-csv]");
+  if(!b) return;
+  try{ csv(b.dataset.csv+"-report.csv", await getAll(b.dataset.csv)); }catch(er){ fail(er,"Could not download the report."); }
+ });
+ $("content").addEventListener("input",e=>{if(e.target.id==="actQ") renderActivity();});
  Object.keys(ENT).forEach(wire); wireAdmissions(); wireNews(); wireSettings();
  ["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,bump,{passive:true})); bump();
  $("loading").style.display="none"; $("app").style.display="block";
