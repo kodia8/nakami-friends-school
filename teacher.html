@@ -9,8 +9,8 @@
 </style>
 </head>
 <body>
-<header><div><h1>NAKAMI FRIENDS SENIOR SCHOOL</h1><p>Teacher workspace · Revision Centre</p></div><div class="top-actions"><span id="teacherEmail" style="font-size:12px"></span><button class="btn gray" id="logout">Sign out</button></div></header>
-<main class="wrap">
+<header><div><h1>NAKAMI FRIENDS SENIOR SCHOOL</h1><p>Teacher workspace · Revision Centre</p></div><div class="top-actions"><span id="teacherEmail" style="font-size:12px"></span><button class="btn gray" id="teacherNoticeBell" type="button" aria-label="Open notifications">Notifications <span id="teacherNoticeCount">0</span></button><button class="btn gray" id="logout">Sign out</button></div></header>
+<main class="wrap">\n <section class="panel" id="teacherNotifications"><h2>School notifications</h2><p class="muted">Official updates published by the school Super Admin.</p><div id="teacherNoticeList"><p class="muted">Loading notifications...</p></div></section>
  <section class="welcome"><h2 id="greeting">Teacher Dashboard</h2><p class="muted">Upload revision materials for your assigned subjects and grades. You can manage only materials uploaded from your account.</p><p class="muted" id="assignments"></p></section>
  <section class="stats"><div class="stat"><small>Your materials</small><strong id="totalCount">—</strong></div><div class="stat"><small>Published</small><strong id="publishedCount">—</strong></div><div class="stat"><small>Drafts</small><strong id="draftCount">—</strong></div></section>
  <section class="panel"><h2>Upload revision material</h2><p class="muted">PDF files only · Maximum 20 MB. Choose only a subject and grade assigned to your account.</p>
@@ -31,7 +31,7 @@
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signOut,setPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,collection,query,where,getDocs,addDoc,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,collection,query,where,getDocs,addDoc,updateDoc,deleteDoc,serverTimestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getStorage,ref as storageRef,uploadBytes,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 const firebaseConfig={apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",authDomain:"nakami-friends-school.firebaseapp.com",projectId:"nakami-friends-school",storageBucket:"nakami-friends-school.firebasestorage.app",messagingSenderId:"643103836630",appId:"1:643103836630:web:3db8c49d3912b1600e3c77"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
@@ -53,10 +53,21 @@ function lessonMessage(s,bad){$("lessonMessage").textContent=s;$("lessonMessage"
 function renderLessons(){const q=$("lessonSearch").value.toLowerCase(),st=$("lessonFilter").value;const rows=lessonPlans.filter(x=>(!st||x.status===st)&&[x.topic,x.subject,x.grade].join(" ").toLowerCase().includes(q));$("lessonRows").innerHTML=rows.map(x=>"<tr><td>"+esc(x.lessonDate)+"</td><td>"+esc(x.subject)+"</td><td>"+esc(x.grade)+"</td><td>"+esc(x.topic)+"</td><td>"+esc(x.status)+"</td><td><button class=\"btn gray\" data-complete=\""+esc(x.id)+"\">"+(x.status==="COMPLETED"?"Reopen":"Complete")+"</button> <button class=\"btn red\" data-remove=\""+esc(x.id)+"\">Delete</button></td></tr>").join("")||"<tr><td colspan=\"6\">No lesson plans found.</td></tr>";}
 async function loadLessons(){const s=await getDocs(query(collection(db,"teacherLessonPlans"),where("teacherUid","==",me.uid)));lessonPlans=s.docs.map(d=>({id:d.id,...d.data()}));renderLessons();}
 function wireLessons(){const subjects=profile.subjects||[],grades=profile.grades||[];$("lessonSubject").innerHTML=subjects.map(x=>"<option>"+esc(x)+"</option>").join("");$("lessonGrade").innerHTML=grades.map(x=>"<option>"+esc(x)+"</option>").join("");$("lessonSearch").oninput=renderLessons;$("lessonFilter").onchange=renderLessons;$("lessonForm").onsubmit=async e=>{e.preventDefault();const b=$("saveLesson");b.disabled=true;try{await addDoc(collection(db,"teacherLessonPlans"),{teacherUid:me.uid,teacherEmail:me.email,lessonDate:$("lessonDate").value,subject:$("lessonSubject").value,grade:$("lessonGrade").value,topic:$("lessonTopic").value.trim(),duration:$("lessonDuration").value,objectives:$("lessonObjectives").value.trim(),activities:$("lessonActivities").value.trim(),status:"PLANNED",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});e.target.reset();lessonMessage("Lesson plan saved.");await loadLessons();}catch(err){console.error(err);lessonMessage("Could not save. Publish the updated Firestore rules first.",true);}finally{b.disabled=false;}};$("lessonRows").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const x=lessonPlans.find(p=>p.id===(b.dataset.complete||b.dataset.remove));if(!x)return;try{if(b.dataset.complete)await updateDoc(doc(db,"teacherLessonPlans",x.id),{status:x.status==="COMPLETED"?"PLANNED":"COMPLETED",updatedAt:serverTimestamp()});else{if(!confirm("Delete this lesson plan?"))return;await deleteDoc(doc(db,"teacherLessonPlans",x.id));}await loadLessons();lessonMessage("Lesson plan updated.");}catch(err){lessonMessage("Could not update this plan. Check Firestore rules.",true);}};}
-async function start(user){
+let teacherNoticeUnsub=null;
+function renderTeacherNotices(rows){
+ $("teacherNoticeCount").textContent=rows.length;
+ $("teacherNoticeList").innerHTML=rows.map(x=>'<article style="border:1px solid #e0e9e2;border-radius:10px;padding:14px;margin:10px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>'+esc(x.title)+'</strong><small class="muted">'+esc(x.createdAt?.toDate?x.createdAt.toDate().toLocaleString(): "Recent")+'</small></div><p style="margin-top:8px;white-space:pre-wrap">'+esc(x.message)+'</p><small class="muted">From School Super Admin</small></article>').join("")||'<p class="muted">No new school notifications.</p>';
+}
+function listenTeacherNotices(){
+ if(teacherNoticeUnsub)teacherNoticeUnsub();
+ const q=query(collection(db,"schoolNotifications"),where("audience","in",["ALL","STAFF"]),where("status","==","PUBLISHED"));
+ teacherNoticeUnsub=onSnapshot(q,s=>{const rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));renderTeacherNotices(rows);},e=>{console.error(e);$("teacherNoticeList").innerHTML='<p class="muted">Notifications could not load. Check Firestore rules.</p>';});
+ $("teacherNoticeBell").onclick=()=> $("teacherNotifications").scrollIntoView({behavior:"smooth",block:"start"});
+}
+\nasync function start(user){
  const snap=await getDoc(doc(db,"users",user.uid));profile=snap.exists()?snap.data():null;
  if(!profile||profile.role!=="STAFF"||profile.active!==true||String(profile.email||"").toLowerCase()!==String(user.email||"").toLowerCase()){await signOut(auth);location.replace("/login.html");return;}
- me=user;$("teacherEmail").textContent=user.email;$("greeting").textContent="Welcome, "+(profile.username||"Teacher");
+ me=user;$("teacherEmail").textContent=user.email;listenTeacherNotices();$("greeting").textContent="Welcome, "+(profile.username||"Teacher");
  const subjects=Array.isArray(profile.subjects)?profile.subjects:[],grades=Array.isArray(profile.grades)?profile.grades:[];
  $("assignments").textContent="Assigned subjects: "+subjects.join(", ")+" · Assigned grades: "+grades.join(", ");
  $("subject").innerHTML=subjects.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
