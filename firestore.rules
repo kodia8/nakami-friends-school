@@ -74,6 +74,7 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 120
         && request.resource.data.role in ['ADMIN', 'ACADEMIC', 'IT', 'STAFF']
+        && (isAdmin() || request.resource.data.role != 'ADMIN')
         && request.resource.data.active == true
         && request.resource.data.subjects is list
         && request.resource.data.grades is list
@@ -86,6 +87,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['role', 'active', 'username', 'subjects', 'grades', 'staffType', 'permissions'])
         && request.resource.data.role in ['ADMIN', 'ACADEMIC', 'IT', 'STAFF']
+        && (isAdmin() || (resource.data.role != 'ADMIN' && request.resource.data.role != 'ADMIN'))
         && request.resource.data.active is bool
         && (!('subjects' in request.resource.data) || request.resource.data.subjects is list)
         && (!('grades' in request.resource.data) || request.resource.data.grades is list)
