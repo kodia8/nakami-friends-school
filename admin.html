@@ -96,6 +96,33 @@ td,th{padding:13px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
 .loading-logo,.brand-mark{border:2px solid var(--gold)}.brand-mark{box-shadow:0 8px 22px #0004}.brand-mark img{background:#fff}.brand{grid-template-columns:76px 1fr;gap:12px}@media(max-width:800px){.brand{grid-template-columns:60px 1fr}.brand-mark{width:60px;height:60px}}
+
+/* Simple 2027 refresh: clearer admin workspace and more usable small screens. */
+:root{--bg:#f5f8f5;--card:#fff;--text:#203329;--muted:#64756b;--border:#e0e9e2;--soft:#f0f5f1;--navy:#214b3b;--blue:#397456}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.side{background:linear-gradient(160deg,#285a45 0%,#17372c 78%);box-shadow:5px 0 25px #17372c16}
+.brand{padding:10px 10px 22px}
+.nav{font-size:13px;padding:12px 13px}
+.nav.on{background:#397456;box-shadow:inset 3px 0 #e6b84f}
+.top{min-height:68px;padding:14px 26px;background:var(--card)}
+.top h2{font-size:18px}
+.content{padding:clamp(16px,2.5vw,30px)}
+.stat,.panel{border-radius:13px;border-color:var(--border);box-shadow:0 8px 25px #17372c09}
+.stat{border-top:3px solid #e6b84f}
+.stat h2{color:#214b3b}
+.panel{padding:clamp(16px,2vw,22px)}
+input,select,textarea{border-radius:8px;border-color:#d6e2d9;min-height:43px}
+input:focus,select:focus,textarea:focus{outline:3px solid #39745624;border-color:#397456}
+.btn{border-radius:8px;min-height:38px;padding:9px 13px}
+.btn.gold{background:#e6b84f;color:#17372c}
+.tw{border:1px solid var(--border);border-radius:9px;background:var(--card)}
+table{min-width:640px}
+th{background:#eff5f0;color:#214b3b}
+td,th{padding:12px}
+#mbox{border-radius:14px}
+@media(max-width:800px){.top{min-height:62px;padding:12px 14px}.content{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:14px}.stat h2{font-size:24px}.panel{padding:15px}.who{max-width:48%;overflow-wrap:anywhere}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat small{font-size:11px}.stat h2{font-size:21px}.top h2{font-size:16px}}
+
 </style>
 </head>
 <body>
