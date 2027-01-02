@@ -1067,21 +1067,43 @@ onSnapshot(
 );
 
 
-/* Live school gallery from administrator uploads */
+/* School gallery: restore the original repository photographs as a permanent fallback,
+   then show administrator uploads from Firestore alongside them. */
 (function(){
- const grid=document.querySelector("#gallery .gallery-grid");if(!grid)return;const category=document.getElementById("galleryCategoryFilter");let allItems=[];
- function renderGallery(){const selected=category?.value||"";const items=allItems.filter(x=>!selected||(x.category||"Campus")===selected);grid.replaceChildren();
-  if(!items.length){const empty=document.createElement("p");empty.className="sub gallery-empty";empty.textContent=allItems.length?"No photographs in this category yet.":"No photographs are currently published. Please check again later.";grid.append(empty);return;}
+ const grid=document.querySelector("#gallery .gallery-grid");if(!grid)return;
+ const category=document.getElementById("galleryCategoryFilter");
+ const localPhotos=[
+  {id:"local-computer-lab",title:"Learning in the Computer Lab",caption:"Students developing practical digital skills.",category:"Learning",imageUrl:"2025%20computer%20student.jpg",featured:true,local:true},
+  {id:"local-class-2026",title:"Class of 2026",caption:"A school community milestone.",category:"Achievements",imageUrl:"class%20of%202026.jpg.jpeg",local:true},
+  {id:"local-computer-studies-2025",title:"Computer Studies Class of 2025",caption:"Learning, collaboration and progress.",category:"Learning",imageUrl:"computer%20studies%20class%20of%202025.jpg.jpeg",local:true},
+  {id:"local-principal",title:"School Leadership",caption:"Leadership and guidance at Nakami Friends Senior School.",category:"Community",imageUrl:"principal.jpg.jpeg",local:true}
+ ];
+ let allItems=localPhotos.slice();
+ function renderGallery(){
+  const selected=category?.value||"";
+  const items=allItems.filter(x=>!selected||(x.category||"Campus")===selected);
+  grid.replaceChildren();
+  if(!items.length){const empty=document.createElement("p");empty.className="sub gallery-empty";empty.textContent="No photographs in this category yet.";grid.append(empty);return;}
   items.forEach(item=>{
    const card=document.createElement("article");card.className="gallery-card";
-   const img=document.createElement("img");img.src=item.imageUrl||"";img.alt=item.title||"School gallery photograph";img.loading="lazy";
+   const img=document.createElement("img");img.src=item.imageUrl||"";img.alt=item.title||"School gallery photograph";img.loading="lazy";img.decoding="async";
+   img.addEventListener("error",()=>{img.alt="Photograph could not be loaded";card.classList.add("gallery-image-unavailable");});
    const caption=document.createElement("div");caption.className="gallery-caption";
    const h=document.createElement("h3");h.textContent=item.title||"School photograph";
-   const p=document.createElement("p");p.textContent=item.caption||"Nakami Friends Senior School";const meta=document.createElement("p");meta.className="gallery-category";meta.textContent=item.category||"Campus";caption.append(h,meta,p);if(item.featured){const badge=document.createElement("span");badge.className="gallery-featured";badge.textContent="Featured";caption.append(badge);}card.append(img,caption);grid.append(card);
+   const p=document.createElement("p");p.textContent=item.caption||"Nakami Friends Senior School";
+   const meta=document.createElement("p");meta.className="gallery-category";meta.textContent=item.category||"Campus";
+   caption.append(h,meta,p);
+   if(item.featured){const badge=document.createElement("span");badge.className="gallery-featured";badge.textContent="Featured";caption.append(badge);}
+   card.append(img,caption);grid.append(card);
   });
  }
  category?.addEventListener("change",renderGallery);
- onSnapshot(collection(db,"gallery"),snapshot=>{allItems=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.active!==false).sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderGallery();},error=>console.warn("Live gallery unavailable:",error.code));
+ renderGallery();
+ onSnapshot(collection(db,"gallery"),snapshot=>{
+  const uploads=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.active!==false);
+  allItems=localPhotos.concat(uploads).sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  renderGallery();
+ },error=>{console.warn("Live gallery unavailable; showing repository photographs:",error.code);allItems=localPhotos.slice();renderGallery();});
 })();
 
 /* Published revision library: query published records at source, then filter locally. */
