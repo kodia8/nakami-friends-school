@@ -28,22 +28,22 @@ section{display:none}section.active{display:block}pre{white-space:pre-wrap;overf
 </style>
 </head>
 <body>
-<header><div><h1>NAKAMI FRIENDS · IT OPERATIONS</h1><p>Technical services, account support and school system operations</p></div><div class="who"><strong id="itName">IT Support</strong><br><span id="itEmail"></span><div class="actions"><button class="gray" id="signOut">Sign out</button></div></div></header>
+<header><div><h1>NAKAMI FRIENDS · IT OPERATIONS</h1><p>Technical support, account recovery and platform operations</p></div><div class="who"><strong id="itName">IT Support</strong><br><span id="itEmail"></span><div class="actions"><button class="gray" id="signOut">Sign out</button></div></div></header>
 <main>
 <nav>
 <button class="active" data-tab="overview">Overview</button>
-<button data-tab="tickets">Support tickets</button>
-<button data-tab="accounts">Account assistance</button>
-<button data-tab="diagnostics">System diagnostics</button>
+<button data-tab="tickets">Help desk & service requests</button>
+<button data-tab="accounts">User access support</button>
+<button data-tab="diagnostics">System health checks</button>
 </nav>
 <div id="message" role="status"></div>
 <section id="overview" class="active">
-<h2>IT service overview</h2><p class="muted">Manage technical requests, help staff regain account access, and run basic portal checks.</p>
+<h2>IT service centre</h2><p class="muted">Dedicated technical workspace for IT Support: resolve staff technical requests, assist with account access, check portal availability and maintain a clear service record. School admissions, student records and academic administration remain in the Administrator dashboard.</p>
 <div class="stats" id="stats"></div>
 <div class="grid">
-<div class="panel"><h2>Ticket management</h2><p class="muted">Review incoming school IT issues, update progress and record resolution notes.</p><button data-open="tickets">Open support desk</button></div>
-<div class="panel"><h2>Account assistance</h2><p class="muted">Find staff profiles and send secure Firebase password-reset emails. Passwords are never visible here.</p><button data-open="accounts">Open account support</button></div>
-<div class="panel"><h2>System diagnostics</h2><p class="muted">Check browser connectivity, secure connection and access to the school IT ticket service.</p><button data-open="diagnostics">Run system checks</button></div>
+<div class="panel"><h2>Help desk & incident management</h2><p class="muted">Review technical incidents involving devices, connectivity, school email, printing, data access and the school website. Track priority, progress and resolution notes.</p><button data-open="tickets">Open support desk</button></div>
+<div class="panel"><h2>User access & account recovery</h2><p class="muted">Find staff accounts, check role and active status, and send secure password-reset links. Existing passwords and recovery codes are never displayed.</p><button data-open="accounts">Open account support</button></div>
+<div class="panel"><h2>System health checks</h2><p class="muted">Run basic checks for browser connectivity, HTTPS and access to the school IT ticket service. Record findings before escalating outages.</p><button data-open="diagnostics">Run system checks</button></div>
 </div>
 </section>
 <section id="tickets">
