@@ -1,0 +1,252 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userExists() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function userData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function activeUser() {
+      return userExists() && userData().active == true;
+    }
+
+    function hasRole(role) {
+      return activeUser() && userData().role == role;
+    }
+
+    function isAdmin()    { return hasRole('ADMIN'); }
+    function isAcademic() { return hasRole('ACADEMIC'); }
+    function isIT()       { return hasRole('IT'); }
+    function isStaff()    { return hasRole('STAFF'); }
+
+    function isSchoolManager() {
+      return isAdmin() || isAcademic();
+    }
+
+    function assignedSubject(subject) {
+      return userData().subjects is list
+        && subject in userData().subjects;
+    }
+
+    function assignedGrade(grade) {
+      return userData().grades is list
+        && grade in userData().grades;
+    }
+
+    function validPublicStatus(status) {
+      return status in ['PUBLISHED', 'DRAFT'];
+    }
+
+    // User profiles: users are provisioned in Firebase Authentication.
+    // Only admins can assign roles, activate accounts or change assignments.
+    match /users/{userId} {
+      allow get: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create, delete: if false;
+
+      allow update: if (
+        isAdmin()
+        && request.auth.uid != userId
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['role', 'active', 'username', 'subjects', 'grades', 'staffType', 'permissions'])
+        && request.resource.data.role in ['ADMIN', 'ACADEMIC', 'IT', 'STAFF']
+        && request.resource.data.active is bool
+        && (!('subjects' in request.resource.data) || request.resource.data.subjects is list)
+        && (!('grades' in request.resource.data) || request.resource.data.grades is list)
+      ) || (
+        signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['username'])
+        && request.resource.data.username is string
+        && request.resource.data.username.size() >= 3
+        && request.resource.data.username.size() <= 30
+      );
+    }
+
+    // Private admission applications. Public visitors may submit only.
+    match /admissions/{applicationId} {
+      allow create: if request.resource.data.keys().hasOnly([
+          'studentName', 'dob', 'gender', 'previousSchool', 'lastClass',
+          'applyingGrade', 'parentName', 'phone', 'email', 'location',
+          'message', 'referenceNumber', 'status', 'adminMessage',
+          'reportingDate', 'adminNotes', 'submittedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'studentName', 'dob', 'gender', 'previousSchool', 'lastClass',
+          'applyingGrade', 'parentName', 'phone', 'email', 'location',
+          'message', 'referenceNumber', 'status', 'adminMessage',
+          'reportingDate', 'adminNotes', 'submittedAt'
+        ])
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() >= 2
+        && request.resource.data.studentName.size() <= 100
+        && request.resource.data.parentName is string
+        && request.resource.data.parentName.size() >= 2
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 25
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.referenceNumber is string
+        && request.resource.data.referenceNumber.matches('^[A-HJ-NP-Z2-9]{8}$')
+        && request.resource.data.status == 'PENDING'
+        && request.resource.data.adminMessage == ''
+        && request.resource.data.adminNotes == ''
+        && request.resource.data.reportingDate == '';
+      allow get, list, update, delete: if isAdmin();
+    }
+
+    // Public tracking contains no applicant contact details.
+    match /admissionTracking/{reference} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.resource.data.keys().hasOnly([
+          'referenceNumber', 'status', 'adminMessage',
+          'reportingDate', 'submittedAt', 'updatedAt'
+        ])
+        && request.resource.data.referenceNumber == reference
+        && reference.matches('^[A-HJ-NP-Z2-9]{8}$')
+        && request.resource.data.status == 'PENDING'
+        && request.resource.data.adminMessage == ''
+        && request.resource.data.reportingDate == '';
+      allow update, delete: if isAdmin();
+    }
+
+    // Public enquiry form: write-only for visitors; private to school staff.
+    match /publicInquiries/{inquiryId} {
+      allow create: if request.resource.data.keys().hasOnly([
+          'name', 'email', 'phone', 'subject', 'message',
+          'status', 'isRead', 'emailStatus', 'source', 'createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 25
+        && request.resource.data.subject is string
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.status == 'NEW'
+        && request.resource.data.isRead == false
+        && request.resource.data.source == 'public-website';
+      allow read, update, delete: if isAdmin() || isAcademic();
+    }
+
+    // Public school content. Public queries must filter to the public status.
+    match /announcements/{itemId} {
+      allow get, list: if resource.data.status == 'PUBLISHED'
+        || isAdmin() || isAcademic();
+      allow create, update, delete: if isAdmin() || isAcademic();
+    }
+
+    match /gallery/{itemId} {
+      allow get, list: if resource.data.active == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /revisionMaterials/{materialId} {
+      allow get, list: if resource.data.status == 'PUBLISHED'
+        || isAdmin()
+        || (isStaff() && resource.data.createdByUid == request.auth.uid);
+
+      // Teachers can publish their own materials immediately, but only
+      // for subjects and grades explicitly assigned by an administrator.
+      allow create: if isAdmin() || (
+        isStaff()
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.createdBy == request.auth.token.email
+        && assignedSubject(request.resource.data.subject)
+        && assignedGrade(request.resource.data.grade)
+        && validPublicStatus(request.resource.data.status)
+        && request.resource.data.keys().hasOnly([
+          'title', 'subject', 'grade', 'term', 'type', 'description',
+          'downloadUrl', 'storagePath', 'fileName', 'fileSize', 'status',
+          'createdAt', 'createdBy', 'createdByUid', 'updatedAt',
+          'updatedBy', 'updatedByUid'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2
+        && request.resource.data.title.size() <= 150
+        && request.resource.data.fileSize is number
+        && request.resource.data.fileSize > 0
+        && request.resource.data.fileSize <= 20971520
+      );
+
+      allow update: if isAdmin() || (
+        isStaff()
+        && resource.data.createdByUid == request.auth.uid
+        && request.resource.data.createdByUid == resource.data.createdByUid
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.subject == resource.data.subject
+        && request.resource.data.grade == resource.data.grade
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['title', 'term', 'type', 'description', 'status', 'updatedAt', 'updatedBy', 'updatedByUid'])
+        && validPublicStatus(request.resource.data.status)
+      );
+
+      allow delete: if isAdmin() || (
+        isStaff() && resource.data.createdByUid == request.auth.uid
+      );
+    }
+
+    match /schoolEvents/{eventId} {
+      allow get, list: if resource.data.status == 'PUBLISHED' || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // School records and operational data are not public.
+    match /students/{id} {
+      allow read, write: if isAdmin() || isAcademic();
+    }
+    match /teachers/{id} {
+      allow read, write: if isAdmin() || isAcademic();
+    }
+    match /classes/{id} {
+      allow read, write: if isAdmin() || isAcademic();
+    }
+    match /departments/{id} {
+      allow read, write: if isAdmin() || isAcademic();
+    }
+
+    match /siteContent/{documentId} {
+      allow get: if documentId == 'homepage' || isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /schoolSettings/{documentId} {
+      allow get: if documentId == 'main' || isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /schoolMail/{messageId} {
+      allow read, write: if isAdmin();
+    }
+    match /activityLogs/{logId} {
+      allow read, write: if isAdmin();
+    }
+    match /adminTasks/{taskId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Deny every collection not explicitly listed above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
