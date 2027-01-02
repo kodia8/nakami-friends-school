@@ -124,7 +124,8 @@ td,th{padding:13px}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import { getAuth, onAuthStateChanged, setPersistence, browserSessionPersistence, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, getDocs, collection, addDoc, updateDoc, setDoc, deleteDoc, query, where, limit, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, getDocs, collection, addDoc, updateDoc, setDoc, deleteDoc, query, where, limit, orderBy, onSnapshot, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 const cfg = {apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",authDomain:"nakami-friends-school.firebaseapp.com",projectId:"nakami-friends-school",storageBucket:"nakami-friends-school.firebasestorage.app",messagingSenderId:"643103836630",appId:"1:643103836630:web:3db8c49d3912b1600e3c77",measurementId:"G-TZNVT0EFQ0"};
 const RECAPTCHA_SITE_KEY = "PASTE_RECAPTCHA_V3_SITE_KEY"; // public key; leave as is to skip App Check
@@ -132,7 +133,7 @@ const IDLE_MIN = 15;
 
 const app = initializeApp(cfg);
 if(!RECAPTCHA_SITE_KEY.startsWith("PASTE_")) initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});
-const auth = getAuth(app), db = getFirestore(app);
+const auth = getAuth(app), db = getFirestore(app), storage = getStorage(app);
 const $ = id => document.getElementById(id);
 const GRADES = ["Grade 10","Grade 11","Grade 12"], PHONE = /^[+0-9 ()-]{7,25}$/, EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 let me = null, started = false, sel = null; const R = {};
@@ -200,7 +201,7 @@ const ENT = {
   fields:[{k:"name",l:"Department name",req:1,max:80},{k:"head",l:"Head of department",max:100},{k:"description",l:"Description",max:200}]}
 };
 
-const SECTIONS = [["overview","Overview"],["admissions","Admissions"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["departments","Departments"],["announcements","Announcements"],["reports","Reports"],["settings","Settings"]];
+const SECTIONS = [["overview","Overview"],["admissions","Admissions"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["departments","Departments"],["announcements","Announcements"],["gallery","Gallery manager"],["events","Events calendar"],["contentEditor","Website content"],["notifications","Admin notifications"],["audit","Audit history"],["reports","Reports"],["settings","Settings"]];
 
 function buildUI(){
  $("nav").innerHTML = SECTIONS.map(([id,l],i)=>`<button class="nav${i?"":" on"}" data-s="${id}">${l}</button>`).join("");
@@ -214,7 +215,7 @@ function buildUI(){
  $("content").innerHTML = `
  <section class="sec on" id="overview"><h1>Administration Overview</h1><p class="sub">A central view of school records, admissions and recent administrative work.</p>
   <div class="stats" id="stats"></div>
-  <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h3 style="margin-bottom:4px">Quick actions</h3><p class="sub" style="margin:0">Open a frequently used administration area.</p></div></div><div class="row" style="margin-top:12px"><button class="btn" data-go="admissions">Review admissions</button><button class="btn" data-go="students">Manage students</button><button class="btn" data-go="teachers">Manage teachers</button><button class="btn" data-go="announcements">Publish announcement</button><button class="btn gray" data-go="reports">Open reports</button><button class="btn gray" data-go="settings">Portal settings</button></div></div>
+  <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h3 style="margin-bottom:4px">Quick actions</h3><p class="sub" style="margin:0">Open a frequently used administration area.</p></div></div><div class="row" style="margin-top:12px"><button class="btn" data-go="admissions">Review admissions</button><button class="btn" data-go="students">Manage students</button><button class="btn" data-go="teachers">Manage teachers</button><button class="btn" data-go="announcements">Publish announcement</button><button class="btn gray" data-go="reports">Open reports</button><button class="btn gray" data-go="settings">Portal settings</button><button class="btn" data-go="gallery">Manage gallery</button><button class="btn" data-go="events">School calendar</button><button class="btn" data-go="notifications">View alerts</button></div></div>
   <div class="two"><div class="panel"><h3>Admissions by status</h3><div id="chA"></div></div><div class="panel"><h3>Students per grade</h3><div id="chS"></div></div></div>
   <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Recent activity</h3><div class="row" style="margin:0"><input id="actQ" aria-label="Search activity log" placeholder="Search activity or administrator" style="width:min(260px,100%)"><button class="btn gray" id="actRefresh">Refresh</button><button class="btn green" id="actExport">Export activity</button></div></div><div class="tw" style="margin-top:12px"><table><thead><tr><th>Activity</th><th>User</th><th>Date</th></tr></thead><tbody id="act"></tbody></table></div><p class="sub" id="actCount" style="margin:10px 0 0"></p></div></section>
  <section class="sec" id="admissions"><h1>Admissions Management</h1><p class="sub">Review applications and manage decisions.</p>
@@ -238,6 +239,16 @@ function buildUI(){
    <div class="f" style="margin-top:12px"><label for="nB">Details *</label><textarea id="nB" required maxlength="3000"></textarea></div>
    <div class="row"><button class="btn green">Save announcement</button></div></form></div>
   <div class="panel"><div class="grid"><div class="f"><label for="nQ">Search announcements</label><input id="nQ" type="search" placeholder="Search title or details"></div><div class="f"><label for="nFilterCategory">Category</label><select id="nFilterCategory"><option value="">All categories</option><option>General</option><option>Admissions</option><option>Academic</option><option>Events</option><option>Notice</option></select></div><div class="f"><label for="nFilterStatus">Status</label><select id="nFilterStatus"><option value="">All statuses</option><option>PUBLISHED</option><option>DRAFT</option><option>SCHEDULED</option></select></div></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Publish date</th><th>Action</th></tr></thead><tbody id="nT2"></tbody></table></div><p class="sub" id="nCount" style="margin:10px 0 0"></p></div></section>
+ <section class="sec" id="gallery"><h1>School Gallery Manager</h1><p class="sub">Upload and manage photographs shown in the public school gallery. Use school-approved images and obtain permission before publishing identifiable learners.</p>
+  <div class="panel"><form id="galleryForm"><div class="grid"><div class="f"><label for="gTitle">Photo title *</label><input id="gTitle" required maxlength="100"></div><div class="f"><label for="gCaption">Caption</label><input id="gCaption" maxlength="180"></div><div class="f"><label for="gImage">Choose image (JPG, PNG or WebP; max 5 MB) *</label><input id="gImage" type="file" accept="image/jpeg,image/png,image/webp" required></div></div><div class="row"><button class="btn green" id="gUpload">Upload photo</button><button type="button" class="btn gray" id="gRefresh">Refresh gallery</button></div><p class="sub" id="gStatus" style="margin:10px 0 0"></p></form></div>
+  <div class="panel"><h3>Published gallery photos</h3><div id="galleryAdminList" class="grid"><p class="empty">Loading photos...</p></div></div></section>
+ <section class="sec" id="events"><h1>Events Calendar</h1><p class="sub">Create, edit, publish and archive official school events.</p>
+  <div class="panel"><form id="eventForm"><input id="eventId" type="hidden"><div class="grid"><div class="f"><label for="eventTitle">Event title *</label><input id="eventTitle" required maxlength="120"></div><div class="f"><label for="eventDate">Date *</label><input id="eventDate" type="date" required></div><div class="f"><label for="eventTime">Time</label><input id="eventTime" type="time"></div><div class="f"><label for="eventLocation">Location</label><input id="eventLocation" maxlength="120"></div><div class="f"><label for="eventStatus">Visibility</label><select id="eventStatus"><option value="PUBLISHED">Published</option><option value="DRAFT">Draft</option></select></div></div><div class="f" style="margin-top:12px"><label for="eventDescription">Description *</label><textarea id="eventDescription" required maxlength="2000"></textarea></div><div class="row"><button class="btn green">Save event</button><button class="btn gray" type="button" id="eventReset">Clear form</button></div></form></div>
+  <div class="panel"><div class="grid"><div class="f"><label for="eventSearch">Search events</label><input id="eventSearch" type="search" placeholder="Search title, date or location"></div><div class="f"><label for="eventFilter">Filter</label><select id="eventFilter"><option value="">All events</option><option>PUBLISHED</option><option>DRAFT</option></select></div></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Event</th><th>Date</th><th>Time</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody id="eventRows"></tbody></table></div></div></section>
+ <section class="sec" id="contentEditor"><h1>Website Content Editor</h1><p class="sub">Update selected homepage wording without changing website code. Changes are published to the public homepage.</p>
+  <div class="panel"><form id="contentForm"><div class="f"><label for="homeHeroTitle">Homepage main heading</label><input id="homeHeroTitle" maxlength="140"></div><div class="f" style="margin-top:12px"><label for="homeHeroText">Homepage introduction</label><textarea id="homeHeroText" maxlength="600"></textarea></div><div class="f" style="margin-top:12px"><label for="homeAboutTitle">About section heading</label><input id="homeAboutTitle" maxlength="120"></div><div class="f" style="margin-top:12px"><label for="homeAboutText">About section text</label><textarea id="homeAboutText" maxlength="1500"></textarea></div><div class="row"><button class="btn green">Save homepage content</button><button class="btn gray" type="button" id="contentReload">Reload saved content</button></div></form></div><div class="note">Only the four text fields above are editable here. School identity, contact details and admission information remain in their existing sections.</div></section>
+ <section class="sec" id="notifications"><h1>Admin Notifications</h1><p class="sub">Live alerts for new admission submissions and important administrative updates.</p><div class="stats" id="notificationStats"></div><div class="panel"><div class="row"><button class="btn gray" id="notificationRefresh">Refresh alerts</button><button class="btn" data-go="admissions">Open admissions</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Alert</th><th>Details</th><th>Date</th><th>Action</th></tr></thead><tbody id="notificationRows"></tbody></table></div></div></section>
+ <section class="sec" id="audit"><h1>Administrator Audit History</h1><p class="sub">Review recorded administrative actions. Entries are displayed newest first.</p><div class="panel"><div class="grid"><div class="f"><label for="auditSearch">Search history</label><input id="auditSearch" type="search" placeholder="Search action or administrator"></div><div class="f"><label for="auditLimit">Entries</label><select id="auditLimit"><option value="30">Latest 30</option><option value="100">Latest 100</option><option value="250">Latest 250</option></select></div></div><div class="row"><button class="btn gray" id="auditRefresh">Refresh history</button><button class="btn green" id="auditExport">Export history</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Action</th><th>Administrator</th><th>Date</th></tr></thead><tbody id="auditRows"></tbody></table></div><p class="sub" id="auditCount" style="margin:10px 0 0"></p></div></section>
  <section class="sec" id="reports"><h1>School Reports</h1><p class="sub">CSV files contain personal data. Store them securely and delete them when no longer needed.</p>
   <div class="panel"><div class="row" style="margin:0">${["students","teachers","admissions","classes","departments","announcements","activityLogs"].map(n=>`<button class="btn" data-csv="${n}">${n}</button>`).join("")}</div></div></section>
  <section class="sec" id="settings"><h1>Settings</h1><p class="sub">Administrator profile and school information.</p>
@@ -398,6 +409,109 @@ function wireNews(){
  };
 }
 
+
+/* ---------- gallery manager ---------- */
+async function galleryLoad(){
+ try{
+  R.gallery=await getAll("gallery");
+  const rows=R.gallery.filter(x=>x.active!==false).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  $("galleryAdminList").innerHTML=rows.map(x=>`<article class="panel"><img src="${esc(x.imageUrl)}" alt="${esc(x.title)}" style="width:100%;height:150px;object-fit:cover;border-radius:8px"><h3 style="margin-top:10px">${esc(x.title)}</h3><p class="sub">${esc(x.caption||"")}</p><div class="row"><button class="btn gray" data-gallery-edit="${esc(x.id)}">Edit details</button><button class="btn red" data-gallery-delete="${esc(x.id)}">Remove</button></div></article>`).join("")||'<p class="empty">No gallery photos have been uploaded yet.</p>';
+ }catch(e){fail(e,"Could not load gallery. Check Firestore permissions.");}
+}
+function wireGallery(){
+ $("gRefresh").onclick=galleryLoad;
+ $("galleryForm").onsubmit=async ev=>{
+  ev.preventDefault();const file=$("gImage").files[0],title=$("gTitle").value.trim(),caption=$("gCaption").value.trim();
+  if(!file)return toast("Choose a photo first.",true);
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)return toast("Use a JPG, PNG or WebP image under 5 MB.",true);
+  const b=$("gUpload");b.disabled=true;$("gStatus").textContent="Uploading photo securely...";
+  try{
+   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"-").slice(-80),path="school-gallery/"+Date.now()+"-"+safeName,rr=storageRef(storage,path);
+   await uploadBytes(rr,file,{contentType:file.type});const imageUrl=await getDownloadURL(rr);
+   await addDoc(collection(db,"gallery"),{title,caption,imageUrl,storagePath:path,active:true,createdAt:serverTimestamp(),createdBy:me.email});
+   await log("Uploaded gallery photo: "+title);ev.target.reset();$("gStatus").textContent="Upload complete.";toast("Gallery photo published.");await galleryLoad();
+  }catch(e){fail(e,"Photo upload failed. Firebase Storage permissions or setup may need attention.");$("gStatus").textContent="Upload failed. No gallery record was published.";}
+  finally{b.disabled=false;}
+ };
+ $("galleryAdminList").onclick=async ev=>{
+  const b=ev.target.closest("button");if(!b)return;const item=(R.gallery||[]).find(x=>x.id===(b.dataset.galleryEdit||b.dataset.galleryDelete));if(!item)return;
+  try{
+   if(b.dataset.galleryEdit){const v=await ask({title:"Edit gallery photo",fields:[{k:"title",l:"Title",req:1,max:100},{k:"caption",l:"Caption",max:180}],data:{title:item.title||"",caption:item.caption||""},ok:"Save"});if(!v)return;await updateDoc(doc(db,"gallery",item.id),{title:v.title.trim(),caption:v.caption.trim(),updatedAt:serverTimestamp()});await log("Edited gallery photo: "+v.title.trim());}
+   else{if(!await ask({title:"Remove this gallery photo?",message:"This removes it from the public gallery and attempts to delete the stored image.",ok:"Remove",danger:1}))return;await deleteDoc(doc(db,"gallery",item.id));if(item.storagePath){try{await deleteObject(storageRef(storage,item.storagePath));}catch(err){console.warn("Storage cleanup:",err.code);}}await log("Removed gallery photo: "+item.title);}
+   await galleryLoad();toast("Gallery updated.");
+  }catch(e){fail(e,"Could not update the gallery photo.");}
+ };
+}
+
+/* ---------- events calendar ---------- */
+async function eventsLoad(){
+ try{R.events=await getAll("schoolEvents");eventsRender();}
+ catch(e){fail(e,"Could not load school events.");}
+}
+function eventsRender(){
+ const q=($("eventSearch")?.value||"").toLowerCase(),f=$("eventFilter")?.value||"";
+ const rows=(R.events||[]).filter(x=>(!f||x.status===f)&&[x.title,x.date,x.location,x.description].join(" ").toLowerCase().includes(q)).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+ $("eventRows").innerHTML=rows.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.date)}</td><td>${esc(x.time||"")}</td><td>${esc(x.location||"")}</td><td><span class="tag ${esc(x.status)}">${esc(x.status)}</span></td><td><button class="btn gray" data-event-edit="${esc(x.id)}">Edit</button><button class="btn red" data-event-delete="${esc(x.id)}">Delete</button></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No matching events.</td></tr>';
+}
+function wireEvents(){
+ $("eventSearch").oninput=eventsRender;$("eventFilter").onchange=eventsRender;
+ $("eventReset").onclick=()=>$("eventForm").reset();
+ $("eventForm").onsubmit=async ev=>{
+  ev.preventDefault();const id=$("eventId").value,data={title:$("eventTitle").value.trim(),date:$("eventDate").value,time:$("eventTime").value,location:$("eventLocation").value.trim(),status:$("eventStatus").value,description:$("eventDescription").value.trim(),updatedAt:serverTimestamp(),updatedBy:me.email};
+  try{if(id){await updateDoc(doc(db,"schoolEvents",id),data);await log("Updated school event: "+data.title);}else{await addDoc(collection(db,"schoolEvents"),{...data,createdAt:serverTimestamp(),createdBy:me.email});await log("Created school event: "+data.title);}ev.target.reset();$("eventId").value="";await eventsLoad();toast("Event saved.");}
+  catch(e){fail(e,"Could not save the event.");}
+ };
+ $("eventRows").onclick=async ev=>{
+  const b=ev.target.closest("button");if(!b)return;const item=(R.events||[]).find(x=>x.id===(b.dataset.eventEdit||b.dataset.eventDelete));if(!item)return;
+  try{if(b.dataset.eventEdit){$("eventId").value=item.id;$("eventTitle").value=item.title||"";$("eventDate").value=item.date||"";$("eventTime").value=item.time||"";$("eventLocation").value=item.location||"";$("eventStatus").value=item.status||"DRAFT";$("eventDescription").value=item.description||"";$("eventForm").scrollIntoView({behavior:"smooth"});}
+  else{if(!await ask({title:"Delete this event?",message:item.title,ok:"Delete",danger:1}))return;await deleteDoc(doc(db,"schoolEvents",item.id));await log("Deleted school event: "+item.title);await eventsLoad();toast("Event deleted.");}}
+  catch(e){fail(e,"Could not update the event.");}
+ };
+}
+
+/* ---------- homepage content editor ---------- */
+const defaultHomeContent={heroTitle:"A Place to Learn, Grow and Prepare for Tomorrow",heroText:"At Nakami Friends Senior School, learning is built on curiosity, responsibility and the belief that every learner can make progress.",aboutTitle:"A School Community with Purpose",aboutText:"Nakami Friends Senior School brings learners and teachers together in a supportive environment focused on learning, character and preparation for the future."};
+async function contentLoad(){
+ try{const snap=await getDoc(doc(db,"siteContent","homepage")),d=snap.exists()?snap.data():defaultHomeContent;$("homeHeroTitle").value=d.heroTitle||defaultHomeContent.heroTitle;$("homeHeroText").value=d.heroText||defaultHomeContent.heroText;$("homeAboutTitle").value=d.aboutTitle||defaultHomeContent.aboutTitle;$("homeAboutText").value=d.aboutText||defaultHomeContent.aboutText;}
+ catch(e){fail(e,"Could not load homepage content.");}
+}
+function wireContentEditor(){
+ $("contentReload").onclick=contentLoad;
+ $("contentForm").onsubmit=async ev=>{ev.preventDefault();const data={heroTitle:$("homeHeroTitle").value.trim(),heroText:$("homeHeroText").value.trim(),aboutTitle:$("homeAboutTitle").value.trim(),aboutText:$("homeAboutText").value.trim(),updatedAt:serverTimestamp(),updatedBy:me.email};if(Object.values(data).some((v,i)=>i<4&&!v))return toast("Please complete all four content fields.",true);
+ try{await setDoc(doc(db,"siteContent","homepage"),data,{merge:true});await log("Updated public homepage content");toast("Homepage content saved.");}catch(e){fail(e,"Could not save homepage content.");}
+ };
+}
+
+/* ---------- admin notifications ---------- */
+async function notificationsLoad(){
+ try{
+  const apps=await getAll("admissions"),logs=await getAll("activityLogs");
+  const pending=apps.filter(x=>x.status==="PENDING").length,newest=apps.sort((a,b)=>(b.submittedAt?.seconds||b.createdAt?.seconds||0)-(a.submittedAt?.seconds||a.createdAt?.seconds||0)).slice(0,12);
+  $("notificationStats").innerHTML=`<div class="stat"><small>Pending admissions</small><h2>${pending}</h2></div><div class="stat"><small>Total applications</small><h2>${apps.length}</h2></div><div class="stat"><small>Recent admin updates</small><h2>${logs.length}</h2></div>`;
+  $("notificationRows").innerHTML=newest.map(x=>`<tr><td>Admission received</td><td>${esc(x.studentName)} · ${esc(x.referenceNumber)} · ${esc(x.applyingGrade)}</td><td>${esc(dt(x.submittedAt||x.createdAt))}</td><td><button class="btn" data-notice-admission="${esc(x.id)}">Review</button></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No admission notifications.</td></tr>';
+ }catch(e){fail(e,"Could not load notifications.");}
+}
+function wireNotifications(){
+ $("notificationRefresh").onclick=notificationsLoad;
+ $("notificationRows").onclick=ev=>{const b=ev.target.closest("[data-notice-admission]");if(!b)return;show("admissions");const row=(R.admissions||[]).find(x=>x.id===b.dataset.noticeAdmission);if(row){const view=document.querySelector(`#aT button[data-v="${CSS.escape(row.id)}"]`);view?.click();}};
+ let first=true;
+ try{onSnapshot(query(collection(db,"admissions"),where("status","==","PENDING")),snap=>{if(!first){toast("New or updated pending admission received.");notificationsLoad();}first=false;},e=>console.warn("Admission notification listener:",e.code));}catch(e){console.warn(e);}
+}
+
+/* ---------- audit history ---------- */
+async function auditLoad(){
+ try{R.auditLogs=await getAll("activityLogs");R.auditLogs.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));auditRender();}
+ catch(e){fail(e,"Could not load audit history.");}
+}
+function auditRender(){
+ const q=($("auditSearch")?.value||"").toLowerCase(),limitCount=Number($("auditLimit")?.value||30),rows=(R.auditLogs||[]).filter(x=>[x.activity,x.user].join(" ").toLowerCase().includes(q)).slice(0,limitCount);
+ $("auditRows").innerHTML=rows.map(x=>`<tr><td>${esc(x.activity)}</td><td>${esc(x.user)}</td><td>${esc(dt(x.createdAt))}</td></tr>`).join("")||'<tr><td colspan="3" class="empty">No audit entries found.</td></tr>';
+ $("auditCount").textContent="Showing "+rows.length+" entries";
+}
+function wireAudit(){
+ $("auditSearch").oninput=auditRender;$("auditLimit").onchange=auditRender;$("auditRefresh").onclick=auditLoad;$("auditExport").onclick=()=>csv("nakami-audit-history.csv",R.auditLogs||[]);
+}
+
 /* ---------- settings ---------- */
 async function sLoad(){
  try{
@@ -439,10 +553,10 @@ async function start(user){
   try{ csv(b.dataset.csv+"-report.csv", await getAll(b.dataset.csv)); }catch(er){ fail(er,"Could not download the report."); }
  });
  $("content").addEventListener("input",e=>{if(e.target.id==="actQ") renderActivity();});
- Object.keys(ENT).forEach(wire); wireAdmissions(); wireNews(); wireSettings();
+ Object.keys(ENT).forEach(wire); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireEvents(); wireContentEditor(); wireNotifications(); wireAudit();
  ["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,bump,{passive:true})); bump();
  $("loading").style.display="none"; $("app").style.display="block";
- await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),aLoad(),nLoad(),sLoad()]);
+ await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),aLoad(),nLoad(),sLoad(),galleryLoad(),eventsLoad(),contentLoad(),notificationsLoad(),auditLoad()]);
  rebuildClassForm(); overview();
 }
 
