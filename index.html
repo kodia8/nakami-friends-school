@@ -515,13 +515,9 @@ footer{background:#17372c}
 <section class="section section-light" id="gallery">
  <div class="container">
   <div class="section-heading"><span class="eyebrow">SCHOOL GALLERY</span><h2>Life at Nakami Friends</h2><div class="gold-line"></div><p>A few moments from our school community. More photographs can be added as school activities take place.</p></div>
-  <!-- Tip: save these photos in an "images" folder in your site. Each image falls back to the GitHub copy if the local file is missing. -->
-  <div class="gallery-grid">
-   <div class="gallery-card"><img src="images/principal.jpg" data-fallback="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/principal.jpg.jpeg" alt="Mr Samuel Oriyo, School Principal" loading="lazy"><div class="gallery-caption"><h3>Mr Samuel Oriyo</h3><p>School Principal</p></div></div>
-   <div class="gallery-card"><img src="images/class-of-2026.jpg" data-fallback="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/class%20of%202026.jpg.jpeg" alt="Class of 2026" loading="lazy"><div class="gallery-caption"><h3>Class of 2026</h3><p>School community</p></div></div>
-   <div class="gallery-card"><img src="images/computer-studies-2025.jpg" data-fallback="https://raw.githubusercontent.com/kodia8/nakami-friends-school/main/computer%20studies%20class%20of%202025.jpg.jpeg" alt="Computer Studies Class of 2025" loading="lazy"><div class="gallery-caption"><h3>Computer Studies Class of 2025</h3><p>Computer studies learners</p></div></div>
-  </div>
- </div>
+  <div class="gallery-grid" aria-live="polite">
+   <p class="sub gallery-empty">School photographs will appear here when published by an administrator.</p>
+  </div> </div>
 </section>
 
 <section class="section" id="announcements">
@@ -884,8 +880,11 @@ onSnapshot(
  const grid=document.querySelector("#gallery .gallery-grid");if(!grid)return;
  onSnapshot(collection(db,"gallery"),snapshot=>{
   const items=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.active!==false).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  if(!items.length)return;
   grid.replaceChildren();
+  if(!items.length){
+   const empty=document.createElement("p");empty.className="sub gallery-empty";empty.textContent="No photographs are currently published. Please check again later.";
+   grid.append(empty);return;
+  }
   items.forEach(item=>{
    const card=document.createElement("article");card.className="gallery-card";
    const img=document.createElement("img");img.src=item.imageUrl||"";img.alt=item.title||"School gallery photograph";img.loading="lazy";
