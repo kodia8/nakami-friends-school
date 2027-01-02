@@ -177,8 +177,8 @@ form.addEventListener("submit", async event => {
 
   failures = 0;
   passwordInput.value = "";
-  showMessage("Verified. Opening your "+(role==="STAFF"?"teacher":role==="IT"?"IT support":"administrator")+" dashboard...", "green");
-  window.location.replace(role === "STAFF" ? "/teacher.html" : role === "IT" ? "/it.html" : "/admin.html");
+  showMessage("Verified. Opening your "+(role==="STAFF"?"teacher":role==="IT"?"IT super administrator":"super administrator")+" dashboard...", "green");
+  window.location.replace(role === "STAFF" ? "/teacher.html" : "/admin.html");
 
  }catch(error){
   // Details go to the console for you, never to the screen.
