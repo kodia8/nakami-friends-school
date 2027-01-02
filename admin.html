@@ -201,7 +201,7 @@ const ENT = {
   fields:[{k:"name",l:"Department name",req:1,max:80},{k:"head",l:"Head of department",max:100},{k:"description",l:"Description",max:200}]}
 };
 
-const SECTIONS = [["overview","Overview"],["admissions","Admissions"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["departments","Departments"],["announcements","Announcements"],["gallery","Gallery manager"],["events","Events calendar"],["contentEditor","Website content"],["notifications","Admin notifications"],["audit","Audit history"],["reports","Reports"],["settings","Settings"]];
+const SECTIONS = [["overview","Overview"],["admissions","Admissions"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["departments","Departments"],["announcements","Announcements"],["gallery","Gallery manager"],["revision","Revision materials"],["events","Events calendar"],["contentEditor","Website content"],["notifications","Admin notifications"],["audit","Audit history"],["reports","Reports"],["settings","Settings"]];
 
 function buildUI(){
  $("nav").innerHTML = SECTIONS.map(([id,l],i)=>`<button class="nav${i?"":" on"}" data-s="${id}">${l}</button>`).join("");
@@ -242,6 +242,9 @@ function buildUI(){
  <section class="sec" id="gallery"><h1>School Gallery Manager</h1><p class="sub">Upload and manage photographs shown in the public school gallery. Use school-approved images and obtain permission before publishing identifiable learners.</p>
   <div class="panel"><form id="galleryForm"><div class="grid"><div class="f"><label for="gTitle">Photo title *</label><input id="gTitle" required maxlength="100"></div><div class="f"><label for="gCaption">Caption</label><input id="gCaption" maxlength="180"></div><div class="f"><label for="gImage">Choose image (JPG, PNG or WebP; max 5 MB) *</label><input id="gImage" type="file" accept="image/jpeg,image/png,image/webp" required></div></div><div class="row"><button class="btn green" id="gUpload">Upload photo</button><button type="button" class="btn gray" id="gRefresh">Refresh gallery</button></div><p class="sub" id="gStatus" style="margin:10px 0 0"></p></form></div>
   <div class="panel"><h3>Published gallery photos</h3><div id="galleryAdminList" class="grid"><p class="empty">Loading photos...</p></div></div></section>
+ <section class="sec" id="revision"><h1>Revision Materials Manager</h1><p class="sub">Upload PDF revision notes, past papers and study guides. Published files appear in the public Download Centre.</p>
+  <div class="panel"><form id="revisionForm"><div class="grid"><div class="f"><label for="rTitle">Material title *</label><input id="rTitle" required maxlength="140"></div><div class="f"><label for="rSubject">Subject *</label><input id="rSubject" required maxlength="80" placeholder="e.g. Mathematics"></div><div class="f"><label for="rGrade">Grade *</label><select id="rGrade" required><option value="">Select grade</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>All Grades</option></select></div><div class="f"><label for="rType">Material type</label><select id="rType"><option>Revision Notes</option><option>Past Paper</option><option>Practice Questions</option><option>Study Guide</option><option>Marking Scheme</option></select></div><div class="f"><label for="rFile">PDF file (max 20 MB) *</label><input id="rFile" type="file" accept="application/pdf,.pdf" required></div><div class="f"><label for="rStatus">Public visibility</label><select id="rStatus"><option value="PUBLISHED">Publish to website</option><option value="DRAFT">Save as draft</option></select></div></div><div class="f" style="margin-top:12px"><label for="rDescription">Description</label><textarea id="rDescription" maxlength="500" placeholder="Briefly describe what learners will find in this resource."></textarea></div><div class="row"><button class="btn green" id="rUpload">Upload revision material</button><button type="button" class="btn gray" id="rRefresh">Refresh list</button></div><p class="sub" id="rStatusText" style="margin:10px 0 0"></p></form></div>
+  <div class="panel"><h3>Uploaded revision materials</h3><div class="tw"><table><thead><tr><th>Title</th><th>Subject</th><th>Grade</th><th>Type</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="revisionRows"></tbody></table></div></div></section>
  <section class="sec" id="events"><h1>Events Calendar</h1><p class="sub">Create, edit, publish and archive official school events.</p>
   <div class="panel"><form id="eventForm"><input id="eventId" type="hidden"><div class="grid"><div class="f"><label for="eventTitle">Event title *</label><input id="eventTitle" required maxlength="120"></div><div class="f"><label for="eventDate">Date *</label><input id="eventDate" type="date" required></div><div class="f"><label for="eventTime">Time</label><input id="eventTime" type="time"></div><div class="f"><label for="eventLocation">Location</label><input id="eventLocation" maxlength="120"></div><div class="f"><label for="eventStatus">Visibility</label><select id="eventStatus"><option value="PUBLISHED">Published</option><option value="DRAFT">Draft</option></select></div></div><div class="f" style="margin-top:12px"><label for="eventDescription">Description *</label><textarea id="eventDescription" required maxlength="2000"></textarea></div><div class="row"><button class="btn green">Save event</button><button class="btn gray" type="button" id="eventReset">Clear form</button></div></form></div>
   <div class="panel"><div class="grid"><div class="f"><label for="eventSearch">Search events</label><input id="eventSearch" type="search" placeholder="Search title, date or location"></div><div class="f"><label for="eventFilter">Filter</label><select id="eventFilter"><option value="">All events</option><option>PUBLISHED</option><option>DRAFT</option></select></div></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Event</th><th>Date</th><th>Time</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody id="eventRows"></tbody></table></div></div></section>
@@ -445,6 +448,48 @@ function wireGallery(){
  };
 }
 
+/* ---------- revision material uploads ---------- */
+async function revisionLoad(){
+ try{
+  R.revisionMaterials=await getAll("revisionMaterials");
+  const rows=[...R.revisionMaterials].sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+  $("revisionRows").innerHTML=rows.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.subject)}</td><td>${esc(x.grade)}</td><td>${esc(x.type||"Revision Notes")}</td><td><span class="tag ${x.status==="PUBLISHED"?"PUBLISHED":"DRAFT"}">${esc(x.status||"DRAFT")}</span></td><td><button class="btn gray" data-revision-edit="${esc(x.id)}">Edit</button><button class="btn gray" data-revision-toggle="${esc(x.id)}">${x.status==="PUBLISHED"?"Unpublish":"Publish"}</button><button class="btn red" data-revision-delete="${esc(x.id)}">Delete</button></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No revision materials uploaded yet.</td></tr>';
+ }catch(e){fail(e,"Could not load revision materials. Check Firestore permissions.");}
+}
+function wireRevision(){
+ $("rRefresh").onclick=revisionLoad;
+ $("revisionForm").onsubmit=async ev=>{
+  ev.preventDefault();const file=$("rFile").files[0],title=$("rTitle").value.trim(),subject=$("rSubject").value.trim();
+  if(!file)return toast("Choose a PDF file first.",true);
+  if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))return toast("Only PDF revision materials are accepted.",true);
+  if(file.size>20*1024*1024)return toast("The PDF must be 20 MB or smaller.",true);
+  const btn=$("rUpload");btn.disabled=true;$("rStatusText").textContent="Uploading PDF...";
+  let path="";
+  try{
+   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"-").slice(-90);path="school-revision-materials/"+Date.now()+"-"+safeName;
+   const rr=storageRef(storage,path);await uploadBytes(rr,file,{contentType:"application/pdf"});const downloadUrl=await getDownloadURL(rr);
+   const data={title,subject,grade:$("rGrade").value,type:$("rType").value,description:$("rDescription").value.trim(),downloadUrl,storagePath:path,fileName:file.name,fileSize:file.size,status:$("rStatus").value,createdAt:serverTimestamp(),createdBy:me.email,updatedAt:serverTimestamp(),updatedBy:me.email};
+   await addDoc(collection(db,"revisionMaterials"),data);await log("Uploaded revision material: "+title);ev.target.reset();$("rStatusText").textContent="Upload complete.";toast(data.status==="PUBLISHED"?"Revision material published to the website.":"Revision material saved as draft.");await revisionLoad();
+  }catch(e){if(path){try{await deleteObject(storageRef(storage,path));}catch(cleanup){console.warn("Revision upload cleanup:",cleanup.code);}}fail(e,"Upload failed. Check Firebase Storage and Firestore permissions.");$("rStatusText").textContent="Upload failed. The file was not published.";}
+  finally{btn.disabled=false;}
+ };
+ $("revisionRows").onclick=async ev=>{
+  const b=ev.target.closest("button");if(!b)return;const id=b.dataset.revisionEdit||b.dataset.revisionToggle||b.dataset.revisionDelete,item=(R.revisionMaterials||[]).find(x=>x.id===id);if(!item)return;
+  try{
+   if(b.dataset.revisionEdit){
+    const fields=[{k:"title",l:"Title",req:1,max:140},{k:"subject",l:"Subject",req:1,max:80},{k:"grade",l:"Grade",t:"select",o:["Grade 10","Grade 11","Grade 12","All Grades"],req:1},{k:"type",l:"Material type",t:"select",o:["Revision Notes","Past Paper","Practice Questions","Study Guide","Marking Scheme"],req:1},{k:"description",l:"Description",t:"area",max:500}];
+    const v=await ask({title:"Edit revision material",fields,data:{title:item.title||"",subject:item.subject||"",grade:item.grade||"",type:item.type||"Revision Notes",description:item.description||""},ok:"Save changes"});if(!v)return;
+    await updateDoc(doc(db,"revisionMaterials",id),{...v,updatedAt:serverTimestamp(),updatedBy:me.email});await log("Edited revision material: "+v.title);
+   }else if(b.dataset.revisionToggle){
+    const status=item.status==="PUBLISHED"?"DRAFT":"PUBLISHED";await updateDoc(doc(db,"revisionMaterials",id),{status,updatedAt:serverTimestamp(),updatedBy:me.email});await log((status==="PUBLISHED"?"Published":"Unpublished")+" revision material: "+item.title);
+   }else{
+    if(!await ask({title:"Delete revision material?",message:item.title+" — this removes it from the public Download Centre.",ok:"Delete",danger:1}))return;
+    await deleteDoc(doc(db,"revisionMaterials",id));if(item.storagePath){try{await deleteObject(storageRef(storage,item.storagePath));}catch(cleanup){console.warn("Revision file cleanup:",cleanup.code);}}await log("Deleted revision material: "+item.title);
+   }
+   await revisionLoad();toast("Revision materials updated.");
+  }catch(e){fail(e,"Could not update revision material.");}
+ };
+}
 /* ---------- events calendar ---------- */
 async function eventsLoad(){
  try{R.events=await getAll("schoolEvents");eventsRender();}
@@ -555,10 +600,10 @@ async function start(user){
   try{ csv(b.dataset.csv+"-report.csv", await getAll(b.dataset.csv)); }catch(er){ fail(er,"Could not download the report."); }
  });
  $("content").addEventListener("input",e=>{if(e.target.id==="actQ") renderActivity();});
- Object.keys(ENT).forEach(wire); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireEvents(); wireContentEditor(); wireNotifications(); wireAudit();
+ Object.keys(ENT).forEach(wire); wireAdmissions(); wireNews(); wireSettings(); wireGallery(); wireRevision(); wireEvents(); wireContentEditor(); wireNotifications(); wireAudit();
  ["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,bump,{passive:true})); bump();
  $("loading").style.display="none"; $("app").style.display="block";
- await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),aLoad(),nLoad(),sLoad(),galleryLoad(),eventsLoad(),contentLoad(),notificationsLoad(),auditLoad()]);
+ await Promise.all([load("students"),load("teachers"),load("classes"),load("departments"),aLoad(),nLoad(),sLoad(),galleryLoad(),revisionLoad(),eventsLoad(),contentLoad(),notificationsLoad(),auditLoad()]);
  rebuildClassForm(); overview();
 }
 
