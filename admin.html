@@ -123,7 +123,8 @@ td,th{padding:12px}
 @media(max-width:800px){.top{min-height:62px;padding:12px 14px}.content{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:14px}.stat h2{font-size:24px}.panel{padding:15px}.who{max-width:48%;overflow-wrap:anywhere}}
 @media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat small{font-size:11px}.stat h2{font-size:21px}.top h2{font-size:16px}}
 
-.notice-bell{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:9px;padding:8px 11px;font-weight:700;margin-right:10px}.notice-bell span{display:inline-block;min-width:18px;padding:2px 5px;border-radius:20px;background:var(--green);color:#fff;font-size:11px}\n</style>
+.notice-bell{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:9px;padding:8px 11px;font-weight:700;margin-right:10px}.notice-bell span{display:inline-block;min-width:18px;padding:2px 5px;border-radius:20px;background:var(--green);color:#fff;font-size:11px}
+</style>
 </head>
 <body>
 <div id="loading"><div><img class="loading-logo" src="school-logo.jpg" alt="Official Nakami Friends Senior School crest"><h2>NAKAMI FRIENDS SENIOR SCHOOL</h2><div class="loader"></div><p>Loading administration dashboard...</p></div></div>
@@ -787,11 +788,11 @@ function wireBroadcast(){
   ev.preventDefault();const title=$("broadcastTitle").value.trim(),message=$("broadcastMessage").value.trim(),audience=$("broadcastAudience").value;
   if(title.length<3||message.length<5)return $("broadcastStatus").textContent="Enter a title and a clear message.";
   const b=$("broadcastSend");b.disabled=true;$("broadcastStatus").textContent="Publishing...";
-  try{await addDoc(collection(db,"schoolNotifications"),{title,message,audience,status:"PUBLISHED",createdAt:serverTimestamp(),createdBy:me.email,createdByUid:me.uid,createdByRole:sel?.role||"SUPER_ADMIN"});ev.target.reset();$("broadcastStatus").textContent="Notification published successfully.";await broadcastLoad();toast("School notification published.");}
+  try{await addDoc(collection(db,"schoolNotifications"),{title,message,audience,status:"PUBLISHED",createdAt:serverTimestamp(),createdBy:me.email,createdByUid:me.uid});ev.target.reset();$("broadcastStatus").textContent="Notification published successfully.";await broadcastLoad();toast("School notification published.");}
   catch(e){console.error(e);$("broadcastStatus").textContent="Could not publish. Publish the updated Firestore rules first.";toast("Notification was not published.",true);}
   finally{b.disabled=false;}
  };
- $("broadcastRows").onclick=async ev=>{const b=ev.target.closest("[data-broadcast-delete]");if(!b)return;if(!confirm("Withdraw this notification from all sites?"))return;try{await updateDoc(doc(db,"schoolNotifications",b.dataset.broadcastDelete),{status:"WITHDRAWN",withdrawnAt:serverTimestamp(),withdrawnBy:me.uid});await broadcastLoad();toast("Notification withdrawn.");}catch(e){fail(e,"Could not withdraw notification.");}};
+ $("broadcastRows").onclick=async ev=>{const b=ev.target.closest("[data-broadcast-delete]");if(!b)return;if(!confirm("Withdraw this notification from all sites?"))return;try{await deleteDoc(doc(db,"schoolNotifications",b.dataset.broadcastDelete));await broadcastLoad();toast("Notification withdrawn.");}catch(e){fail(e,"Could not withdraw notification.");}};
 }
 \n/* ---------- admin notifications ---------- */
 async function notificationsLoad(){
