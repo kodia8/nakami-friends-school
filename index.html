@@ -734,7 +734,7 @@ const $=id=>document.getElementById(id);
 (function(){
  const form=$("publicEnquiryForm");if(!form)return;
  const status=$("enquiryStatus"),button=$("enquirySubmit");
- const ENQUIRY_API="https://nakami-enquiry-api.onrender.com/api/enquiries";
+ const ENQUIRY_API="https://nakami-enquiry-api.onrender.com/api/enquiry-email";
  const emailPattern=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
  form.addEventListener("submit",async ev=>{
   ev.preventDefault();status.textContent="";
@@ -745,17 +745,23 @@ const $=id=>document.getElementById(id);
   if(!emailPattern.test(data.email)||data.email.length>120)return status.textContent="Enter a valid email address.";
   if(data.phone.length>25||data.message.length<10||data.message.length>2000||!data.subject)return status.textContent="Complete the required fields. Your message must be at least 10 characters.";
   button.disabled=true;button.textContent="SENDING...";
+  let emailSent=false;
   try{
-   const response=await fetch(ENQUIRY_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
-   const result=await response.json().catch(()=>({}));
-   if(!response.ok||!result.ok)throw new Error(result.error||"The enquiry could not be submitted.");
+   const mailResponse=await fetch(ENQUIRY_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+   const mailResult=await mailResponse.json().catch(()=>({}));
+   emailSent=mailResponse.ok&&mailResult.emailSent===true;
+  }catch(error){console.warn("Email notification unavailable:",error.message);}
+  try{
+   await addDoc(collection(db,"publicInquiries"),{name:data.name,email:data.email,phone:data.phone,subject:data.subject,message:data.message,status:"NEW",isRead:false,createdAt:serverTimestamp(),source:"public-website",emailStatus:emailSent?"SENT":"FAILED"});
    form.reset();
-   status.textContent=result.emailSent
-    ?"Thank you. Your enquiry has reached the school inbox and an email notification has been sent."
-    :"Thank you. Your enquiry has reached the school inbox. Email notifications are not fully configured yet; you may also contact nakamifriends@gmail.com.";
+   status.textContent=emailSent
+    ?"Thank you. Your enquiry has been saved in the school inbox and an email notification has been sent to the school Gmail."
+    :"Your enquiry has been saved in the school inbox. Gmail notification is not available yet; please email nakamifriends@gmail.com if your matter is urgent.";
   }catch(error){
-   console.warn("Enquiry submission failed:",error.message);
-   status.textContent=error.message||"We could not send your enquiry right now. Please email nakamifriends@gmail.com.";
+   console.warn("Enquiry inbox save failed:",error.code||error.message);
+   status.textContent=emailSent
+    ?"The email notification was sent, but the website inbox could not save your message. Please contact the school directly."
+    :"We could not submit your enquiry. Please email nakamifriends@gmail.com.";
   }finally{button.disabled=false;button.textContent="SEND ENQUIRY";}
  });
 })();
