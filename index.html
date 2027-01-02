@@ -734,7 +734,7 @@ const $=id=>document.getElementById(id);
 (function(){
  const form=$("publicEnquiryForm");if(!form)return;
  const status=$("enquiryStatus"),button=$("enquirySubmit");
- const emailPattern=/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/;
+ const emailPattern=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
  form.addEventListener("submit",async ev=>{
   ev.preventDefault();status.textContent="";
   const website=$("enquiryWebsite").value.trim();if(website)return;
