@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /fogort-pasword.html
+Disallow: /api/
+
+Sitemap: https://nakami-friends-school-zngf.onrender.com/sitemap.xml
