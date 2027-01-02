@@ -714,7 +714,7 @@ footer{background:#17372c}
 <!-- Firebase: admission tracking and live announcements -->
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,getDoc,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,collection,query,where,onSnapshot,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 
 const firebaseConfig={apiKey:"AIzaSyC3q2TmBZlbwMMdHdDPgd_mRZk0qkzIlqA",authDomain:"nakami-friends-school.firebaseapp.com",projectId:"nakami-friends-school",storageBucket:"nakami-friends-school.firebasestorage.app",messagingSenderId:"643103836630",appId:"1:643103836630:web:3db8c49d3912b1600e3c77",measurementId:"G-TZNVT0EFQ0"};
