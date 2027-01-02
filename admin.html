@@ -909,9 +909,9 @@ function denied(m){ $("loading").style.display="none"; $("app").style.display="n
 
 async function start(user){
  const p = await getDoc(doc(db,"users",user.uid)); const d = p.exists() ? p.data() : null;
- if(!d || d.role!=="ADMIN" || d.active!==true || String(d.email||"").toLowerCase()!==String(user.email||"").toLowerCase()){ await signOut(auth); throw new Error("denied"); }
+ if(!d || !["ADMIN","IT"].includes(d.role) || d.active!==true || String(d.email||"").toLowerCase()!==String(user.email||"").toLowerCase()){ await signOut(auth); throw new Error("denied"); }
  me = user; buildUI();
- $("uName").textContent = d.username||"Administrator"; $("uMail").textContent = user.email; $("pU").value = d.username||""; $("pE").value = user.email;
+ $("uName").textContent = (d.username||"Administrator")+(d.role==="IT"?" · IT Super Admin":" · Super Admin"); $("uMail").textContent = user.email; $("pU").value = d.username||""; $("pE").value = user.email;
  $("nav").onclick = e => { const b = e.target.closest("[data-s]"); if(b) show(b.dataset.s); };
  $("burger").onclick = () => $("side").classList.toggle("open");
  $("theme").onclick = () => setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
