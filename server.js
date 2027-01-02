@@ -84,7 +84,7 @@ app.post("/api/enquiry-email",limitPublic,async(req,res)=>{
       message:String(d.message||"").trim()
     };
     if(enquiry.name.length<2||enquiry.name.length>100||enquiry.email.length>120||
-       !/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(enquiry.email)||
+       !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(enquiry.email)||
        enquiry.phone.length>25||enquiry.subject.length<2||enquiry.subject.length>100||
        enquiry.message.length<10||enquiry.message.length>2000){
       return res.status(400).json({error:"Please check the enquiry details."});
