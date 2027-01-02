@@ -623,7 +623,7 @@ async function mailLoad(){
  }catch(e){fail(e,"Could not load Outbox and Sentbox. Check Firestore permissions.");}
 }
 function openMailDraft(x){
- const url="mailto:"+encodeURIComponent(x.to)+"?subject="+encodeURIComponent(x.subject)+"&body="+encodeURIComponent(x.body||"");
+ const url="mailto:"+x.to+"?subject="+encodeURIComponent(x.subject)+"&body="+encodeURIComponent(x.body||"");
  window.location.href=url;
 }
 function wireInquiries(){
