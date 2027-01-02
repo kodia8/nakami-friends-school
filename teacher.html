@@ -60,7 +60,7 @@ function renderTeacherNotices(rows){
 }
 function listenTeacherNotices(){
  if(teacherNoticeUnsub)teacherNoticeUnsub();
- const q=query(collection(db,"schoolNotifications"),where("audience","in",["ALL","STAFF"]),where("status","==","PUBLISHED"));
+ const q=query(collection(db,"schoolNotifications"),where("audience","in",["ALL","STAFF"]));
  teacherNoticeUnsub=onSnapshot(q,s=>{const rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));renderTeacherNotices(rows);},e=>{console.error(e);$("teacherNoticeList").innerHTML='<p class="muted">Notifications could not load. Check Firestore rules.</p>';});
  $("teacherNoticeBell").onclick=()=> $("teacherNotifications").scrollIntoView({behavior:"smooth",block:"start"});
 }
