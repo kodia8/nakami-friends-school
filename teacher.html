@@ -64,7 +64,8 @@ function listenTeacherNotices(){
  teacherNoticeUnsub=onSnapshot(q,s=>{const rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));renderTeacherNotices(rows);},e=>{console.error(e);$("teacherNoticeList").innerHTML='<p class="muted">Notifications could not load. Check Firestore rules.</p>';});
  $("teacherNoticeBell").onclick=()=> $("teacherNotifications").scrollIntoView({behavior:"smooth",block:"start"});
 }
-\nasync function start(user){
+
+async function start(user){
  const snap=await getDoc(doc(db,"users",user.uid));profile=snap.exists()?snap.data():null;
  if(!profile||profile.role!=="STAFF"||profile.active!==true||String(profile.email||"").toLowerCase()!==String(user.email||"").toLowerCase()){await signOut(auth);location.replace("/login.html");return;}
  me=user;$("teacherEmail").textContent=user.email;listenTeacherNotices();$("greeting").textContent="Welcome, "+(profile.username||"Teacher");
