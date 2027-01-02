@@ -933,7 +933,8 @@ const $=id=>document.getElementById(id);
  bell.onclick=()=>{panel.hidden=!panel.hidden;bell.setAttribute("aria-expanded",String(!panel.hidden));};
  $("closePublicNotices").onclick=()=>{panel.hidden=true;bell.setAttribute("aria-expanded","false");};
 })();
-\n/* ---------- Public enquiries ---------- */
+
+/* ---------- Public enquiries ---------- */
 (function(){
  const form=$("publicEnquiryForm");if(!form)return;
  const status=$("enquiryStatus"),button=$("enquirySubmit");
