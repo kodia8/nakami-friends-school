@@ -586,7 +586,7 @@ footer{background:#172b45;border-top:3px solid #c7a45a}
   <div class="footer-bottom"><p>&copy; <span id="currentYear"></span> Nakami Friends Senior School. All Rights Reserved.</p></div>
  </div>
 </footer>
-<div id="accessTools" role="group" aria-label="Accessibility and page tools"><span class="tool-label">PAGE TOOLS</span><button type="button" id="fontDown" aria-label="Decrease page size">A−</button><button type="button" id="fontUp" aria-label="Increase page size">A+</button><button type="button" id="contrastToggle" aria-pressed="false" aria-label="Toggle high contrast">Contrast</button><button type="button" id="printPage" aria-label="Print this page">Print</button></div>
+
 <button id="toTop" aria-label="Back to top">&#8593;</button><div id="galleryViewer" role="dialog" aria-modal="true" aria-label="School gallery image viewer"><button type="button" id="galleryClose" aria-label="Close image viewer">&times;</button><figure><img id="galleryLarge" alt=""><figcaption id="galleryCaption"></figcaption></figure></div>
 
 <!-- Page behaviour (menu, loader, gallery fallback). Kept separate from the Firebase script so it always runs. -->
@@ -814,18 +814,7 @@ onSnapshot(
 })();
 </script>
 
-<script>
-/* Accessible page controls: text scaling, contrast and print */
-(function(){
- const body=document.body;
- let scale=1;
- const apply=()=>{body.style.fontSize=(15*scale)+"px"};
- document.getElementById("fontDown")?.addEventListener("click",()=>{scale=Math.max(.9,Math.round((scale-.1)*10)/10);apply()});
- document.getElementById("fontUp")?.addEventListener("click",()=>{scale=Math.min(1.3,Math.round((scale+.1)*10)/10);apply()});
- document.getElementById("contrastToggle")?.addEventListener("click",e=>{const on=body.classList.toggle("high-contrast");e.currentTarget.setAttribute("aria-pressed",String(on))});
- document.getElementById("printPage")?.addEventListener("click",()=>window.print());
-})();
-</script>
+
 
 </body>
 </html>
