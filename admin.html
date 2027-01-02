@@ -284,16 +284,18 @@ function buildUI(){
   <div class="note">IT and Administrator accounts have Super Admin access. IT can review and update the technical support queue. Keep ticket notes free of passwords, private credentials and sensitive personal information.</div>
  </section>
 <section class="sec" id="teachingPlans"><h1>Teacher lesson plans</h1><p class="sub">Review lesson plans submitted by teachers, monitor preparation and export the plan register.</p><div class="stats" id="lessonPlanStats"></div><div class="panel"><div class="grid"><div class="f"><label for="planSearch">Search teacher, topic or subject</label><input id="planSearch" type="search" placeholder="Search lesson plans"></div><div class="f"><label for="planStatus">Status</label><select id="planStatus"><option value="">All statuses</option><option>PLANNED</option><option>COMPLETED</option></select></div></div><div class="row"><button class="btn gray" id="planRefresh" type="button">Refresh</button><button class="btn green" id="planExport" type="button">Export lesson plans</button></div><div class="tw" style="margin-top:14px"><table><thead><tr><th>Date</th><th>Teacher</th><th>Subject</th><th>Grade</th><th>Topic</th><th>Status</th><th>Objectives</th></tr></thead><tbody id="planRows"><tr><td colspan="7" class="empty">Loading lesson plans...</td></tr></tbody></table></div><p class="sub" id="planCount" style="margin-top:10px"></p></div></section>\n <section class="sec" id="staffAccess"><h1>User Accounts & Access</h1><p class="sub">Manage usernames, portal roles, teaching permissions and account access for existing school accounts.</p>
-  <div class="panel"><h3>Create a new school account</h3><p class="sub">Create an Authentication account and school profile. A secure password-setup email is sent to the user; passwords are never shown or stored here.</p>
+  <div class="panel"><h3>Create a new school account</h3><p class="sub">Create the user's name, username, email, role and initial password. The password is saved only in Firebase Authentication, never in Firestore or the user list.</p>
    <form id="accountCreateForm"><div class="grid">
     <div class="f"><label for="accName">Full name *</label><input id="accName" required maxlength="100" autocomplete="name"></div>
     <div class="f"><label for="accUsername">Login username *</label><input id="accUsername" required minlength="3" maxlength="30" pattern="[A-Za-z0-9._-]{3,30}" autocomplete="off" placeholder="e.g. teacher.jane"></div>
     <div class="f"><label for="accEmail">Email address *</label><input id="accEmail" type="email" required maxlength="120" autocomplete="email"></div>
+    <div class="f"><label for="accPassword">Set initial password *</label><input id="accPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="At least 12 characters"></div>
+    <div class="f"><label for="accPasswordConfirm">Confirm password *</label><input id="accPasswordConfirm" type="password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="Re-enter password"></div>
     <div class="f"><label for="accRole">Portal role *</label><select id="accRole" required><option value="">Choose role</option><option value="STAFF">Teacher</option><option value="ACADEMIC">Academic</option><option value="IT">IT Support</option><option value="ADMIN">Administrator</option></select></div>
     <div class="f"><label for="accSubjects">Assigned subjects (teachers)</label><input id="accSubjects" maxlength="500" placeholder="Mathematics, English"></div>
     <div class="f"><label for="accGrades">Assigned grades (teachers)</label><input id="accGrades" maxlength="300" placeholder="Grade 10, Grade 11"></div>
     <div class="f"><label for="accStaffType">Staff type</label><input id="accStaffType" maxlength="60" placeholder="Teacher, IT Support, Academic"></div>
-   </div><div class="row"><button class="btn green" id="accCreateButton" type="submit">Create account and send setup email</button></div><p class="sub" id="accCreateStatus" style="margin:10px 0 0"></p></form>
+   </div><div class="row"><button class="btn green" id="accCreateButton" type="submit">Create account</button></div><p class="sub" id="accCreateStatus" style="margin:10px 0 0"></p></form>
   </div>
   <div class="note">Set each user\u2019s login username and role here. Use \u201cSend password reset\u201d to let the account owner securely create a new password. Existing passwords are never displayed or stored in this dashboard.</div>
   <div class="note w">This page manages existing Firebase Authentication accounts. Creating brand-new login accounts requires a secured server-side account-provisioning service; do not enter or share passwords in this dashboard.</div>
@@ -406,36 +408,31 @@ async function createSchoolAccount(ev){
  ev.preventDefault();
  const status=$("accCreateStatus"), button=$("accCreateButton");
  const name=$("accName").value.trim(), username=$("accUsername").value.trim(), email=$("accEmail").value.trim().toLowerCase(), role=$("accRole").value;
+ const password=$("accPassword").value, passwordConfirm=$("accPasswordConfirm").value;
  const subjects=$("accSubjects").value.split(",").map(x=>x.trim()).filter(Boolean);
  const grades=$("accGrades").value.split(",").map(x=>x.trim()).filter(Boolean);
  const staffType=$("accStaffType").value.trim();
- if(!name||!username||!EMAIL.test(email)||!role){toast("Complete all required account fields.",true);return;}
+ if(!name||!username||!EMAIL.test(email)||!role||!password||!passwordConfirm){toast("Complete all required account fields.",true);return;}
+ if(password.length<12){toast("Password must contain at least 12 characters.",true);return;}
+ if(password!==passwordConfirm){toast("The passwords do not match.",true);return;}
   
  if(!/^[A-Za-z0-9._-]{3,30}$/.test(username)){toast("Username must be 3–30 characters using letters, numbers, dot, underscore or hyphen.",true);return;}
  if((R.userProfiles||[]).some(x=>String(x.username||"").toLowerCase()===username.toLowerCase())){toast("That username is already in use.",true);return;}
  if((R.userProfiles||[]).some(x=>String(x.email||"").toLowerCase()===email)){toast("A profile already exists for this email.",true);return;}
  if(role==="STAFF"&&(!subjects.length||!grades.length)){toast("Teachers need at least one subject and one grade.",true);return;}
- button.disabled=true;button.textContent="CREATING ACCOUNT...";status.textContent="Creating account and preparing secure password setup...";
+ button.disabled=true;button.textContent="CREATING ACCOUNT...";status.textContent="Creating the Firebase login and school profile...";
  let createdUser=null;
  try{
   if(provisionAuth.currentUser) await signOut(provisionAuth);
-  const randomPassword=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("")+"Aa1!";
-  const credential=await createUserWithEmailAndPassword(provisionAuth,email,randomPassword);
+  const credential=await createUserWithEmailAndPassword(provisionAuth,email,password);
   createdUser=credential.user;
   await setDoc(doc(db,"users",createdUser.uid),{
    name,username,email,role,active:true,subjects,grades,staffType,
    createdAt:serverTimestamp(),createdBy:me?.email||"",createdByUid:me?.uid||""
   });
   await log("Created school account for "+email+" with role "+role);
-  try{
-   await sendPasswordResetEmail(provisionAuth,email);
-   status.textContent="Account created. A secure password setup email was sent to "+email+".";
-   toast("Account created and setup email sent.");
-  }catch(resetError){
-   console.error("Password setup email:",resetError.code||resetError);
-   status.textContent="Account and profile created, but the setup email could not be sent. Use Send password reset in the account list.";
-   toast("Account created; password setup email failed. Retry from the user list.",true);
-  }
+  status.textContent="Account created successfully for "+name+". The user can now sign in with the email and initial password.";
+  toast("School account created successfully.");
   $("accountCreateForm").reset();
   await staffAccessLoad();
  }catch(e){
@@ -447,7 +444,7 @@ async function createSchoolAccount(ev){
   fail(e,"Could not create the account. Check Firebase Authentication and Firestore rules.");
  }finally{
   try{if(provisionAuth.currentUser) await signOut(provisionAuth);}catch(e){}
-  button.disabled=false;button.textContent="Create account and send setup email";
+  button.disabled=false;button.textContent="Create account";
  }
 }
 async function staffAccessLoad(){
