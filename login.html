@@ -45,6 +45,7 @@ a{color:#174a78}
    <div class="role-options">
     <button type="button" class="role-option" data-role="ADMIN" aria-pressed="false"><strong>Administrator</strong><span>School management portal</span></button>
     <button type="button" class="role-option" data-role="STAFF" aria-pressed="false"><strong>Teacher</strong><span>Teaching and revision portal</span></button>
+    <button type="button" class="role-option" data-role="IT" aria-pressed="false"><strong>IT Support</strong><span>Technology and system operations</span></button>
    </div>
    <p id="roleHint" class="role-hint">Choose Administrator or Teacher to continue.</p>
   </div>
@@ -112,7 +113,7 @@ let selectedRole = "";
 document.querySelectorAll("[data-role]").forEach(option=>option.addEventListener("click",()=>{
  selectedRole=option.dataset.role;
  document.querySelectorAll("[data-role]").forEach(x=>{const active=x===option;x.classList.toggle("selected",active);x.setAttribute("aria-pressed",String(active));});
- $("roleHint").textContent=selectedRole==="ADMIN"?"Administrator access selected.":"Teacher access selected.";
+ $("roleHint").textContent=selectedRole==="ADMIN"?"Administrator access selected.":selectedRole==="IT"?"IT Support access selected.":"Teacher access selected.";
  $("roleHint").classList.remove("error");
 }));
 
@@ -167,7 +168,7 @@ form.addEventListener("submit", async event => {
    && data.active === true
    && String(data.email || "").toLowerCase() === String(user.email || "").toLowerCase();
   const role = data?.role;
-  const allowed = emailMatches && role === selectedRole;
+  const allowed = emailMatches && role === selectedRole && ["ADMIN","STAFF","IT"].includes(role);
 
   if(!allowed){
    await signOut(auth);
@@ -176,8 +177,8 @@ form.addEventListener("submit", async event => {
 
   failures = 0;
   passwordInput.value = "";
-  showMessage("Verified. Opening your "+(role==="STAFF"?"teacher":"administrator")+" dashboard...", "green");
-  window.location.replace(role === "STAFF" ? "/teacher.html" : "/admin.html");
+  showMessage("Verified. Opening your "+(role==="STAFF"?"teacher":role==="IT"?"IT support":"administrator")+" dashboard...", "green");
+  window.location.replace(role === "STAFF" ? "/teacher.html" : role === "IT" ? "/it.html" : "/admin.html");
 
  }catch(error){
   // Details go to the console for you, never to the screen.
