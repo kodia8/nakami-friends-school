@@ -27,6 +27,8 @@ service cloud.firestore {
     function isAdmin()    { return hasRole('ADMIN'); }
     function isAcademic() { return hasRole('ACADEMIC'); }
     function isIT()       { return hasRole('IT'); }
+    // ADMIN and IT are both full super-administrator roles.
+    function isSuperAdmin() { return isAdmin() || isIT(); }
     function isStaff()    { return hasRole('STAFF'); }
 
     function isSchoolManager() {
@@ -50,11 +52,11 @@ service cloud.firestore {
     // User profiles: users are provisioned in Firebase Authentication.
     // Only admins can assign roles, activate accounts or change assignments.
     match /users/{userId} {
-      allow get: if signedIn() && (request.auth.uid == userId || isAdmin());
-      allow list: if isAdmin();
+      allow get: if signedIn() && (request.auth.uid == userId || isSuperAdmin());
+      allow list: if isSuperAdmin();
       // Only an authenticated active administrator can create user profiles.
       // Firebase Authentication accounts are created separately by the secured admin workflow.
-      allow create: if isAdmin()
+      allow create: if isSuperAdmin()
         && request.resource.data.keys().hasOnly([
           'name', 'username', 'email', 'role', 'active', 'subjects',
           'grades', 'staffType', 'createdAt', 'createdBy', 'createdByUid'
@@ -79,7 +81,7 @@ service cloud.firestore {
       allow delete: if false;
 
       allow update: if (
-        isAdmin()
+        isSuperAdmin()
         && request.auth.uid != userId
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['role', 'active', 'username', 'subjects', 'grades', 'staffType', 'permissions'])
@@ -128,7 +130,7 @@ service cloud.firestore {
         && request.resource.data.adminMessage == ''
         && request.resource.data.adminNotes == ''
         && request.resource.data.reportingDate == '';
-      allow get, list, update, delete: if isAdmin();
+      allow get, list, update, delete: if isSuperAdmin();
     }
 
     // Public tracking contains no applicant contact details.
@@ -144,7 +146,7 @@ service cloud.firestore {
         && request.resource.data.status == 'PENDING'
         && request.resource.data.adminMessage == ''
         && request.resource.data.reportingDate == '';
-      allow update, delete: if isAdmin();
+      allow update, delete: if isSuperAdmin();
     }
 
     // Public enquiry form: write-only for visitors; private to school staff.
@@ -167,29 +169,29 @@ service cloud.firestore {
         && request.resource.data.status == 'NEW'
         && request.resource.data.isRead == false
         && request.resource.data.source == 'public-website';
-      allow read, update, delete: if isAdmin() || isAcademic();
+      allow read, update, delete: if isSuperAdmin() || isAcademic();
     }
 
     // Public school content. Public queries must filter to the public status.
     match /announcements/{itemId} {
       allow get, list: if resource.data.status == 'PUBLISHED'
-        || isAdmin() || isAcademic();
-      allow create, update, delete: if isAdmin() || isAcademic();
+        || isSuperAdmin() || isAcademic();
+      allow create, update, delete: if isSuperAdmin() || isAcademic();
     }
 
     match /gallery/{itemId} {
-      allow get, list: if resource.data.active == true || isAdmin();
-      allow create, update, delete: if isAdmin();
+      allow get, list: if resource.data.active == true || isSuperAdmin();
+      allow create, update, delete: if isSuperAdmin();
     }
 
     match /revisionMaterials/{materialId} {
       allow get, list: if resource.data.status == 'PUBLISHED'
-        || isAdmin()
+        || isSuperAdmin()
         || (isStaff() && resource.data.createdByUid == request.auth.uid);
 
       // Teachers can publish their own materials immediately, but only
       // for subjects and grades explicitly assigned by an administrator.
-      allow create: if isAdmin() || (
+      allow create: if isSuperAdmin() || (
         isStaff()
         && request.resource.data.createdByUid == request.auth.uid
         && request.resource.data.createdBy == request.auth.token.email
@@ -210,7 +212,7 @@ service cloud.firestore {
         && request.resource.data.fileSize <= 20971520
       );
 
-      allow update: if isAdmin() || (
+      allow update: if isSuperAdmin() || (
         isStaff()
         && resource.data.createdByUid == request.auth.uid
         && request.resource.data.createdByUid == resource.data.createdByUid
@@ -222,50 +224,50 @@ service cloud.firestore {
         && validPublicStatus(request.resource.data.status)
       );
 
-      allow delete: if isAdmin() || (
+      allow delete: if isSuperAdmin() || (
         isStaff() && resource.data.createdByUid == request.auth.uid
       );
     }
 
     match /schoolEvents/{eventId} {
-      allow get, list: if resource.data.status == 'PUBLISHED' || isAdmin();
-      allow create, update, delete: if isAdmin();
+      allow get, list: if resource.data.status == 'PUBLISHED' || isSuperAdmin();
+      allow create, update, delete: if isSuperAdmin();
     }
 
     // School records and operational data are not public.
     match /students/{id} {
-      allow read, write: if isAdmin() || isAcademic();
+      allow read, write: if isSuperAdmin() || isAcademic();
     }
     match /teachers/{id} {
-      allow read, write: if isAdmin() || isAcademic();
+      allow read, write: if isSuperAdmin() || isAcademic();
     }
     match /classes/{id} {
-      allow read, write: if isAdmin() || isAcademic();
+      allow read, write: if isSuperAdmin() || isAcademic();
     }
     match /departments/{id} {
-      allow read, write: if isAdmin() || isAcademic();
+      allow read, write: if isSuperAdmin() || isAcademic();
     }
 
     match /siteContent/{documentId} {
-      allow get: if documentId == 'homepage' || isAdmin();
-      allow list: if isAdmin();
-      allow create, update, delete: if isAdmin();
+      allow get: if documentId == 'homepage' || isSuperAdmin();
+      allow list: if isSuperAdmin();
+      allow create, update, delete: if isSuperAdmin();
     }
 
     match /schoolSettings/{documentId} {
-      allow get: if documentId == 'main' || isAdmin();
-      allow list: if isAdmin();
-      allow create, update, delete: if isAdmin();
+      allow get: if documentId == 'main' || isSuperAdmin();
+      allow list: if isSuperAdmin();
+      allow create, update, delete: if isSuperAdmin();
     }
 
     match /schoolMail/{messageId} {
-      allow read, write: if isAdmin();
+      allow read, write: if isSuperAdmin();
     }
     match /activityLogs/{logId} {
-      allow read, write: if isAdmin();
+      allow read, write: if isSuperAdmin();
     }
     match /adminTasks/{taskId} {
-      allow read, write: if isAdmin();
+      allow read, write: if isSuperAdmin();
     }
 
     // IT support tickets: IT staff can create and manage their own technical tickets.
@@ -276,13 +278,13 @@ service cloud.firestore {
         && request.resource.data.createdBy == request.auth.token.email
         && request.resource.data.status == 'OPEN'
         && request.resource.data.keys().hasOnly(['title', 'category', 'description', 'priority', 'status', 'createdByUid', 'createdBy', 'createdAt', 'updatedAt', 'technicianNote']);
-      allow get, list: if isAdmin() || (isIT() && resource.data.createdByUid == request.auth.uid);
-      allow update: if isAdmin() || (isIT()
+      allow get, list: if isSuperAdmin() || (isIT() && resource.data.createdByUid == request.auth.uid);
+      allow update: if isSuperAdmin() || (isIT()
         && resource.data.createdByUid == request.auth.uid
         && request.resource.data.createdByUid == resource.data.createdByUid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'technicianNote'])
         && request.resource.data.status in ['OPEN', 'IN_PROGRESS', 'RESOLVED']);
-      allow delete: if isAdmin();
+      allow delete: if isSuperAdmin();
     }
 
     // Deny every collection not explicitly listed above.
