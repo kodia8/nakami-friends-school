@@ -410,7 +410,7 @@ async function createSchoolAccount(ev){
  const grades=$("accGrades").value.split(",").map(x=>x.trim()).filter(Boolean);
  const staffType=$("accStaffType").value.trim();
  if(!name||!username||!EMAIL.test(email)||!role){toast("Complete all required account fields.",true);return;}
-  if(me?.role==="IT"&&role==="ADMIN"){toast("IT Super Admin cannot create Administrator accounts.",true);return;}
+  
  if(!/^[A-Za-z0-9._-]{3,30}$/.test(username)){toast("Username must be 3–30 characters using letters, numbers, dot, underscore or hyphen.",true);return;}
  if((R.userProfiles||[]).some(x=>String(x.username||"").toLowerCase()===username.toLowerCase())){toast("That username is already in use.",true);return;}
  if((R.userProfiles||[]).some(x=>String(x.email||"").toLowerCase()===email)){toast("A profile already exists for this email.",true);return;}
@@ -529,7 +529,7 @@ function wireStaffAccess(){
   const u=(R.userProfiles||[]).find(x=>x.id===b.dataset.staffEdit);if(!u)return;
   const v=await ask({title:"Manage user account",message:"Set the login username and portal role. Usernames must be unique. Passwords are changed through the secure reset-email action.",fields:[
    {k:"username",l:"Login username",req:1,max:30},
-   {k:"role",l:"Portal role",t:"select",o:(me?.role==="IT"?["STAFF","ACADEMIC","IT"]:["STAFF","ACADEMIC","IT","ADMIN"]),req:1},
+   {k:"role",l:"Portal role",t:"select",o:["STAFF","ACADEMIC","IT","ADMIN"],req:1},
    {k:"active",l:"Account status",t:"select",o:["true","false"],req:1},
    {k:"subjects",l:"Assigned subjects (comma-separated)",max:500},
    {k:"grades",l:"Assigned grades (comma-separated)",max:300},
@@ -542,8 +542,8 @@ function wireStaffAccess(){
   if(duplicate)return toast("That username is already assigned to another account.",true);
   const subjects=v.subjects.split(",").map(x=>x.trim()).filter(Boolean);
   const grades=v.grades.split(",").map(x=>x.trim()).filter(Boolean);
-  if(me?.role==="IT"&&v.role==="ADMIN"){toast("IT Super Admin cannot assign Administrator role.",true);return;}
-  if(me?.role==="IT"&&u.role==="ADMIN"){toast("IT Super Admin cannot modify an Administrator account.",true);return;}
+  
+  
   if(v.role==="STAFF"&&(!u.email||!subjects.length||!grades.length)){toast("A teacher needs an email, at least one subject and at least one grade.",true);return;}
   try{
    await updateDoc(doc(db,"users",u.id),{username,role:v.role,active:v.active==="true",subjects,grades,staffType:v.staffType.trim()});
