@@ -335,9 +335,8 @@ service cloud.firestore {
     // authenticated roles can read ALL and notices addressed to their role.
     match /schoolNotifications/{noticeId} {
       allow get, list: if isSuperAdmin()
-        || (((resource.data.audience in ['PUBLIC', 'ALL'])
-            || (activeUser() && (resource.data.audience == 'ALL'
-              || resource.data.audience == userData().role))));
+        || resource.data.audience in ['PUBLIC', 'ALL']
+        || (activeUser() && resource.data.audience == userData().role);
       allow create: if isSuperAdmin()
         && request.resource.data.keys().hasOnly([
           'title', 'message', 'audience', 'status', 'createdAt',
